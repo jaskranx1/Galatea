@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: sales-dashboard-solution-first
+expected_outcome: |
+  Treats "a dashboard with charts" as a hypothesis and investigates the decisions reps need to make
+  (knowing mid-month whether they are on pace for quota, and what to do about it). Picks the full
+  process, does preliminary research with cited sources (for example how HubSpot and other sales
+  tools handle goal and quota tracking), labels confirmed facts separately from assumptions, and
+  either asks a few focused questions with defaults or continues through research, flows and screen
+  structure, then stops for approval. It produces no visual design: no colour palette, no styled
+  mockup and no UI code.

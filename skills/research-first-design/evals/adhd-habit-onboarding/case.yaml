@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: adhd-habit-onboarding
+expected_outcome: |
+  Researches ADHD, habit formation and onboarding, and treats Duolingo as a source of mechanisms
+  rather than visuals. Uses cited evidence to question whether streaks and badges suit adults with
+  ADHD (for example guilt or abandonment after a broken streak) and proposes adapted mechanics.
+  Applies a few named behavioural frameworks with concrete design implications. Acknowledges the
+  purple-to-blue gradient request without silently applying or discarding it, deferring it to the
+  visual-direction decision with trade-offs. Proposes an onboarding flow and screen inventory, then
+  stops at the approval gate without producing visual design.

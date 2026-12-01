@@ -1,0 +1,14 @@
+{
+  "name": "research-first-design",
+  "description": "Research-first UI/UX design skill for Claude: research, flows and approval before visual design; distinctive, accessible, non-generic interfaces.",
+  "owner": { "name": "jaskranx1" },
+  "plugins": [
+    {
+      "name": "research-first-design",
+      "description": "Senior product designer, UX researcher and design strategist workflow: discovery, cited research, flows and IA, approval gates, visual direction, UI, anti-AI-design review, WCAG 2.2 validation and handoff.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/research-first-design"]
+    }
+  ]
+}
