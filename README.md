@@ -54,13 +54,16 @@ You can also start it directly by typing `/research-first-design` and then your 
 
 - Claude tells you how deep it will go: the full process for new products and redesigns, a short one for small fixes.
 - It stops and asks for your approval before starting visual design. Reply **"approved"** to continue, or tell it what to change.
-- Everything it writes is saved as Markdown files in a `design/` folder in your project.
+- Next it shows you **three different visual directions**, each as a real sample screen you can open in your browser (in `design/explorations/`). Pick one, ask for changes, or mix parts of them.
+- It builds the most important screen first and checks it with you before designing the rest.
+- Everything it writes is saved in a `design/` folder in your project.
 
 ### Tips
 
 - Turn on web search so Claude can do the research with real sources.
 - To skip the research, say so: *"skip the research, just design it."* Claude will tell you the risk and then go ahead.
 - To pick up where you stopped, open the same project and say *"continue the design work."* Claude reads the `design/` folder and carries on from your last approval.
+- Want fewer stops? Say *"once I pick a direction, build all the screens."*
 
 ---
 
@@ -91,8 +94,9 @@ You can attach screenshots, briefs or links. Claude uses them as context.
 ### 3. What to expect
 
 - Claude researches and plans first, and shares the research, user flows and screen list for you to review.
-- When you reply **"approved"**, it moves on to visual direction and then the actual screens on the canvas.
-- Before building, it shows you the UI libraries and icon sets it wants to use, so you can approve them.
+- When you reply **"approved"**, it shows **three visual directions** on the canvas: the same screen in three different styles. Pick one, ask for changes, or mix parts of them.
+- Before adding UI libraries or icon sets, it shows you the options and their licences so you can approve them.
+- It designs the most important screen first, checks it with you, then designs the rest.
 - At the end you get a handoff document for developers.
 
 ### Tips

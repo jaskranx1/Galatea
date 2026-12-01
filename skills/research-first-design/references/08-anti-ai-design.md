@@ -33,9 +33,11 @@ Reference article (supplied by the skill's author): "10 Signs of AI-Generated De
 | 23 | Dark mode merely to look premium | Ignores context; often leads to poor contrast | Dark mode when usage or preference calls for it, designed properly |
 | 24 | Trendy components that solve no user problem | Novelty over usability | Every component traces to a stated need |
 
+Four confusions behind many of these: minimalism is not empty space · premium is not dark backgrounds and gradients · modern is not rounding everything · sophistication is not decoration.
+
 Related tells to watch for: gradient-filled heading text, glowing borders, "New ✨" badges, pulsing dots, uppercase letter-spaced micro-labels everywhere, decorative icons in tinted circles, three pricing tiers by default, testimonial carousels with invented people.
 
-## Self-check before presenting any screen
+## Self-check before presenting any screen — including the Phase 06 exploration samples
 
 1. **Reason test** — for each prominent visual element, can you say in one sentence what job it does for the user? If not, change or remove it.
 2. **Swap test** — replace the logo and the copy: could this be any other product? If yes, it's generic. Bring in the product's domain, content and principles.

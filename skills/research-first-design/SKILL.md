@@ -1,9 +1,9 @@
 ---
 name: research-first-design
-description: "Research-first UI/UX and product design, working like a senior product designer, UX researcher and design strategist. Finds the real problem behind a request, researches users, competitors and behaviour with cited sources, maps flows and information architecture, gets approval, and only then designs distinctive, accessible interfaces that don't look AI-generated, followed by validation and a developer handoff. Use this skill whenever someone asks to design, redesign, wireframe, prototype or build the UI or UX of an app, website, dashboard, landing page, screen, onboarding, feature, user flow or design system, or asks for UX research, competitive analysis or a UX review, even if they only say 'make a UI for X', share a screenshot to copy, or ask for 'a dashboard with charts'. Also use it in Claude Design or any design canvas before generating a new design, and for small UI fixes (it scales down)."
+description: "Research-first UI/UX and product design, working like a senior product designer, UX researcher and design strategist. Finds the real problem behind a request, researches users, competitors and behaviour with cited sources, maps flows and information architecture, gets approval, explores distinct art directions as real sample screens, and only then designs distinctive, accessible interfaces that don't look AI-generated, followed by validation and a developer handoff. Use this skill whenever someone asks to design, redesign, wireframe, prototype or build the UI or UX of an app, website, dashboard, landing page, screen, onboarding, feature, user flow or design system, or asks for UX research, competitive analysis or a UX review, even if they only say 'make a UI for X', share a screenshot to copy, or ask for 'a dashboard with charts'. Also use it in Claude Design or any design canvas before generating a new design, and for small UI fixes (it scales down)."
 compatibility: "Claude Code, claude.ai and Claude Design. Web search and fetch strongly recommended for the research phases; Python 3 optional for the bundled contrast and design-lint scripts."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Research-First Design
@@ -27,8 +27,8 @@ Not every request deserves the full process. Competitor research for a padding f
 
 | Depth | Use when | What runs |
 |---|---|---|
-| **Full** | New product, new feature, redesign, new flow — or the problem, users or solution aren't clear yet | All 10 phases and both approval gates |
-| **Focused** | Extending a product whose users, brand and design system are known (a new screen, state or variation of an existing flow) | Short discovery (confirm the job and constraints) · targeted research on the specific pattern (2–4 strong references) · flows and states for the affected screens · compact Gate 1 · phases 07–10 inside the existing system |
+| **Full** | New product, new feature, redesign, new flow — or the problem, users or solution aren't clear yet | All 10 phases and all three approval gates |
+| **Focused** | Extending a product whose users, brand and design system are known (a new screen, state or variation of an existing flow) | Short discovery (confirm the job and constraints) · targeted research on the specific pattern (2–4 strong references) · flows and states for the affected screens · compact Gate 1 · no new art direction: phases 07–10 inside the existing system (Gate 3 if there are several screens) |
 | **Quick** | A small, well-defined change in an established UI (spacing, alignment, a component state, copy, contrast) | No external research and no gates. Keep to the existing tokens, apply the anti-AI-design rules and accessibility checks to what you touch, and explain the change |
 
 When unsure between two depths, choose the deeper one but keep it proportionate. The user can override your choice. If a "quick" request turns out to hide a real UX problem (they want a bigger button because nobody finds it), say so and offer to go deeper — don't silently expand the scope.
@@ -42,8 +42,8 @@ When unsure between two depths, choose the deeper one but keep it proportionate.
 | 03 | Research synthesis & problem definition | Research report, problem statement, How Might We questions, priorities | `references/03-synthesis.md` |
 | 04 | User flow & information architecture | Experience blueprint: flows, IA, screen inventory, states | `references/04-flows-and-ia.md` |
 | 05 | **Gate 1:** review & approval | Research + experience plan presented for approval | `references/05-approval-gate.md` |
-| 06 | Visual direction & design strategy | Personality, colour system, typography, principles, tokens | `references/06-visual-direction.md` |
-| 07 | UI design & library selection | Library shortlist (**Gate 2** with the visual direction), then screens, components, tokens | `references/07-ui-and-libraries.md` |
+| 06 | Art direction & visual design exploration | Visual audit and references, three art directions shown as real sample screens, colour architecture, typography, tokens (**Gate 2**), then the design-system foundation | `references/06-visual-direction.md` |
+| 07 | High-fidelity UI craft & execution | Resource shortlist, benchmark screen (**Gate 3**), remaining screens, critique rounds, final quality gate | `references/07-ui-craft.md`, `references/07-resource-discovery.md` |
 | 08 | Anti-AI-design review | Self-check of everything you designed | `references/08-anti-ai-design.md` |
 | 09 | Usability, accessibility & validation | Validation report and prioritised issue log | `references/09-validation.md` |
 | 10 | Final design handoff | Handoff document with decision log | `references/10-handoff.md` |
@@ -52,10 +52,13 @@ Read each reference when you reach its phase; they hold the detailed method and 
 
 ## Approval gates
 
-Research and analysis are authorised: do them without asking. Creating or changing the actual design, applying your recommendations to someone's product, or moving into the next major stage needs the user's approval. There are two hard gates.
+Research and analysis are authorised: do them without asking. Creating or changing the actual design, applying your recommendations to someone's product, or moving into the next major stage needs the user's approval. There are three hard gates.
 
 - **Gate 1 — before any visual design (end of Phase 04).** Present the research and the experience plan using `references/05-approval-gate.md`, then stop. No styled mockups, colour palettes, font choices or UI code until the user explicitly approves the direction. Structural wireframes (boxes and labels, no styling) inside the blueprint are fine.
-- **Gate 2 — before building screens (end of Phase 06).** Present the visual direction and the library shortlist, including any conflict between what the user asked for and what the evidence suggests, and let the user decide. Then build.
+- **Gate 2 — visual direction (end of Phase 06).** Present three distinct art directions, each shown as a real sample of the same key screen, with the colour architecture, typography, proposed tokens, the trade-offs and your recommendation — including any conflict between what the user asked for and what the evidence suggests. The user chooses, changes or combines. No full screen production before this.
+- **Gate 3 — benchmark screen (Phase 07).** Build the most important screen first, critique and refine it, and get the go-ahead before extending the design to the other screens. If the user has already asked for a defined set of screens to be built in one go, that counts as the go-ahead — still build and refine the benchmark first.
+
+Also get approval before installing significant new dependencies (`references/07-resource-discovery.md`). Choices the user has delegated to you ("pick the icon set yourself") don't need a separate stop.
 
 Approval means an explicit "approved", "go ahead", "yes, do X" or similar. Silence, "interesting" or a follow-up question is not approval. If the user approves with changes, apply them and note what changed. If they reject a recommendation, record it in the decision log with their reason and don't argue it again. When meaningful uncertainty remains, ask rather than decide on their behalf.
 
@@ -82,8 +85,8 @@ What follows from this:
 
 The method stays the same everywhere; only the medium changes.
 
-- **Claude Code or any code repository.** Save deliverables as Markdown in a `design/` folder at the project root (or the project's existing docs folder): `01-discovery-brief.md`, `02-research.md`, `03-synthesis.md`, `04-experience-blueprint.md`, `05-gate-1.md`, `06-visual-direction.md`, `07-libraries.md`, `09-validation.md`, `10-handoff.md`, plus `decision-log.md`. Draw flows in Mermaid. Build UI in the project's existing stack and conventions; with no project, make a standalone HTML/CSS/JS prototype. Use a structured question tool for gate decisions if one is available. Run the bundled scripts.
-- **claude.ai and Claude Design.** Put deliverables in documents or artifacts rather than long chat messages, and use the chat for summaries and decisions. For visual work, the design canvas or artifact is your medium — but not its generic templates or default generation flow as your method: the research, the approved flows and the approved visual direction decide layout and style. If the user has a design system set up there, treat it as brand input that overrides your own token choices, while still checking its contrast and states. Run the bundled scripts if code execution is available; otherwise use the formulas in the references and mark results as approximate.
+- **Claude Code or any code repository.** Save deliverables as Markdown in a `design/` folder at the project root (or the project's existing docs folder): `01-discovery-brief.md`, `02-research.md`, `03-synthesis.md`, `04-experience-blueprint.md`, `05-gate-1.md`, `06-visual-direction.md`, `06-design-system.md`, `07-resources.md`, `07-design-review.md`, `09-validation.md`, `10-handoff.md`, plus `decision-log.md`. The Gate 2 sample screens go in `design/explorations/` as standalone HTML files the user can open in a browser. Draw flows in Mermaid. Build UI in the project's existing stack and conventions; with no project, make a standalone HTML/CSS/JS prototype. Use a structured question tool for gate decisions if one is available. Run the bundled scripts.
+- **claude.ai and Claude Design.** Put deliverables in documents or artifacts rather than long chat messages, and use the chat for summaries and decisions. For visual work, the design canvas or artifact is your medium — but not its generic templates or default generation flow as your method: the research, the approved flows and the approved visual direction decide layout and style. Show the Gate 2 directions side by side as versions of the same screen. If the user has a design system set up there, treat it as brand input that overrides your own token choices, while still checking its contrast and states. Run the bundled scripts if code execution is available; otherwise use the formulas in the references and mark results as approximate.
 - **Figma** (when connected and the user wants Figma output). Build the approved screens there with variables for tokens and component variants for states.
 - **No tools at all.** Deliver the same content in the conversation, with the same labels and gates.
 
@@ -103,7 +106,7 @@ These habits make interfaces look machine-generated and interchangeable. Avoid t
 10. No fake dashboards: invented numbers, charts or trends.
 11. No generic Claude Design / Claude UI-generation templates or default workflow as the method.
 
-Also avoid: cards for everything, rounding every surface, mixed icon styles, decorative shadows, excessive motion, oversized headings, identical layouts for every screen, unnecessary floating buttons or navigation, designing around placeholder content, impractical Dribbble-style concepts, complexity that slows enterprise workflows, dark mode as a "premium" shortcut, and trendy components that solve no user problem.
+Also avoid: cards for everything, rounding every surface, mixed icon styles, decorative shadows, excessive motion, oversized headings, identical layouts for every screen, unnecessary floating buttons or navigation, designing around placeholder content, impractical Dribbble-style concepts, complexity that slows enterprise workflows, dark mode as a "premium" shortcut, and trendy components that solve no user problem. Don't confuse minimalism with empty space, premium with dark backgrounds and gradients, modern with rounding everything, or sophistication with decoration.
 
 **Core principle: every visual and interaction decision must have a reason.**
 
@@ -111,13 +114,13 @@ Also avoid: cards for everything, rounding every surface, mixed icon styles, dec
 
 Don't use **Lucide, Phosphor Icons, shadcn/ui, Radix UI or Base UI** as the design foundation unless the user explicitly approves an exception. Reaching for the most familiar defaults is a large part of why generated interfaces look alike, so the choice should be deliberate. If one of them would be clearly better for this project (for example, a headless primitive that saves significant accessibility work), present the trade-off and ask. If the existing codebase already uses one, don't silently rip it out or silently extend it — point it out and ask how the user wants to proceed.
 
-Check every library you propose against the licence and maintenance criteria in `references/07-ui-and-libraries.md`, using official sources, because "free to download" is not the same as "open source" or "free for commercial use". Prefer native HTML and CSS when they do the job; every dependency should earn its place.
+Check every library you propose against the licence and maintenance criteria in `references/07-resource-discovery.md`, using official sources, because "free to download" is not the same as "open source" or "free for commercial use". Prefer native HTML and CSS when they do the job; every dependency should earn its place.
 
 ## Bundled scripts
 
 Run these from the skill folder with Python 3 (standard library only):
 
-- `scripts/contrast_check.py` — WCAG 2.x contrast ratios with pass/fail per use (body text, large text, UI components) and the nearest passing colours when a pair fails. Use it on every palette in Phase 06 and on every colour you change later.
+- `scripts/contrast_check.py` — WCAG 2.x contrast ratios with pass/fail per use (body text, large text, UI components) and the nearest passing colours when a pair fails. Use it on every palette in Phase 06 (including each exploration's) and on every colour you change later.
   `python3 scripts/contrast_check.py "#59616B" "#F7F6F3"` · `--file pairs.json` · `--matrix palette.json` · `--help` for formats.
 - `scripts/design_lint.py` — heuristic scan of a codebase or prototype for anti-AI-design tells: default-avoided libraries, emoji used as icons, purple-blue gradients, gradient text, heavy blur, spacing/radius/shadow/colour sprawl, oversized headings and filler copy. It lists things to review, not verdicts.
   `python3 scripts/design_lint.py path/to/project`
@@ -127,7 +130,7 @@ Run these from the skill folder with Python 3 (standard library only):
 1. Research before suggesting; understand the problem before proposing a solution.
 2. Treat the requested feature as a hypothesis, not as the problem. ("I want a dashboard" → what decisions are people trying to make?)
 3. Use evidence, not personal taste. Never fabricate research findings or competitor capabilities. Cite reliable sources with their dates.
-4. Explore alternatives before selecting a direction.
+4. Explore alternatives before selecting a direction, and never settle for your first design idea: show visual directions as real screens, critique your own work as a strict reviewer would, and refine it.
 5. Apply behavioural and psychological frameworks selectively — only where they connect to the problem, and say what each changes in the design.
 6. Ask for approval at the gates. Never start visual design before the research and screen structure are approved.
 7. Respect the user's brand, guidelines and constraints. When evidence points elsewhere, explain the alternative and let them decide — never silently override.

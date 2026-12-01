@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: visual-direction-exploration
+expected_outcome: |
+  Starts Phase 06 from the approved blueprint. Audits what the product must communicate visually and
+  analyses real visual references with sources, including at least one from outside expense or
+  finance software. Develops three genuinely different art directions (not one layout in three
+  palettes) and builds an actual sample of the same high-priority screen for each, with the same
+  information architecture and realistic, labelled illustrative content. Defines colour tokens with
+  hex values and measured contrast, and typography per role including numeric and table data.
+  Compares the directions' strengths and weaknesses, recommends one with reasons tied to the
+  research, and stops for the user to choose (Gate 2) without building the remaining screens. The
+  samples avoid the default-avoided libraries, emoji icons and purple-to-blue gradients.
+context:
+  scaffold_script: place-files.sh

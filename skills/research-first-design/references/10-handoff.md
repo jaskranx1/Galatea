@@ -18,15 +18,16 @@ The problem, the users, what we designed, why, and what's next.
 ## 4. User flows (Mermaid)
 ## 5. Information architecture
 ## 6. Screen inventory
-## 7. Final UI screens — paths or links, each with its purpose and states
-## 8. Design system — tokens for colour roles, spacing, type scale, radii, borders, elevation, motion, breakpoints
-## 9. Colour and typography specifications — values, usage rules, measured contrast
-## 10. Component library and sources — each library with version, licence (link) and why it was chosen
-## 11. Interaction specifications — trigger → behaviour → feedback → timing → edge cases
-## 12. Responsive behaviour — per breakpoint: layout, navigation, priority changes
-## 13. Accessibility considerations — per component: role, name, keyboard behaviour, focus order, announcements; plus test results
-## 14. Empty, loading, error and success states — per screen
-## 15. Outstanding assumptions, open questions and technical dependencies
+## 7. Visual direction — the chosen direction and why; the alternatives explored (link to the Gate 2 samples)
+## 8. Final UI screens — paths or links, each with its purpose and states
+## 9. Design system — tokens for colour roles, spacing, type scale, radii, borders, elevation, motion, breakpoints; components and variants
+## 10. Colour and typography specifications — values, usage rules, measured contrast
+## 11. Component library and sources — each library with version, licence (link) and why it was chosen
+## 12. Interaction specifications — trigger → user action → system response → visual feedback and timing → resulting state → error behaviour
+## 13. Responsive behaviour — per breakpoint: layout, navigation, priority changes
+## 14. Accessibility considerations — per component: role, name, keyboard behaviour, focus order, announcements; plus test results
+## 15. Empty, loading, error and success states — per screen
+## 16. Known limitations, outstanding assumptions, open questions and technical dependencies
 ## Decision log
 ```
 

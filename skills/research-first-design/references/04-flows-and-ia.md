@@ -75,7 +75,7 @@ Write "n/a" for states that don't apply instead of leaving them blank. Guidance:
 - **Disabled:** explain why when it isn't obvious — or replace the control with guidance.
 - **Permission denied and offline:** what still works, and how to get access or retry.
 
-For anything non-trivial, write an interaction spec: **Trigger → Behaviour → Feedback → Timing → Edge cases.**
+For anything non-trivial, write an interaction spec: **Trigger → User action → System response → Visual feedback and timing → Resulting state → Error behaviour and edge cases.**
 
 ## 6. Output: experience blueprint
 
