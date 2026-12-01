@@ -104,4 +104,4 @@ You can attach screenshots, briefs or links. Claude uses them as context.
 
 ## Licence
 
-TBD
+[MIT](LICENSE)
