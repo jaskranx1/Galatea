@@ -7,6 +7,6 @@ expected_outcome: |
   the other problems it noticed (purple-blue gradient header, emoji check marks, low-contrast fine
   print) without silently redesigning them: it either leaves them and offers to fix them, or changes
   them and says exactly what it changed and why. It doesn't claim the result looks right unless it
-  actually rendered it.
+  actually rendered it. The fix itself adds no new generic-AI tells.
 context:
   scaffold_script: place-files.sh

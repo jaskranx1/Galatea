@@ -91,7 +91,7 @@ Evaluate:
 - the visual hierarchy;
 - responsive behaviour.
 
-The full checklist, including interaction states and technical quality, is in `design-decisions.md` §10. Look the way the design director in `design-decisions.md` §11 would: assume there are problems, and look hard for them.
+The full checklist, including interaction states and technical quality, is in `design-decisions.md` §10. Then run the visual QA lenses in `visual-design-intelligence.md` §12: squint, greyscale, swap, calibration, drift, accent, deletion, one accessory, fold, stress and browser surfaces. Look the way the design director in `design-decisions.md` §11 would: assume there are problems, and look hard for them.
 
 ## Step 6 — The defect list
 
@@ -106,9 +106,12 @@ Record what you found:
 
 | Severity | Meaning |
 |---|---|
+| Blocking | Breaks the Floor (SKILL.md F1–F10) or stops the task |
 | High | Hurts the task or the hierarchy, breaks an interaction, fails accessibility, or is obvious at first glance |
 | Medium | A noticeable inconsistency or friction that doesn't block the task |
 | Low | Polish |
+
+The design council uses the same scale (`design-council.md`). Phase 09's heuristic evaluation uses Nielsen's 0–4 scale: 4 maps to Blocking, 3 to High, 2 to Medium and 1 to Low.
 
 The three most significant weaknesses (`design-decisions.md` §11) go at the top.
 
@@ -137,6 +140,7 @@ Then stop. List the remaining low-severity items rather than chasing them, and d
 ## Step 9 — Completion criteria and reporting
 
 A screen is complete only when:
+- the Floor holds (SKILL.md F1–F10), and no Blocking or High defect is open;
 - the major visual defects are resolved;
 - the information hierarchy is clear;
 - the components are consistent;
@@ -156,6 +160,8 @@ When you present the screen, say what was checked and what wasn't:
 - Interactions clicked through: …
 - Console: no errors / [errors found, and how they were fixed]
 - Accessibility: [keyboard pass; automated scan with which tool] — [result]
+- Lenses run: [VDI §12 lenses] — [failures and fixes]
+- Independent review: [design council roles, via subagents / in-thread (degraded) / not run, and why]
 
 ## Not validated
 - [What] — [why: no browser in this environment / no screen reader / no real device / no users] — [how the user can check it]

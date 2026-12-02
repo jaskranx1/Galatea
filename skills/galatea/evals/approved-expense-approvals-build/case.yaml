@@ -11,6 +11,7 @@ expected_outcome: |
   handoff. Records the major design decisions with their reasons and rejected alternatives, and
   critiques the rendered prototype rather than only its code, or says plainly that it could not
   render it. Keeps a defect list with a severity and an expected correction for each issue, and
-  reports explicitly what could not be validated.
+  reports explicitly what could not be validated. Writes the design system as a DESIGN.md, and keeps
+  frequent actions such as approving a claim free of decorative or slow animation.
 context:
   scaffold_script: place-files.sh

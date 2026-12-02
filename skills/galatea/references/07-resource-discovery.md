@@ -57,7 +57,7 @@ These are initial discovery references, not recommendations and not mandatory de
 
 **Also: illustrations, images and photos.** The product's own or commissioned work comes first.
 - Illustration: [Open Doodles](https://www.opendoodles.com/) · [unDraw](https://undraw.co/) · [Open Peeps](https://www.openpeeps.com/) · [Humaaans](https://www.humaaans.com/) · [DrawKit](https://www.drawkit.com/). Avoid generic illustration with no connection to the product.
-- Photos: [Pexels](https://www.pexels.com/) · [Unsplash](https://unsplash.com/) · [Wikimedia Commons](https://commons.wikimedia.org/) · [Openverse](https://openverse.org/). Licences vary per image.
+- Photos: [Pexels](https://www.pexels.com/) · [Unsplash](https://unsplash.com/) · [Wikimedia Commons](https://commons.wikimedia.org/) · [Openverse](https://openverse.org/). Licences vary per image. Suggest individual photos and let the user download them, or use the site's official API or connector and follow its attribution rules. Never scrape or bulk-download: Pexels' terms forbid automated collection. Photos come after the material inventory in `visual-design-intelligence.md` §9.2.
 
 **8. Shader and WebGL effects.** [The Book of Shaders](https://thebookofshaders.com/) (for learning) · [Paper Shaders](https://shaders.paper.design/) · [three.js](https://threejs.org/) · [Shadertoy](https://www.shadertoy.com/), a huge gallery of shaders, many under a non-commercial licence (§8). Read §6 first: shaders are the easiest way to hurt performance and readability.
 
@@ -95,7 +95,7 @@ Automated tools find only some of the problems. Phase 09 covers manual checks an
 **18. Realistic mock data and content generation.** [Faker](https://fakerjs.dev/) (locale-aware names, addresses and dates) · [Mock Service Worker](https://mswjs.io/) (mock APIs, including slow and failing responses for loading and error states) · [Mockaroo](https://www.mockaroo.com/) (dataset generator with free and paid plans) · [Big List of Naughty Strings](https://github.com/minimaxir/big-list-of-naughty-strings) (edge-case input) · [Falsehoods programmers believe about names](https://www.kalzumeus.com/2010/06/17/falsehoods-programmers-believe-about-names/). Generated data is still illustrative data:
 - label it as illustrative;
 - include worst cases (long names, empty values, many items);
-- never let it pose as real metrics (`08-anti-ai-design.md` #10).
+- never let it pose as real metrics (SKILL.md, Floor F8).
 
 **19. Responsive testing and browser compatibility.** [Baseline](https://web.dev/baseline) · [Can I use](https://caniuse.com/) · [MDN browser compatibility data](https://github.com/mdn/browser-compat-data) · [Playwright](https://playwright.dev/) (screenshots in Chromium, Firefox and WebKit at any viewport size) · [Responsively App](https://responsively.app/) (many viewports side by side). Emulators don't replace a real phone for touch, performance and haptics.
 
@@ -231,6 +231,12 @@ Check each candidate against official sources, not a blog post or a directory li
 
 Never recommend a resource just because it's popular, and never assume something is open source because it's free.
 
+**Third-party agent skills, design kits and MCP servers** need one more check, because they change how the agent works:
+- Read every file before installing. Scripts and hooks run code, and hooks can change the agent's settings.
+- Install hooks only with the user's explicit approval.
+- Prefer adopting a kit's methods over installing its house style: a kit's fixed look (required hover lifts, banned hues, a single font list) can conflict with the approved direction and with this skill's rules.
+- For an MCP server, check who runs it, what it can read and write, and its free limits.
+
 ### Kinds of licence, and examples worth knowing
 
 Licences differ, and they change. These examples show the differences to look for. Verify the current terms yourself, because they may have changed since this was written.
@@ -243,7 +249,7 @@ Licences differ, and they change. These examples show the differences to look fo
   - **Fontshare** fonts use the foundry's own free font licence, not the SIL Open Font License.
 - **Free asset licences:**
   - Fonts: most Google Fonts families use the SIL OFL, but check each family.
-  - Photos: the Unsplash and Pexels licences are free but not CC0, and they restrict some uses.
+  - Photos: the Unsplash and Pexels licences are free but not CC0, and they restrict some uses. Both bar compiling photos into a competing service; Pexels also bars scraping, bulk or automated collection, and machine-learning use. Unsplash+ images carry a separate paid licence that bars AI and machine-learning use.
   - Creative Commons licences on Openverse and Wikimedia Commons vary per file (CC0, attribution-only, NonCommercial and others).
 - **Licences that vary per item:**
   - **Shadertoy shaders:** many carry the non-commercial CC BY-NC-SA 3.0, which is widely reported as the site's default unless the author states otherwise. Check the shader's header and the site's terms before using one in a commercial product.

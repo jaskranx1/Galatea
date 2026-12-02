@@ -56,31 +56,38 @@ Find **at least 3–5 real products that solve a similar problem**, when enough 
 
 Starting points, checked on 2 December 2026. Access terms and contents change, so check them again when you use them.
 
-| Source | What it offers | Best for | Access |
+**The test for a source is whether you can see it in this session.** A library behind a login you don't have gives you nothing, however good it is. Use the free, openly viewable sources first. Use account-based libraries only through the user's connector or account.
+
+**Free, no account needed**
+
+| Source | What it offers | Best for | Notes |
 |---|---|---|---|
-| [Mobbin](https://mobbin.com/) | Screens, multi-step flows, UI elements and website sections from real mobile apps, web apps and websites | Breadth: seeing how many products handle the same task | A free account is limited; flows need a paid plan |
-| [Page Flows](https://pageflows.com/) | Screen recordings of user flows with step annotations, plus screenshots, UI elements and emails (iOS, Android, web) | Actual interaction behaviour: transitions, timing, feedback | Paid, with a low-cost trial |
-| [UX Archive](https://uxarchive.com/) | A long-running library of mobile (iOS) user flows broken into step-by-step screens | Older iOS flows, and how a flow changed over time | Refused automated access when checked, so its current state is unconfirmed. uxarchive.app is a different product |
-| [UI Discovery](https://uidiscovery.com/) | Real websites, web apps, dashboards, iOS screens, page sections and multi-screen flow studies | Web and dashboard references | Previews are free; full-size views need a paid plan |
-| [Refero](https://refero.design/) | Curated real web and iOS screens, user flows and UI patterns | Searching screens by pattern or element | Limited free access and paid plans. The site renders only in a full browser |
-| [Nicelydone](https://nicelydone.club/) | Screens, user flows and UI components from real SaaS web apps | SaaS flows: onboarding, billing, settings, permissions | A free account with limited viewing; paid plans |
-| [SaaSFrame](https://www.saasframe.io/) | SaaS websites, product screens, patterns, user flows and emails | SaaS product screens and flows | A free account sees part of each flow (the first three steps when checked); paid plans |
-| [Good UX by Appcues](https://goodux.appcues.com/) (formerly Really Good UX) | Screenshot examples with short write-ups: onboarding, product tours, upsell prompts, surveys, feature releases | In-app guidance and onboarding | Free. Published by an in-app onboarding vendor, so expect a tilt toward tours, tooltips and modals |
-| [Growth.Design case studies](https://growth.design/case-studies) | About 50 slide-story case studies of real products' flows, each naming the psychological principles at work and citing sources | The psychology behind a decision | Free |
-| [UX Bites by Built for Mars](https://builtformars.com/archive/ux-bites) | Short breakdowns of single UX moments in real products | Small details, and why they work | Much of the archive needs a paid membership. The old uxbites.com domain no longer hosts it |
-| [Spotted in Prod](https://spottedinprod.com/) | Community-submitted clips of standout details in iOS apps | iOS interaction and motion details | Free to browse |
-| [Design Spells](https://www.designspells.com/) | Write-ups of small interaction details in real products ("design details that feel like magic") | Micro-interactions and motion, for polish rather than core flows | Free |
+| [Pixlpin](https://pixlpin.com/) | Over 70,000 screens from real apps and websites, grouped by app, each with descriptive alt text | Breadth: how many real apps lay out the same kind of screen | App pages are viewable without an account. Its MCP server allows two free requests a day (a search, or up to ten screens); more needs a paid plan |
+| [Good UX by Appcues](https://goodux.appcues.com/) (formerly Really Good UX) | Screenshot examples with short write-ups: onboarding, product tours, upsell prompts, surveys, feature releases | In-app guidance and onboarding | Published by an in-app onboarding vendor, so expect a tilt toward tours, tooltips and modals |
+| [Growth.Design case studies](https://growth.design/case-studies) | About 50 slide-story case studies of real products' flows, each naming the psychological principles at work and citing sources | The psychology behind a decision | |
+| [Spotted in Prod](https://spottedinprod.com/) | Community-submitted clips of standout details in iOS apps | iOS interaction and motion details | |
+| [Design Spells](https://www.designspells.com/) | Write-ups of small interaction details in real products | Micro-interactions and motion, for polish rather than core flows | |
+
+**Primary evidence, always free and often the best there is** (see `02-research.md` §3, "Study the actual product"):
+- The product itself: its free tier, trial, public demo, sandbox or interactive tour.
+- Help-centre articles, which usually walk through a flow step by step and describe what happens when things go wrong.
+- Walkthrough and review videos.
+- App-store screenshots and release notes.
+- Public design-system documentation, which often states type scales, colour and spacing exactly.
+- Changelogs, and the product team's own design or engineering writing.
+
+**With the user's connector or account**
+
+| Source | What it offers | Use it when |
+|---|---|---|
+| [Mobbin](https://mobbin.com/) | Screens, multi-step flows, UI elements and website sections from real mobile and web products | A Mobbin connector is installed: it searches flows, screens and sections and returns the actual images. Without one, a free account is limited and flows need a paid plan |
+| [Refero](https://refero.design/) | Curated web and iOS screens and user flows, searchable by pattern | The user has a Refero plan that includes its MCP server. The site renders only in a full browser |
+
+Mostly paid libraries, such as Page Flows, UI Discovery, Nicelydone, SaaSFrame and UX Bites, give an agent nothing without the user's account. Suggest one only if the user already has access, and then analyse only the screenshots they share.
 
 **Don't rely on one source.** Across the set, combine at least two kinds of evidence: a library capture plus the product's help centre, a walkthrough video, app-store screenshots, or a public demo. Every library has blind spots and a selection bias.
 
-**Other accessible evidence** (see `02-research.md` §3, "Study the actual product"):
-- Help-centre articles, which usually walk through a flow step by step and describe what happens when things go wrong.
-- Public demos, sandboxes and interactive product tours.
-- Walkthrough and review videos.
-- App-store screenshots and release notes.
-- Changelogs, and the product team's own design or engineering writing.
-
-**Connectors.** If your environment has a connector for one of these libraries (for example a Mobbin connector), use it: it returns the actual screens of real flows. Look at the images and describe only what they show, and cite the library's link for each one. The user's plan limits still apply.
+**Connectors.** When a connector returns screens, look at the images and describe only what they show, and cite the library's link for each one. The user's plan limits still apply.
 
 **Access honesty.** If a source needs a login or a subscription you don't have, don't describe its contents. Record it as "not accessed", use other accessible evidence instead, and tell the user what a logged-in review would add. Partial access is partial evidence: if you could see only the first three steps of a flow, you saw three steps, and the rest is unobserved. Don't create accounts with anyone's details, bypass paywalls, or scrape against a site's terms.
 
@@ -97,7 +104,7 @@ Also record:
 - **States:** loading, empty, error, success, and alternative paths such as cancelling part-way, editing, permission denied, offline, partial data, and first-time versus returning users. Help-centre articles often document the states a library doesn't show.
 - **Platform:** where the evidence came from. Behaviour often differs between iOS, Android and web.
 
-**Watch the interaction whenever you can.** Recordings (Page Flows, product videos, Spotted in Prod clips), public demos and live products show behaviour. A screenshot shows one moment. Don't infer transitions, timing, hover behaviour, validation or system responses from a still image.
+**Watch the interaction whenever you can.** Recordings (product videos, Spotted in Prod clips, Design Spells write-ups), public demos and live products show behaviour. A screenshot shows one moment. Don't infer transitions, timing, hover behaviour, validation or system responses from a still image.
 
 **Don't invent missing flow steps.** If the evidence jumps from step 3 to step 5, write "step 4 not observed". For each claim, record whether it was **observed** (you saw it), **documented** (the product's own help or docs say so) or **inferred** (label it as an assumption).
 

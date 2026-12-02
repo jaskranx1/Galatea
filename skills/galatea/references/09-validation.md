@@ -25,7 +25,25 @@
 
 **Task-based evaluation** — for each key task, count the steps and decisions, note where users could go wrong and any time-critical moments, and compare against the success criteria from Phase 04.
 
-Also check the information hierarchy (does the most important thing win?), navigation (can users tell where they are and where they can go?), error prevention, consistency and standards, recognition rather than recall, and feedback and system visibility. Can someone understand what to do without extra explanation?
+Also check the information hierarchy (does the most important thing win?), navigation (can users tell where they are and where they can go?), error prevention, consistency and standards, recognition rather than recall, and feedback and system visibility. Can someone understand what to do without extra explanation? Check cognitive load with the list in `design-decisions.md` §6.
+
+**Stress lenses.** Walk each key task as two or three of these people. Use the project's real personas from Phase 03 first; these archetypes only add stress. Label their findings as heuristic evaluation, not research.
+
+| Lens | Who | What breaks for them |
+|---|---|---|
+| Alex | An impatient expert | No keyboard path, no bulk actions, too many clicks, forced tours, slow motion on frequent actions |
+| Jordan | A confused first-timer | Jargon, icon-only controls, hidden navigation, no clear next step, errors that blame |
+| Sam | Someone using assistive technology | Missing names and focus, keyboard traps, colour-only meaning, motion without a reduced path, 200% zoom |
+| Riley | A stress tester | Long names, empty data, double submits, errors mid-flow, the back button, slow networks |
+| Casey | A distracted phone user | One-handed reach, interruptions and lost state, small targets, poor connection |
+
+| Interface | Lenses to start with |
+|---|---|
+| Marketing or landing page | Jordan, Riley, Casey |
+| Dashboard, admin, data-heavy tool | Alex, Sam |
+| Checkout or e-commerce | Casey, Riley, Jordan |
+| Onboarding | Jordan, Casey |
+| Forms and wizards | Jordan, Sam, Casey |
 
 ## 2. Accessibility (WCAG 2.2 AA baseline)
 
@@ -86,6 +104,8 @@ Prioritise by impact using Nielsen's severity scale: 0 = not a problem · 1 = co
 |---|---|---|---|---|---|---|
 
 Fix what you can within the approved scope; list the rest with recommendations.
+
+At Full and Focused depth, run this review with fresh eyes as well: the council's usability and access lens and design director (`design-council.md` §5) see what the builder can't. Without subagents, run them in-thread and mark the report as degraded.
 
 ## 6. Be honest about what was tested
 

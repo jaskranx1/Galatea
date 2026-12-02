@@ -80,7 +80,7 @@ Starting points — explore beyond them:
 - UX Collective — https://uxdesign.cc/ (practitioner essays; treat as opinion unless they cite evidence)
 
 **Real product interfaces, user flows and interaction details**
-Mobbin · Page Flows · UX Archive · UI Discovery · Refero · Nicelydone · SaaSFrame · Good UX by Appcues (formerly Really Good UX) · Growth.Design case studies · UX Bites by Built for Mars · Spotted in Prod · Design Spells. Links, what each one offers, and access notes are in `02-product-flow-research.md` §4.
+Free: Pixlpin · Good UX by Appcues · Growth.Design case studies · Spotted in Prod · Design Spells, plus the products themselves. Through the user's connector or account: Mobbin · Refero. Links, what each one offers, and access notes are in `02-product-flow-research.md` §4.
 
 **Product design & interface inspiration**
 - Godly — https://godly.website/
@@ -94,7 +94,7 @@ Mobbin · Page Flows · UX Archive · UI Discovery · Refero · Nicelydone · Sa
 - Academic work via Google Scholar or the ACM Digital Library (CHI, CSCW) for behaviour and interaction questions.
 - Official product documentation, real user reviews (app stores, G2, Capterra, Trustpilot), community forums and Reddit, product walkthroughs.
 
-Several interface libraries (Mobbin, Page Flows, Refero and others) keep most content behind an account or paid plan. If you couldn't access it, don't describe it — note the gap and suggest the user review it if they have access.
+Account-based libraries (Mobbin, Refero) show only what the user's connector or account allows. If you couldn't access something, don't describe it — note the gap and suggest the user review it if they have access.
 
 Use these sources to understand patterns, flows, interaction decisions and conventions — not to copy UI. Inspiration galleries (Godly, Awwwards, SiteInspire) show craft and visual ideas, mostly for marketing sites; they are weak evidence for product usability.
 

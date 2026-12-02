@@ -7,6 +7,8 @@ Only start this phase after the user has approved the experience structure (Gate
 
 Work as a senior product designer, creative director, visual design specialist and design systems architect at once. **Explore, experiment, compare, challenge, refine — then decide.** The first visually acceptable idea is usually the most generic one, because it's the idea every generator reaches first. The aim is an interface that looks intentionally designed by an experienced product designer, not assembled from a conventional AI template.
 
+This file is the procedure: what to produce and when. The visual craft (surface modes, the rut, direction lines, colour, type, space, surfaces, motion and the QA lenses) is in `visual-design-intelligence.md` (VDI). Read it before starting.
+
 ## Contents
 - Scale it to the depth
 - 6.1 Visual design audit
@@ -41,13 +43,17 @@ Revisit the approved research, flows, screen inventory, competitor analysis and 
 - How will users tell primary actions from secondary ones?
 - Where can the product establish its own visual identity?
 
+**Set the surface mode** for each surface in the screen inventory (VDI §1): Operate, Read, Persuade or Experience. It sets how bold the visual expression can be.
+
+**Name the rut** (VDI §2): the page every generator would make for this brief, and its predictable opposite. Check it against the calibration list in `08-anti-ai-design.md`. The directions must beat it, or take the standing exit on purpose.
+
 Write the personality as two or three words plus what it is not — "calm, precise, trustworthy — not playful, not flashy" — and trace each word to research: who the users are and what they need to feel in order to act. Take into account the brand identity, business positioning, existing design assets (brand guide, design system, tokens in the codebase), competitors' visual language (Phase 02) and what the product actually does.
 
 Don't choose a style because it's trending. Don't use dark mode merely to look premium — offer it when the usage context or user preference calls for it, and design it properly. If the user has brand guidelines or a design system, start from them; where they cause a usability or accessibility problem, show the evidence and propose the smallest change that fixes it.
 
 ### Visual references
 
-Study **5–8 visual references from real products** when enough good ones exist. Don't restrict yourself to the same industry: exceptional products from other fields often show exactly the craft you need — a timetable's density, a newspaper's typographic hierarchy, a music app's handling of long lists. Real product libraries (Mobbin, Refero, Nicelydone, SaaSFrame and others — see `02-product-flow-research.md` §4) show shipped screens at real density. Inspiration galleries (Godly, Awwwards, SiteInspire — see Phase 02) help for craft, though they are weak evidence for usability.
+Study **5–8 visual references from real products** when enough good ones exist. Don't restrict yourself to the same industry: exceptional products from other fields often show exactly the craft you need — a timetable's density, a newspaper's typographic hierarchy, a music app's handling of long lists. Real product sources (Pixlpin, public design systems, the products themselves, and Mobbin or Refero through the user's connector — see `02-product-flow-research.md` §4) show shipped screens at real density. Inspiration galleries (Godly, Awwwards, SiteInspire — see Phase 02) help for craft, though they are weak evidence for usability.
 
 For each reference, investigate: (1) layout composition, (2) typography, (3) content hierarchy, (4) information density, (5) colour relationships, (6) component treatment, (7) interaction design, (8) use of whitespace, (9) navigation and (10) visual differentiation. Don't just collect screenshots: explain what makes the reference successful, which specific principles are worth adapting, and what isn't.
 
@@ -73,21 +79,21 @@ Don't go straight to a single direction. Develop **three genuinely different dir
 
 Possible starting points, not templates — choose what suits this product: editorial minimalism · Swiss international design · modern neo-brutalism · contemporary enterprise · quiet luxury · data-driven precision · functional minimalism · neo-futurism · modernist typography · asymmetric grid systems · experimental information design · refined industrial aesthetics.
 
-Give each direction a short descriptive name and define:
+**Start from different worlds, not different colours.** Give each direction a different World line (VDI §3): the subject's own material culture, an unrelated field with the right discipline, or the standing exit. Keep the three as far apart as the brief allows. At Full depth, the direction round in `design-council.md` §4 can generate candidates in parallel, from independent agents.
 
-**A. Visual personality** — what makes it distinctive, what product personality it establishes, and why it suits the target audience.
+Give each direction a short descriptive name, its **five direction lines** (VDI §3: product, character, world, moments, signature), and define:
 
-**B. Colour philosophy** — colour relationships, background and surface treatment, accent usage, text contrast, semantic colours, and light and dark behaviour where relevant.
+**A. Colour philosophy** — colour relationships, background and surface treatment, accent usage, text contrast, semantic colours, the harmony type (VDI §5.5), and light and dark behaviour where relevant.
 
-**C. Typography philosophy** — typefaces, typographic personality, heading structure, body text, labels and metadata, numeric typography, text density and readability.
+**B. Typography philosophy** — typefaces, typographic personality, heading structure, body text, labels and metadata, numeric typography, text density and readability.
 
-**D. Layout philosophy** — grid system, alignment, content width, whitespace, information density, section composition, navigation placement.
+**C. Layout philosophy** — grid system, alignment, content width, whitespace, information density, section composition, navigation placement.
 
-**E. Component aesthetics** — buttons, inputs, dropdowns, tables, cards, tabs, navigation, filters, dialogs, data visualisation.
+**D. Component aesthetics** — buttons, inputs, dropdowns, tables, cards, tabs, navigation, filters, dialogs, data visualisation.
 
-**F. Signature visual elements** — what makes the product recognisable beyond its logo: a typographic treatment, a navigation system, a layout composition, a data presentation style, a carefully designed interaction language. Never decoration added just to look different. The creative opportunities are a good source of these.
+**E. Signature visual elements** — expand the Signature line: what makes the product recognisable beyond its logo, and where it appears. The creative opportunities are a good source.
 
-**G. Principles** — three or four design principles the direction lives by, each with what it means and what it doesn't:
+**F. Principles** — three or four design principles the direction lives by, each with what it means and what it doesn't:
 
 | Principle | This means | This doesn't mean |
 |---|---|---|
@@ -110,7 +116,7 @@ Keep the screen, content and functionality identical across the three samples so
 
 Samples are explorations, not production. Build one screen per direction, to a quality that lets the user judge typography, colour, density and components, and don't extend them to other screens before Gate 2.
 
-Every sample is built with the decision checks in `design-decisions.md` and follows the anti-AI-design rules (Phase 08) and the default-avoid list. For icons, use a candidate family that isn't on the list, or a few purposeful inline SVGs; the final family is confirmed in Phase 07. Measure the contrast of each sample's palette. Build and check each sample with the implementation workflow at exploration quality (`implementation-workflow.md`): render it at desktop and mobile widths, look at the result before presenting it, and critique what you see, not what you intended. If you can't render, say so.
+Before building, score each sample's plan with the six-axis critique in `design-decisions.md` §11. Every sample is built with the decision checks in `design-decisions.md` and the craft in VDI, and follows the anti-AI-design rules (Phase 08) and the default-avoid list. For icons, use a candidate family that isn't on the list, or a few purposeful inline SVGs; the final family is confirmed in Phase 07. Measure the contrast of each sample's palette. Build and check each sample with the implementation workflow at exploration quality (`implementation-workflow.md`): render it at desktop and mobile widths, look at the result before presenting it, and critique what you see, not what you intended. If you can't render, say so.
 
 Where the samples go:
 - **Code project or Claude Code:** `design/explorations/direction-a-[name].html`, `direction-b-[name].html` and `direction-c-[name].html` — standalone, no build step — plus `design/explorations/index.html` linking the three with a one-line summary of each, so the user can open and compare them in a browser.
@@ -132,7 +138,7 @@ Go beyond a primary, a secondary and an accent colour. Ground colour in the prod
 - A data-visualisation palette if needed — distinguishable for people with colour-vision deficiencies, and never the only way to tell series apart
 - Light and dark values, where relevant
 
-Build tonal scales for the main hues, so hover, pressed and subtle-background states come from the system instead of ad-hoc tints. Defining colours in OKLCH makes even lightness steps easier; always give **hex values** as well.
+Build tonal scales for the main hues, so hover, pressed and subtle-background states come from the system instead of ad-hoc tints. Generate them with `scripts/palette.py` from the brand or direction's seed colour (`--status --dark` adds status and dark roles, `--css` prints tokens), then adjust by eye in the sample. The rules for ramps, the brand fill step, neutrals and harmony are in VDI §5. Always give **hex values**, and record the seed and flags so the palette can be regenerated.
 
 | Token | Hex | Role | Used on / with | Measured contrast |
 |---|---|---|---|---|
@@ -189,15 +195,13 @@ Define every role:
 | Caption | | | | | | |
 | Microcopy | | | | | | |
 
-Also specify:
-- **Families and weights.** One family is often enough; two is the usual maximum. Use few weights.
-- **Numerals.** Tabular figures for tables and changing numbers; right-aligned amounts with consistent decimals; clear differences between 0/O and 1/l/I; a monospaced or tabular option for codes and IDs.
-- **Line height and spacing.** Body text around 1.4–1.6, headings tighter. Tighten large headings slightly if needed; don't track body text.
-- **Rhythm.** Line heights and spacing that sit on the spacing scale, so pages have a steady vertical rhythm.
-- **Scale.** A modular type scale with fluid sizes (for example CSS `clamp()`), with headings sized to their place in the hierarchy, not to fill space. Don't make headings big just to look modern.
-- **Data-heavy products.** Numbers, labels, dates, percentages and table content must be easy to scan. Test the scale at real density, with worst-case content.
-- **Practicalities.** Language and character support, licence, loading strategy (subsetting, `font-display`, self-hosting vs CDN) and the fallback stack.
-- **Resilience.** Text must survive 200% zoom and user text-spacing overrides (SC 1.4.4, 1.4.12).
+Also specify, using the values in VDI §6:
+- **Families and weights**, with the reason for each family.
+- **Scale:** the ratio for each surface mode, and fluid sizes for display.
+- **Metrics:** measure, line heights, tracking, and the space around headings.
+- **Numerals:** tabular figures where numbers align or change; clear differences between 0/O and 1/l/I; a tabular or mono option for codes and IDs.
+- **Data-heavy products:** test the scale at real density, with worst-case content.
+- **Practicalities:** language and character support, licence, loading strategy and the fallback stack.
 
 Sources to explore — verify each licence: Fontshare, Google Fonts, Velvetyne, Fontsource (self-hosting packages), Bunny Fonts, Collletttivo, The League of Moveable Type, Atkinson Hyperlegible (designed for legibility). Links are in `07-resource-discovery.md`.
 
@@ -213,13 +217,49 @@ For each key screen type, write a short composition note: grid and columns, cont
 
 Once the direction is approved, turn it into the foundation Phase 07 builds on.
 
-**Design tokens:** colour · typography · spacing (a 4- or 8-based scale) · radius (two or three values, each with a defined use) · border · elevation (only where it shows layering) · motion (durations and easings) · grid and layout (breakpoints, columns, container widths) · icon sizes. In code, use CSS custom properties or the project's theming system; the W3C Design Tokens Community Group format works well for interchange.
+**Design tokens:** colour · typography · spacing (a 4- or 8-based scale) · radius (two or three values, each with a defined use) · border · elevation (only where it shows layering) · motion (named by purpose, such as `state-change` and `surface-enter`, with durations and easings from VDI §10) · grid and layout (breakpoints, columns, container widths) · icon sizes. In code, use CSS custom properties or the project's theming system; the W3C Design Tokens Community Group format works well for interchange.
 
 **Component foundations,** for the components the screens actually need: buttons · input fields · select menus · search · navigation · tabs · tables · cards · badges · tooltips · dialogs · drawers · toasts · pagination · date pickers · filters. The list is a checklist, not a quota. Don't create components for the sake of having a library: every component needs a clear usage context.
 
 **Component variants,** where they're used: primary · secondary · tertiary · destructive · disabled · selected · compact · expanded.
 
 Keep components visually and behaviourally consistent. Their full states are designed in Phase 07 (§7.7). In a code project, write this up in `design/06-design-system.md` alongside the tokens file.
+
+**DESIGN.md.** Also write the system as a `DESIGN.md` at the project root, so later agents and design tools apply it without this conversation. Use the open DESIGN.md format (`google-labs-code/design.md`, version alpha): YAML front matter with the tokens, then Markdown sections in this order, omitting any that don't apply:
+
+```markdown
+---
+version: alpha
+name: [Project] design system
+description: [one line: the direction's name and character]
+colors:
+  bg-page: "#F6F7F9"
+  text: "#2F3237"
+  accent-fill: "#1669E6"
+typography:
+  body: { fontFamily: "[family]", fontSize: 16px, fontWeight: 400, lineHeight: 1.55 }
+rounded: { control: 8px, card: 14px }
+spacing: { xs: 4px, sm: 8px, md: 16px, lg: 24px, xl: 48px }
+motion:
+  state-change: { duration: 120ms, timingFunction: "cubic-bezier(0.23, 1, 0.32, 1)" }
+components:
+  button-primary: { backgroundColor: "{colors.accent-fill}", textColor: "#FFFFFF", rounded: "{rounded.control}" }
+---
+## Overview
+The direction lines and the surface modes.
+## Colors
+## Typography
+## Layout
+## Elevation & Depth
+## Shapes
+## Motion & Micro-interaction
+## Voice & Content Strategy
+## Components
+## Do's and Don'ts
+Rules learned from the user's corrections, house-style waivers, and what the brand must never do.
+```
+
+If the project already has a DESIGN.md, update it and keep its conventions. It grows through Phase 07 and is finalised in the handoff (Phase 10).
 
 ## 6.8 Gate 2 — visual direction approval
 
@@ -233,8 +273,9 @@ Keep components visually and behaviourally consistent. Their full states are des
 7. The layout exploration
 8. Component styling
 9. The creative opportunities: at least three, each with its costs and your recommendation (`07-resource-discovery.md` §5)
-10. The proposed design tokens
-11. Your recommended direction and the reasoning behind it
+10. The council's ranking and the director's notes, when a direction round ran (`design-council.md` §4), or a note that it ran in-thread
+11. The proposed design tokens
+12. Your recommended direction and the reasoning behind it
 
 Compare the directions honestly:
 
@@ -247,7 +288,7 @@ Compare the directions honestly:
 | Accessibility (measured) | | | |
 | Implementation effort | | | |
 
-Recommend one, with reasons drawn from the research, the users' tasks and the principles — the final direction should be a deliberate design decision, not your default taste. Then ask the user to choose a direction, request changes, or combine elements from several. If they combine, check that the parts still work together (typefaces and palettes interact), update the sample to show the combination, and confirm it before building.
+Recommend one, with reasons drawn from the research, the users' tasks and the principles — the final direction should be a deliberate design decision, not your default taste. Recommend the direction a strong design lead would fight for, not the safest average of the three, as long as the research supports it. Then ask the user to choose a direction, request changes, or combine elements from several. If they combine, check that the parts still work together (typefaces and palettes interact), update the sample to show the combination, and confirm it before building.
 
 If you already know which significant libraries the recommended direction needs (for example, a data grid for a table-heavy product), you may include the resource shortlist from `07-resource-discovery.md` so both can be approved at once.
 
@@ -257,10 +298,10 @@ Don't start full screen production until the direction is approved. Record the d
 
 ```markdown
 # Visual direction — [project]
-## Visual design audit — what the product must communicate; personality and what it is not (with the research behind it)
+## Visual design audit — what the product must communicate; personality and what it is not (with the research behind it); the surface modes; the rut
 ## Visual references — table, and the principles worth adapting
 ## Creative opportunities — at least three: where, what each replaces, what it does for the user, techniques or resources, costs and risks, recommendation
-## Art directions — A, B, C: personality, colour, typography, layout, components, signature elements, principles
+## Art directions — A, B, C: direction lines, colour, typography, layout, components, signature elements, principles
 ## Sample screens — links or artifacts
 ## Comparison and recommendation
 ## Your requested direction vs the research-supported alternative (if they differ) — decision needed
@@ -272,4 +313,4 @@ Don't start full screen production until the direction is approved. Record the d
 ## Decisions I need from you
 ```
 
-After approval, add the design-system foundation (§6.7).
+After approval, add the design-system foundation and DESIGN.md (§6.7).

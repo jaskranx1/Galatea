@@ -1,0 +1,169 @@
+# Design council: independent review and multi-agent reasoning
+
+**Use it at Full depth** for the Phase 06 directions, the Gate 3 benchmark, the final review and contested decisions; **at Focused depth** for the benchmark and the final review; and **whenever the user asks** for an independent review.
+
+The thread that built a design is its weakest reviewer: it knows what it meant, so it sees the intent instead of the screen. A reviewer with fresh context sees what a user sees. Agents that reason independently and then confront each other's reasons find better solutions than one agent agreeing with itself.
+
+## Contents
+1. Roles
+2. Independence rules
+3. When to convene
+4. The direction round
+5. The review round
+6. The challenge round
+7. Synthesis and scoring
+8. Running it: subagents or in-thread
+9. Role cards
+
+## 1. Roles
+
+| Role | Job | Sees | Never sees |
+|---|---|---|---|
+| **Orchestrator** (the builder) | Prepares the packets, runs the rounds, synthesises, fixes, reports | Everything | Nothing withheld |
+| **Direction generator** (2–3) | Proposes one direction from an assigned starting world | The brief packet and its starting world | The other generators' work |
+| **Design director** | Judges the rendered result as a stranger would | Screenshots or the running page, the brief packet, the approved direction lines | The builder's rationale, the decision log, the defect list |
+| **Usability and access lens** | Walks the key tasks as specific people; checks access | Screenshots or the running page, the key tasks, the personas | The builder's rationale |
+| **Evidence checker** | Runs the deterministic checks and reports facts | The code or page, the bundled scripts, a browser | Nothing withheld; it judges nothing |
+| **Challenger** | Argues for the strongest alternative to one contested decision | The decision, its evidence, the alternative | Nothing withheld |
+
+## 2. Independence rules
+
+1. **Restricted inputs.** Reviewers get the design and the brief, never the builder's reasoning. They read the page, not the intent.
+2. **Inventory first.** The director describes the design in its own words before it reads the direction lines it judges against.
+3. **Generators work blind.** They don't see each other's output until synthesis.
+4. **Judgement before measurement.** The evidence checker's results enter synthesis only after the director has given its verdict, so numbers don't anchor taste.
+5. **Read-only.** No reviewer edits files. The orchestrator fixes.
+6. **Findings are visible or measurable.** Each points at something on screen or in a measurement. "A direction I wouldn't have chosen" is not a finding.
+7. **No invented weaknesses.** If the reviewer finds fewer problems than expected, it says so.
+
+## 3. When to convene
+
+| Depth | Direction round | Review round | Challenge round |
+|---|---|---|---|
+| Full | Phase 06: 2–3 generators, then the director ranks the samples | The Gate 3 benchmark, and the final review before Phase 08 | Whenever the director and the builder disagree on a significant point, or the user asks |
+| Focused | None | The benchmark (director and evidence checker), and the final review | When needed |
+| Quick | None | The evidence checker, plus one in-thread director pass for a visible change | None |
+
+Each subagent starts cold and costs tokens: prefer fewer, well-briefed agents. Give each a budget of one inspection, one report and no follow-up questions. If the user has said not to use subagents, run the roles in-thread (§8).
+
+## 4. The direction round
+
+Phase 06 §6.2 owns what a direction must contain. This round produces candidates for it.
+
+1. **Write the brief packet** (template in §9): product, users, the approved problem, the IA and key screen, constraints, the surface mode, the rut, and the calibration list.
+2. **Assign starting worlds far apart.** For example: one from the subject's own material culture; one from an unrelated field with the right discipline, such as a timetable for a scheduling product; one the standing exit, the category standard played straight and superbly (`visual-design-intelligence.md` §2).
+3. **Each generator returns** its direction lines, a palette seed and harmony, a type pairing, a layout idea, its signature, its riskiest assumption and, when it can write files, one sample screen.
+4. **The director ranks** the anonymised samples against the brief: which one a strong design lead would fight for and why, and what each must not lose.
+5. **The orchestrator synthesises** the three Gate 2 directions. It may combine ideas only if the parts still work together, then builds the samples to the standard in Phase 06 §6.3.
+
+## 5. The review round
+
+**Design director.** Output, in this order:
+1. **Verdict, as the first word:** `ship`, `fix`, `rebuild`, or `recapture` (the build has drifted from the approved direction: restore it first).
+2. **Inventory:** what the screen is and does, in the reviewer's words, in 3–5 lines.
+3. **Findings:** at most 8, ranked by cost to the user. Each has a severity (Blocking, High, Medium or Low, as in `implementation-workflow.md` step 6), where it is, what is wrong, why it matters, and the smallest fix.
+4. **Strengths:** two or three, specific.
+5. **Must not dilute:** what the fixes must preserve.
+
+**Usability and access lens.** Walks the primary task as two or three of the stress personas in `09-validation.md` §1, checks the cognitive-load list in `design-decisions.md` §6, and checks access against `09-validation.md` §2. It reports findings in the director's format.
+
+**Evidence checker.** Reports the commands it ran and their results: lint findings by tier, contrast failures, console errors, the widths rendered, overflow and clipping. No opinions.
+
+## 6. The challenge round
+
+Use it when the director and the builder disagree, when two good options exist, or when the user asks "are you sure?".
+
+1. State the decision, the current choice and the strongest alternative.
+2. One agent argues for the current choice and one for the alternative. Each cites evidence (research, the approved direction, measurements) in at most 150 words.
+3. Each gives one rebuttal of at most 80 words. No further rounds.
+4. The orchestrator decides in this order of authority: the user's decisions and approved gates; research evidence; accessibility and usability; the approved direction; craft. Taste breaks ties last.
+5. Record the decision in the decision log, including the losing argument.
+
+If the decision would change something the user approved, take it to the user instead.
+
+## 7. Synthesis and scoring
+
+- Merge duplicate findings, keeping the reviewer's wording of the problem.
+- Fix Blocking findings first, then the rest by cost to the user.
+- After fixing, re-render, then mark each finding **resolved**, **partial** or **unresolved**, with a reason for the last two.
+- Never mark a finding resolved without re-rendering.
+- Run the director again only if a Blocking or High finding existed, and only once.
+- Report the council in the design review notes: the roles that ran, how (subagents or in-thread), the verdicts, the findings and their status.
+
+## 8. Running it: subagents or in-thread
+
+**With subagents** (such as Claude Code's Agent tool): spawn each role with its role card and only the inputs it may see. Run generators in parallel. Share the evidence checker's results only after the director has reported.
+
+**Without subagents** (claude.ai, Claude Design, or the user declined): run the roles in sequence in this thread. Before each role, restate its card and restrict yourself to its inputs: look at the screenshot before you reread your own notes. The review report's first line is:
+
+```
+⚠️ DEGRADED: single-context (<reason, e.g. no subagent tool in this environment>)
+```
+
+A single-context review is still worth doing, but never call it independent.
+
+## 9. Role cards
+
+Fill the brackets and pass only what each card lists.
+
+**Brief packet** (shared by generators and reviewers):
+```
+Product and users: [one paragraph from the approved problem statement]
+Key tasks: [2–4, from Phase 04]
+Screen: [name, purpose, primary action, the content it shows]
+Surface mode: [Operate / Read / Persuade / Experience]
+Constraints: [brand, existing system, platform, accessibility, stack]
+The rut: [the default page for this brief, and its predictable opposite]
+Calibration list: [copy from 08-anti-ai-design.md]
+```
+
+**Direction generator:**
+```
+You are proposing one visual direction for the product below. Other designers are proposing
+directions from different starting points; you will not see theirs.
+Your starting world: [assigned world].
+Read the brief packet. Avoid the rut and the calibration list.
+Return: five direction lines (product, character, world, moments, signature; never the words
+clean, modern, sleek, minimal or premium); a palette seed colour and harmony; a type pairing
+with reasons; the layout idea for the key screen; your riskiest assumption; and, if you can
+write files, one standalone HTML sample of the key screen at [path].
+```
+
+**Design director:**
+```
+You did not build this and will not be told why. Read the page, not the intent.
+First write a 3–5 line inventory of what you see. Then read the direction lines below and judge
+the screen against them and the brief.
+Start your report with one word: ship, fix, rebuild or recapture.
+Then at most 8 findings ranked by cost to the user, each with severity (Blocking, High,
+Medium, Low), location, problem, why it matters and the smallest fix. A direction you would not
+have chosen is not a finding. Never invent a weakness.
+End with 2–3 specific strengths and what the fixes must not dilute.
+Inputs: [screenshots at widths, or URL], [brief packet], [direction lines].
+```
+
+**Usability and access lens:**
+```
+Walk the primary task as [2–3 personas from 09-validation.md §1, or the project's personas].
+For each, list exactly what slows or stops them, naming elements. Check the cognitive-load
+list and the WCAG 2.2 AA table you are given. Report findings in the format: severity,
+location, problem, who it affects, smallest fix.
+Inputs: [screenshots or URL], [key tasks], [personas], [checklists].
+```
+
+**Evidence checker:**
+```
+Run and report, without opinions: scripts/design_lint.py on [path]; scripts/contrast_check.py
+on [palette or pairs]; render [URL or file] at [widths] and list overflow, clipping and console
+errors; a keyboard pass through [screen] noting focus visibility and order.
+Report each command and its result.
+```
+
+**Challenger:**
+```
+The current decision is [decision], chosen because [evidence]. Argue for [alternative] in at
+most 150 words, citing evidence: research, the approved direction or measurements. Then read
+the defence and rebut it in at most 80 words.
+```
+
+Sources for this file are credited in the README.

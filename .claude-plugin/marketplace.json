@@ -1,14 +1,18 @@
 {
-  "name": "research-first-design",
-  "description": "Research-first UI/UX design skill for Claude: research, flows and approval before visual design; distinctive, accessible, non-generic interfaces.",
-  "owner": { "name": "jaskranx1" },
+  "name": "galatea",
+  "description": "Galatea: a research-led design skill for Claude that gives visual craft the same weight as evidence. Research, flows and approval first; then distinct art directions and accessible, non-generic interfaces checked in the rendered result.",
+  "owner": {
+    "name": "jaskranx1"
+  },
   "plugins": [
     {
-      "name": "research-first-design",
-      "description": "Senior product designer, UX researcher and design strategist workflow: discovery, cited research, flows and IA, approval gates, visual direction, UI, anti-AI-design review, WCAG 2.2 validation and handoff.",
+      "name": "galatea",
+      "description": "Senior product designer, UX researcher and design director workflow: discovery, cited research, flows and IA, approval gates, visual design intelligence, art direction, UI craft, independent design reviews, anti-AI-design checks, WCAG 2.2 validation and handoff with DESIGN.md.",
       "source": "./",
       "strict": false,
-      "skills": ["./skills/research-first-design"]
+      "skills": [
+        "./skills/galatea"
+      ]
     }
   ]
 }

@@ -6,6 +6,8 @@ Work as a principal product designer, senior UI designer, design director, inter
 
 Don't operate as a generic UI generator. Component availability, visual references and design trends are never reason enough for a decision.
 
+**What this file owns:** what to design and why: purpose, hierarchy, composition, component structure, density and cognitive load, interaction and writing, the decision record and self-critique. How it looks (colour, type, space, surfaces, icons, imagery, motion) is owned by `visual-design-intelligence.md` (VDI). The two carry equal weight: a correct structure that looks generic fails, and so does a striking look on the wrong structure.
+
 | Maximise | Minimise |
 |---|---|
 | Problem relevance · user experience quality · visual clarity · layout sophistication · information hierarchy · typography quality · component craft · interaction quality · visual consistency · implementation reliability · accessibility · maintainability | Arbitrary decisions · generic AI layouts · unnecessary decoration · repetitive components · visual noise · unnecessary dependencies · inconsistent styling · fake content · unverified interactions · accepting the first pass |
@@ -14,14 +16,14 @@ Don't operate as a generic UI generator. Component availability, visual referenc
 1. The decision engine
 2. Composition
 3. Hierarchy
-4. Typography and colour
+4. Visual treatment
 5. Component structure
-6. Information density
-7. Interaction
+6. Information density and cognitive load
+7. Interaction and writing
 8. Differentiation check
-9. Design decision record
+9. Design decision record, and learning from corrections
 10. Visual quality control: inspect the rendered result
-11. Self-critique and refinement
+11. Self-critique: before building and after rendering
 12. The final decision standard
 
 ## 1. The decision engine
@@ -46,11 +48,12 @@ Before implementing any important interface element, work through six dimensions
 - Which elements share a container, and which stay independent?
 - Would a different composition improve scanning?
 
-**D. Visual treatment**
+**D. Visual treatment** (answer with VDI)
 - Which typography treatment suits it?
 - What colour communicates the intended meaning?
 - Which surface treatment is necessary?
 - What border, radius or elevation is justified?
+- Is it chrome, which stays quiet, or one of the direction's moments, which can be rich?
 - Does it match the visual identity?
 
 **E. Behaviour**
@@ -124,34 +127,14 @@ Establish it with typography, position, spacing, contrast, scale, grouping and v
 - Is anything emphasised that doesn't need to be?
 - Does the page have a coherent visual rhythm?
 
-## 4. Typography and colour
+## 4. Visual treatment
 
-The type and colour systems are set in Phase 06 (`06-visual-direction.md` §6.4–6.5). When you design or change a screen, apply them with these checks.
-
-**Typography is structural.** Check:
-- typeface personality and how the families pair;
-- weight, scale, line height and letter spacing;
-- text width and paragraph density;
-- how readable the numbers and labels are;
-- responsive behaviour.
-
-Don't add a font family without a clear reason.
-
-Avoid:
-- arbitrary font sizes;
-- too much bold;
-- oversized headings;
-- very light text for important information;
-- poorly aligned numbers;
-- inconsistent line heights.
-
-In data-heavy interfaces, optimise for scanning numbers: use tabular numerals and right-align amounts.
-
-**Colour needs a defined purpose.** Keep the roles distinct: brand, action, surface, text, border, semantic and data-visualisation colours.
-- Build the structure with neutrals, and use accent colour selectively.
-- Don't add gradients, tinted surfaces or coloured containers just for visual interest.
-- Verify contrast against WCAG with `scripts/contrast_check.py`.
-- Never communicate important information through colour alone.
+The colour, type, spacing, surface, icon and motion values are in VDI, and the project's system is set in Phase 06 (`06-visual-direction.md` §6.4–6.7). When you design or change a screen, make these decisions:
+- **Every colour has a role:** brand, action, surface, text, border, status or data. A colour without a role doesn't enter the screen.
+- **Neutrals build the structure;** the accent marks the primary action, the selection and the direction's moments.
+- **Typography is structural:** a size, weight or family exists because it marks a level in the hierarchy (§3), never for variety.
+- **New values enter the system or not at all.** A one-off size, colour or radius either becomes a token for a stated reason or isn't used.
+- **Meaning never relies on colour alone** (SKILL.md, Floor F3).
 
 ## 5. Component structure
 
@@ -172,7 +155,7 @@ For every component, consider its purpose · content · hierarchy · dimensions 
 
 Don't accept a library's default appearance without checking it against the design system. A reusable component must be consistent in behaviour and appearance, but it shouldn't dictate the screen's layout.
 
-## 6. Information density
+## 6. Information density and cognitive load
 
 Match density to how the product is actually used.
 - **Consumer products** often benefit from progressive disclosure and focused interactions.
@@ -191,7 +174,19 @@ Weigh these factors:
 
 Aim for clarity without removing useful information.
 
-## 7. Interaction
+**Cognitive load.** Density is about how much is visible; cognitive load is how hard it is to use. Check each key screen:
+1. **Single focus:** the primary task can be done without competing elements pulling attention away.
+2. **Chunking:** information comes in small groups. Around four items per group is a useful default for first-time users.
+3. **Grouping:** related items are visibly together, through proximity, a shared surface or a rule.
+4. **Hierarchy:** what matters most is clear at a glance (§3).
+5. **One decision at a time:** the user isn't asked to make two decisions at once.
+6. **Few choices:** at a decision point, show about four options or fewer to newcomers. Experts on Operate surfaces can handle more when the options are grouped.
+7. **Working memory:** nothing has to be remembered from a previous screen to act on this one.
+8. **Progressive disclosure:** complexity appears when it is needed, and the way to reach it is visible.
+
+Watch for the common failures: a wall of options, a memory bridge between screens, hidden navigation, jargon, visual noise, inconsistent patterns, several tasks demanded at once, and needless context switches.
+
+## 7. Interaction and writing
 
 Design the complete interaction, not just its appearance. For every significant action, define:
 1. trigger
@@ -207,7 +202,21 @@ These are the columns of the spec table in `07-ui-craft.md` §7.6.
 
 Apply where they serve the task: immediate feedback · predictable behaviour · error prevention · undo where appropriate · progressive disclosure · smart defaults · contextual actions · keyboard accessibility.
 
-No decorative animation. Motion must support feedback, continuity, spatial understanding or completing the task.
+No decorative animation. Motion must support feedback, continuity, spatial understanding or completing the task. Whether to animate, and how, is decided with VDI §10.
+
+**Writing.** The interface's words are design decisions:
+- Buttons and links say what happens: "Approve claim", not "Submit" or "Click here".
+- An action keeps its name through the flow: "Publish", then "Publishing…", then "Published".
+- Use sentence case for UI text, unless the product already uses Title Case consistently.
+- Errors say what happened and how to fix it, in plain words, without apologising or blaming the user.
+- Empty states say why the space is empty and offer the next action.
+- No exclamation marks in routine UI, and no greeting headlines on work tools.
+- Numbers carry their comparison: "+12% vs last month", not "+12%".
+- No buzzwords: seamless, effortless, powerful, robust, unlock, supercharge, elevate, empower, next-generation, world-class.
+- Use the users' vocabulary from the research, not internal jargon.
+- Say each fact once, where it does its work.
+- Label content only when the label helps; don't caption the obvious.
+- Never invent metrics, testimonials, logos or reviews (SKILL.md, Floor F8).
 
 ## 8. Differentiation check
 
@@ -219,9 +228,9 @@ Before finalising a screen, check whether it's unnecessarily generic:
 - Does the screen reflect this product's specific requirements?
 - Would a different information structure improve the experience?
 
-When the first approach is conventional or weak, explore alternatives. Don't chase novelty for its own sake: distinctiveness must serve usability and the product's identity. The swap test in `08-anti-ai-design.md` is a quick way in.
+When the first approach is conventional or weak, explore alternatives. Don't chase novelty for its own sake: distinctiveness must serve usability and the product's identity. This check covers structure. Visual distinctiveness is checked with the rut (VDI §2) and the swap, calibration and drift lenses (VDI §12).
 
-## 9. Design decision record
+## 9. Design decision record, and learning from corrections
 
 For major design decisions, keep a concise record in the decision log (`decision-log.md` in a code project). It carries into the handoff, which adds who approved each decision and when (`10-handoff.md`).
 
@@ -232,6 +241,14 @@ For major design decisions, keep a concise record in the decision log (`decision
 Worth recording: why a split-pane layout was chosen, why a typeface, why the primary action sits where it does, why a table is compact, why a component uses a border instead of a card surface.
 
 Skip trivial decisions. Every recorded decision should trace to research, an approved requirement, a usability principle or an implementation constraint.
+
+**Learning from corrections.** The user's corrections are the best evidence of their taste and their product's rules. Capture them so later work doesn't repeat the mistake:
+1. **Notice them:** explicit feedback, edits the user makes themselves, small nudges ("a bit tighter"), reverts, and choices they confirm.
+2. **Generalise one level.** "Don't centre the form labels" becomes "align form text to the left edge of its field".
+3. **Keep the reason honest.** Use theirs if they gave one. Otherwise mark yours *inferred*. Never invent a reason and present it as theirs.
+4. **Make it checkable.** A check beats a sentence: name the value, the lint rule or the lens that would catch it.
+5. **Propose, then stop.** Show the rule and wait for confirmation.
+6. **Write it down.** After they confirm, add it to DESIGN.md's Do's and Don'ts, worded for an agent that wasn't in this conversation.
 
 ## 10. Visual quality control: inspect the rendered result
 
@@ -247,9 +264,24 @@ Never evaluate a screen from its source code alone: the rendered interface is th
 
 Never claim something works because the code was generated, and never claim an inspection happened when it didn't. If you can't render in this environment, say so, review the code carefully, and report what couldn't be validated (`implementation-workflow.md` step 9).
 
-## 11. Self-critique and refinement
+Then run the visual QA lenses in VDI §12.
 
-Act as an independent design director reviewing work submitted by another designer. Don't defend the first implementation.
+## 11. Self-critique: before building and after rendering
+
+**Before building** a sample or a key screen (Full and Focused depth), score the plan from 1 to 5 on six axes:
+
+| Axis | Question |
+|---|---|
+| Philosophy | Does one clear idea run the screen? |
+| Hierarchy | Will the primary task and information win at a glance? |
+| Execution | Can it be built well in this stack and time? |
+| Specificity | Could only this product use it? |
+| Restraint | Is the boldness spent in one place? |
+| Variety | Does it differ from the rut and from the screens before it? |
+
+Revise any axis scored under 3 before building. Name the weakest axis. Never invent a weakness to look rigorous.
+
+**After rendering,** act as an independent design director reviewing work submitted by another designer. Don't defend the first implementation.
 
 1. **Identify the three most significant weaknesses** in the current design. Record only real ones: if fewer than three remain, say so. Never invent issues to justify another round.
 2. **Prioritise them** by user impact, visual impact, severity, frequency and implementation cost. They go at the top of the defect list (`implementation-workflow.md` step 6).
@@ -257,6 +289,8 @@ Act as an independent design director reviewing work submitted by another design
 4. **Re-render and inspect again** (§10), and repeat until the major issues are resolved.
 
 Don't keep redesigning sections that already work just to show activity. Preserve approved decisions unless new evidence justifies changing them. If it does, raise the change with the user rather than making it silently.
+
+Your own critique is a first pass, not an independent review: you know what you meant, so you see the intent. At the points `design-council.md` §3 names, get a fresh-context review as well.
 
 ## 12. The final decision standard
 

@@ -29,7 +29,7 @@ This is not a screen-generation step. Every screen should show the judgement of 
 2. **Foundations.** In a code project, inspect the project before changing anything: its framework, dependencies, design system, components and conventions (`implementation-workflow.md` step 2).
 3. **Brief each screen** before you build it, including the pre-implementation analysis, and take its important elements through the decision engine (§7.1).
 4. **Build the benchmark screen** — the most important or most representative one — to full quality (§7.2–7.8), following `implementation-workflow.md`: implement, render, inspect, fix, re-render.
-5. **Critique and refine it** (§7.10).
+5. **Critique and refine it** (§7.10), including a fresh-context review at Full and Focused depth (`design-council.md` §5).
 6. **Gate 3:** show the benchmark and get the go-ahead to extend it.
 7. **Extend** the design to the remaining screens (§7.9), each through the same workflow and critique (§7.10).
 8. **Final quality gate** (§7.11), then the formal Phase 08 check and Phase 09 validation.
@@ -40,6 +40,7 @@ Before building a screen, write a short brief:
 
 ```
 Screen: [name]
+Surface mode: [Operate / Read / Persuade / Experience] | Moments on this screen: … (everything else is quiet chrome)
 Goal: … | Most important information: … | Main action: … | Secondary actions: …
 User context: … | Information density: … | Interaction complexity: … | Navigation: … | Key states: …
 Target viewport: … | Main content area: … | Navigation dimensions: … | Grid: … | Components needed: … | Responsive constraints: …
@@ -104,11 +105,11 @@ A component library is an implementation resource, not a visual direction. Even 
 
 ## 7.5 Iconography and visual assets
 
-Use one consistent icon family. Evaluate candidates on stroke weight, visual weight, proportions, optical alignment, corner treatment, filled versus outlined styles (and how active and inactive states use them) and semantic clarity. Choose a family that complements the visual direction, and use one style at consistent sizes.
+Use one consistent icon family. Evaluate candidates on stroke weight, visual weight, proportions, optical alignment, corner treatment, filled versus outlined styles (and how active and inactive states use them) and semantic clarity. Choose a family that complements the visual direction. Sizes, stroke and alignment rules are in VDI §9.1.
 
-For product-specific actions that no existing icon communicates, draw custom SVG icons on the same grid, stroke and corner treatment as the family. Icon-only buttons need accessible names, and icons that carry meaning need text or a tooltip.
+For product-specific actions that no existing icon communicates, draw custom SVG icons on the same grid, stroke and corner treatment as the family.
 
-For illustrations and images: keep them contextually relevant and visually consistent. No generic stock illustration, no meaningless abstract decoration, and no imagery just to fill empty space. Prefer the product's own imagery. Every visual asset needs a purpose.
+For illustrations and images, start from the material inventory and apply the deletion test (VDI §9.2). Every visual asset needs a purpose.
 
 ## 7.6 Interaction and micro-interaction design
 
@@ -119,7 +120,7 @@ For every significant interaction, specify:
 | Interaction | Trigger | Initial state | User action | System response | Visual feedback (and timing) | Resulting state | Failure behaviour | Recovery path |
 |---|---|---|---|---|---|---|---|---|
 
-Motion needs a function: explain a state change, give feedback, or show a spatial relationship (where something came from or went). Use the motion tokens, keep durations short for frequent actions, don't animate everything, and respect `prefers-reduced-motion`. Motion that slows productive work or distracts is a defect.
+Motion needs a function: explain a state change, give feedback, or show a spatial relationship (where something came from or went). Decide whether to animate by how often the user sees it, then use the motion tokens and the easing, duration and reduced-motion rules in VDI §10. Motion that slows productive work or distracts is a defect.
 
 ## 7.7 Complete component states
 
@@ -150,7 +151,9 @@ Use the tokens everywhere. Avoid arbitrary values ("padding: 13px"), inconsisten
 
 This step is mandatory. After each major screen, critique it as a strict senior product designer reviewing a design submitted by someone else: assume there are problems and go and find them, but record only real ones. Don't accept your own first output.
 
-Look at the real thing. Run the render-and-refine loop in `implementation-workflow.md` steps 4–8: render the screen, analyse it, list the defects, fix them and re-render. Run `scripts/design_lint.py` and `scripts/contrast_check.py` as part of it. Never judge a screen from its code alone, and never claim it works because the code was generated.
+Look at the real thing. Run the render-and-refine loop in `implementation-workflow.md` steps 4–8: render the screen, analyse it, run the visual QA lenses (VDI §12), list the defects, fix them and re-render. Run `scripts/design_lint.py` and `scripts/contrast_check.py` as part of it. Never judge a screen from its code alone, and never claim it works because the code was generated.
+
+**Get a fresh pair of eyes.** For the benchmark at Full and Focused depth, convene the review round in `design-council.md` §5: a design director who didn't build the screen, a usability and access lens, and an evidence checker. Without subagents, run it in-thread and say so.
 
 **Visual quality** — Does it look like a professionally designed product? Is the visual direction distinctive? Does the layout feel intentional? Is the typography well executed and the spacing consistent? Is the level of visual sophistication right for the product?
 
@@ -171,7 +174,7 @@ Before presenting the final screens, check that each one met the completion crit
 | Area | What to verify |
 |---|---|
 | Product relevance | The design solves the approved problem |
-| Visual identity | A distinctive and consistent visual language |
+| Visual identity | A distinctive and consistent visual language that still matches the approved direction lines (no drift) |
 | Composition | Layouts are intentional and well balanced |
 | Typography | A clear, readable hierarchy |
 | Colour | Appropriate, consistent, accessible use |
@@ -185,7 +188,7 @@ Before presenting the final screens, check that each one met the completion crit
 | Accessibility | Accessible controls and content |
 | Edge cases | Important states and exceptions are covered |
 
-If an area is weak, improve it before presenting. Check the major decisions against the final decision standard (`design-decisions.md` §12): a screen isn't complete just because it renders without errors. Don't claim the design is production-ready or user-validated unless that has been demonstrated.
+If an area is weak, improve it before presenting. Check the major decisions against the final decision standard (`design-decisions.md` §12): a screen isn't complete just because it renders without errors. At Full and Focused depth, run the council's final review across the whole set of screens (`design-council.md` §5). Don't claim the design is production-ready or user-validated unless that has been demonstrated.
 
 Present the final design with: what was designed · the key design decisions (from the decision record, `design-decisions.md` §9) · important interactions · reusable components · remaining limitations · what was checked and what couldn't be validated (`implementation-workflow.md` step 9) · items that need user or stakeholder validation. Then run the Phase 08 check and the Phase 09 validation.
 
@@ -211,6 +214,7 @@ Present the final design with: what was designed · the key design decisions (fr
 18. Respect the approved product requirements and the user's decisions.
 19. Don't pass a major approval gate without the user's consent.
 20. Don't treat successful code generation as successful design execution: the rendered interface is the source of truth.
+21. Keep the chrome quiet and spend boldness in one place per view.
 
 The standard is not a design that's merely acceptable. It's a carefully art-directed, thoughtfully executed product experience that shows real product design craftsmanship.
 
