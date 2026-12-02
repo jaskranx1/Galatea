@@ -26,12 +26,13 @@ This is not a screen-generation step. Every screen should show the judgement of 
 ## Order of work
 
 1. **Resources.** Find and evaluate what the build needs with `07-resource-discovery.md`, and get approval before significant new dependencies (§7.4).
-2. **Brief each screen** before you build it (§7.1).
-3. **Build the benchmark screen** — the most important or most representative one — to full quality (§7.2–7.8).
-4. **Critique and refine it** (§7.10).
-5. **Gate 3:** show the benchmark and get the go-ahead to extend it.
-6. **Extend** the design to the remaining screens (§7.9), critiquing each major screen (§7.10).
-7. **Final quality gate** (§7.11), then the formal Phase 08 check and Phase 09 validation.
+2. **Foundations.** In a code project, inspect the project before changing anything: its framework, dependencies, design system, components and conventions (`implementation-workflow.md` step 2).
+3. **Brief each screen** before you build it, including the pre-implementation analysis, and take its important elements through the decision engine (§7.1).
+4. **Build the benchmark screen** — the most important or most representative one — to full quality (§7.2–7.8), following `implementation-workflow.md`: implement, render, inspect, fix, re-render.
+5. **Critique and refine it** (§7.10).
+6. **Gate 3:** show the benchmark and get the go-ahead to extend it.
+7. **Extend** the design to the remaining screens (§7.9), each through the same workflow and critique (§7.10).
+8. **Final quality gate** (§7.11), then the formal Phase 08 check and Phase 09 validation.
 
 ## 7.1 Think before building every screen
 
@@ -41,8 +42,16 @@ Before building a screen, write a short brief:
 Screen: [name]
 Goal: … | Most important information: … | Main action: … | Secondary actions: …
 User context: … | Information density: … | Interaction complexity: … | Navigation: … | Key states: …
+Target viewport: … | Main content area: … | Navigation dimensions: … | Grid: … | Components needed: … | Responsive constraints: …
+Pattern evidence: … — the flow-research references for this screen's task, and what we adopt, adapt and avoid
 Composition: … — and why this layout suits this screen's job
 ```
+
+The viewport, layout and component fields are the pre-implementation analysis (`implementation-workflow.md` step 1).
+
+If no flow research covers the screen's task, run a short round with `02-product-flow-research.md` before building it (Full and Focused depth).
+
+Then take each important element through the decision engine in `design-decisions.md` §1 (purpose, hierarchy, composition, visual treatment, behaviour, implementation), and choose the layout pattern with §2 of that file.
 
 Don't reuse one composition for every screen. A dashboard shouldn't automatically look like a dashboard template. A settings page shouldn't automatically become a stack of generic cards. A table shouldn't automatically sit inside a large rounded container. Build each screen from its purpose.
 
@@ -55,6 +64,8 @@ This screen becomes the visual benchmark for the rest of the product. Critique a
 **Gate 3.** When there's more than one screen to build, show the benchmark, summarise the decisions it sets (composition, density, component treatment) and get the go-ahead before extending it. If the user has already asked you to build a defined set of screens in one go, treat that as the go-ahead: still build, critique and refine the benchmark first, then continue, and tell them you worked in that order. With a single screen, the benchmark is the deliverable.
 
 ## 7.3 UI composition
+
+The composition rules, layout patterns, hierarchy order, component structures and density factors are in `design-decisions.md` §2–6. Apply them with the checks below.
 
 ### Layout and proportions
 - Establish a consistent grid and precise content widths.
@@ -87,7 +98,7 @@ An interface isn't finished just because all the elements are present.
 
 ## 7.4 Component and UI library discovery
 
-Don't automatically pick a familiar component library and build the interface around its default look. Investigate the ecosystem for what the design needs — UI components, icons, illustrations, images, charts, tables, calendars, maps, animation and motion, background textures, data visualisation, form elements, advanced navigation — following `07-resource-discovery.md`. That file holds the default-avoid list, the evaluation criteria and the approval rules.
+Don't automatically pick a familiar component library and build the interface around its default look. Investigate the ecosystem for what the design needs, following `07-resource-discovery.md`. That file covers 20 categories, from components, icons, typography and data grids to textures, shaders, creative coding, motion, data storytelling, AI-native interfaces, maps, tokens, sound and haptics, mock data, testing and documentation. It also holds the default-avoid list, the evaluation criteria, the guardrails for effects and the approval rules. Implement the creative opportunities the user approved at Gate 2, and only those.
 
 A component library is an implementation resource, not a visual direction. Even a technically excellent library doesn't get to set the look: customise its components to the approved identity, and build custom components where libraries can't deliver the visual or behavioural quality needed. Look for interesting, less-explored open-source resources, but never put novelty above quality. Check licences, accessibility, framework compatibility, maintenance and commercial use, and don't install unnecessary dependencies.
 
@@ -105,8 +116,8 @@ Design how the interface behaves, not only how it looks. Consider, where they se
 
 For every significant interaction, specify:
 
-| Interaction | Trigger | User action | System response | Visual feedback (and timing) | Resulting state | Error behaviour |
-|---|---|---|---|---|---|---|
+| Interaction | Trigger | Initial state | User action | System response | Visual feedback (and timing) | Resulting state | Failure behaviour | Recovery path |
+|---|---|---|---|---|---|---|---|---|
 
 Motion needs a function: explain a state change, give feedback, or show a spatial relationship (where something came from or went). Use the motion tokens, keep durations short for frequent actions, don't animate everything, and respect `prefers-reduced-motion`. Motion that slows productive work or distracts is a defect.
 
@@ -137,23 +148,25 @@ Use the tokens everywhere. Avoid arbitrary values ("padding: 13px"), inconsisten
 
 ## 7.10 Design critique and iterative refinement
 
-This step is mandatory. After each major screen, critique it as a strict senior product designer reviewing a design submitted by someone else: assume there are problems and go and find them. Don't accept your own first output.
+This step is mandatory. After each major screen, critique it as a strict senior product designer reviewing a design submitted by someone else: assume there are problems and go and find them, but record only real ones. Don't accept your own first output.
 
-Look at the real thing. If you can render it, screenshot it at desktop and mobile widths and review the images. Run `scripts/design_lint.py` and `scripts/contrast_check.py`.
+Look at the real thing. Run the render-and-refine loop in `implementation-workflow.md` steps 4–8: render the screen, analyse it, list the defects, fix them and re-render. Run `scripts/design_lint.py` and `scripts/contrast_check.py` as part of it. Never judge a screen from its code alone, and never claim it works because the code was generated.
 
 **Visual quality** — Does it look like a professionally designed product? Is the visual direction distinctive? Does the layout feel intentional? Is the typography well executed and the spacing consistent? Is the level of visual sophistication right for the product?
 
 **UX quality** — Can users understand the screen quickly? Are the important actions discoverable? Is the information hierarchy right? Is anything unnecessarily complicated? Are important states missing?
 
-**Craft** — Are component dimensions consistent and alignments accurate? Are icons visually balanced and labels readable? Are there awkward gaps, unnecessary containers or obvious default-template patterns?
+**Craft** — Are component dimensions consistent and alignments accurate? Are icons visually balanced and labels readable? Are there awkward gaps, unnecessary containers or obvious default-template patterns? Does each creative technique earn its place, with a fallback and reduced-motion behaviour (`07-resource-discovery.md` §6)?
 
 **Product quality** — Does the screen solve the actual user problem? Is the content realistic and the design appropriate for the industry? Will it hold up with real usage and real data volumes?
 
-Name the weakest parts, then fix them. Don't just describe what could be improved — when design execution is authorised, implement the improvements. Repeat until the major usability, hierarchy and craft issues are resolved. Keep a short record of each round (what was weakest, what changed); in a code project, in `design/07-design-review.md`.
+Put what you find in the defect list (`implementation-workflow.md` step 6), with the three most significant weaknesses first, ranked by user impact, visual impact, severity, frequency and implementation cost. Never invent issues to justify another round. Don't just describe what could be improved: when design execution is authorised, fix the defects, highest severity first, and re-render to confirm each fix and catch regressions. Repeat until the completion criteria are met (`implementation-workflow.md` step 9), and run the differentiation check (`design-decisions.md` §8) before you call a screen finished.
+
+Don't keep redesigning sections that already work just to show activity. Preserve approved decisions unless new evidence justifies changing them, and raise any such change with the user. Keep each round's defect list and what changed; in a code project, in `design/07-design-review.md`.
 
 ## 7.11 Final design quality gate
 
-Before presenting the final screens, audit the complete design:
+Before presenting the final screens, check that each one met the completion criteria (`implementation-workflow.md` step 9). Then audit the complete design:
 
 | Area | What to verify |
 |---|---|
@@ -165,15 +178,16 @@ Before presenting the final screens, audit the complete design:
 | Spacing | Consistent and precise |
 | Components | The right variants and consistent behaviour |
 | Interactions | Clear and predictable |
+| Creative techniques | Each one does a job, has a fallback, and costs no usability, accessibility or performance |
 | Content | Realistic and meaningful |
 | Information density | Right for the actual tasks |
 | Responsiveness | The layout adapts to the target devices |
 | Accessibility | Accessible controls and content |
 | Edge cases | Important states and exceptions are covered |
 
-If an area is weak, improve it before presenting. Don't claim the design is production-ready or user-validated unless that has been demonstrated.
+If an area is weak, improve it before presenting. Check the major decisions against the final decision standard (`design-decisions.md` §12): a screen isn't complete just because it renders without errors. Don't claim the design is production-ready or user-validated unless that has been demonstrated.
 
-Present the final design with: what was designed · the key design decisions · important interactions · reusable components · remaining limitations · items that need user or stakeholder validation. Then run the Phase 08 check and the Phase 09 validation.
+Present the final design with: what was designed · the key design decisions (from the decision record, `design-decisions.md` §9) · important interactions · reusable components · remaining limitations · what was checked and what couldn't be validated (`implementation-workflow.md` step 9) · items that need user or stakeholder validation. Then run the Phase 08 check and the Phase 09 validation.
 
 ## Execution rules for Phases 06 and 07
 
@@ -196,12 +210,13 @@ Present the final design with: what was designed · the key design decisions · 
 17. Don't sacrifice visual quality for implementation convenience without explaining the trade-off.
 18. Respect the approved product requirements and the user's decisions.
 19. Don't pass a major approval gate without the user's consent.
+20. Don't treat successful code generation as successful design execution: the rendered interface is the source of truth.
 
 The standard is not a design that's merely acceptable. It's a carefully art-directed, thoughtfully executed product experience that shows real product design craftsmanship.
 
 ## Output by environment
 
-- **Code project:** implement in the existing stack and conventions; tokens as CSS custom properties (or the project's theming system); semantic HTML first; components with all their states; responsive through fluid layout plus container and media queries. With no project, build a standalone HTML/CSS/JS prototype — one folder, no build step — and keep sample data in a separate, clearly named file so it's obviously illustrative.
+- **Code project:** implement in the existing stack and conventions, after inspecting them (`implementation-workflow.md` step 2); tokens as CSS custom properties (or the project's theming system); semantic HTML first; components with all their states; responsive through fluid layout plus container and media queries. With no project, build a standalone HTML/CSS/JS prototype — one folder, no build step — and keep sample data in a separate, clearly named file so it's obviously illustrative.
 - **claude.ai / Claude Design canvas:** build the screens as the design or artifact, using the approved tokens — benchmark screen first. Don't start from generic templates.
 - **Figma** (when connected and wanted): variables for tokens, components with variants for states.
 

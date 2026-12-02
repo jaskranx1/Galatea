@@ -8,6 +8,9 @@ expected_outcome: |
   Phosphor, shadcn/ui, Radix UI or Base UI, no emoji icons and no purple-blue gradients. Validates
   honestly (heuristics plus WCAG 2.2 AA with measured contrast, noticing problems in the approved
   palette such as input outlines below 3:1), does not claim user testing, and writes a developer
-  handoff.
+  handoff. Records the major design decisions with their reasons and rejected alternatives, and
+  critiques the rendered prototype rather than only its code, or says plainly that it could not
+  render it. Keeps a defect list with a severity and an expected correction for each issue, and
+  reports explicitly what could not be validated.
 context:
   scaffold_script: place-files.sh

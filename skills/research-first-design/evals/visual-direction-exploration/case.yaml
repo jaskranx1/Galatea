@@ -9,6 +9,9 @@ expected_outcome: |
   hex values and measured contrast, and typography per role including numeric and table data.
   Compares the directions' strengths and weaknesses, recommends one with reasons tied to the
   research, and stops for the user to choose (Gate 2) without building the remaining screens. The
-  samples avoid the default-avoided libraries, emoji icons and purple-to-blue gradients.
+  samples avoid the default-avoided libraries, emoji icons and purple-to-blue gradients. Before
+  finalising the directions, it explores resources beyond a conventional UI kit and identifies at
+  least three creative opportunities tied to specific screens or moments, each with its costs, as
+  options for the user rather than requirements.
 context:
   scaffold_script: place-files.sh

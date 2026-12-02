@@ -19,7 +19,7 @@ Lead with a summary the user can read in a minute, then the detail. If the docum
 
 ## 1. Problem understanding
 ## 2. Research findings — the top findings, each with its evidence and why it matters
-## 3. Competitor benchmarking — table and takeaways
+## 3. Competitor benchmarking and real product flows — benchmark table, the flows compared, and what we adopt, adapt and avoid
 ## 4. Behavioural insights — framework → insight → design implication
 ## 5. Recommended UX approach — and the alternatives considered, and why not
 ## 6. Proposed user flow — diagram
@@ -53,7 +53,7 @@ Research and analysis are authorised activities. Creating or modifying the actua
 
 Same pattern, shorter.
 
-- **Gate 2 — visual direction (end of Phase 06).** Present the visual design audit and references, the three art directions with their real sample screens, the colour architecture, typography, layout and component styling, the proposed tokens, any conflict between the user's requested style and the research-supported alternative, and your recommendation (see `06-visual-direction.md` §6.8). The user chooses, changes or combines. Wait for approval before producing the screens.
+- **Gate 2 — visual direction (end of Phase 06).** Present the visual design audit and references, the three art directions with their real sample screens, the colour architecture, typography, layout and component styling, the creative opportunities (at least three, with their costs), the proposed tokens, any conflict between the user's requested style and the research-supported alternative, and your recommendation (see `06-visual-direction.md` §6.8). The user chooses, changes or combines. Wait for approval before producing the screens.
 - **Gate 3 — benchmark screen (Phase 07).** Show the first fully crafted screen and the decisions it sets, and get the go-ahead before extending the design to the rest (see `07-ui-craft.md` §7.2).
 
 List the decisions, give your recommendation for each, and handle the response as above.

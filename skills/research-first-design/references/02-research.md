@@ -1,12 +1,12 @@
 # Phase 02 — Deep UX research & competitive analysis
 
 **Goal:** learn how this problem is experienced and solved — in this industry and in others — before proposing anything. This is one of the most important phases.
-**Output:** a research log, a competitive benchmark, user-voice themes, behavioural insights, and notes ready for synthesis.
+**Output:** a research log, a competitive benchmark, real product flow research for the key tasks, user-voice themes, behavioural insights, and notes ready for synthesis.
 
 ## Contents
 1. Plan the research
 2. Industry and product ecosystem
-3. Competitive product research (set, method, benchmark table)
+3. Competitive product research (set, method, benchmark table) — and real product flows for each key task (`02-product-flow-research.md`)
 4. Sources and how to judge them
 5. User voice: reviews, forums, support threads
 6. Behaviour
@@ -18,7 +18,9 @@
 
 Turn the discovery brief's research questions into a plan: for each question, where the answer is likely to be and what would change in the design depending on the answer. Research you can't connect to a decision is padding.
 
-Scale it to the depth. For Full depth, a typical benchmark covers 5–8 products, including at least one analogous product from a different industry. For Focused depth, 2–4 strong references for the specific pattern.
+Scale it to the depth. For Full depth, a typical benchmark covers 5–8 products, including at least one analogous product from a different industry. For Focused depth, 3–5 strong references for the specific task, fewer only when good examples don't exist.
+
+In both, add a round of real product flow research for each key task (`02-product-flow-research.md`): how 3–5 shipped products handle that task from entry to outcome, including their states.
 
 Do genuine research with real search and browsing tools when you have them. Don't rely on memory for anything that can be checked: products change, studies get revised, and remembered details are often wrong. If you can't browse in this environment, say so at the start and label knowledge-based statements accordingly.
 
@@ -51,6 +53,9 @@ Marketing pages show the best screenshot, not the workflow. Look for:
 
 Don't create accounts with anyone's details, bypass paywalls, or scrape against a site's terms. If something is behind a login you can't use, record what you couldn't see.
 
+### Go one level down: the key tasks
+The benchmark compares products as a whole. For the specific tasks the key screens will support, follow the real product interface and user flow research protocol in `02-product-flow-research.md`. It covers complete journeys, their states, the reasoning behind each pattern, a comparison across products, and an original solution for ours.
+
 ### What to analyse
 Onboarding · navigation structure · user journeys · screen layouts · information architecture · interaction patterns · feedback mechanisms · how information is presented · empty states · error prevention · decision-making support · accessibility · mobile and responsive behaviour · strengths and weaknesses.
 
@@ -74,15 +79,10 @@ Starting points — explore beyond them:
 - UX Library — https://www.uxlibrary.org/
 - UX Collective — https://uxdesign.cc/ (practitioner essays; treat as opinion unless they cite evidence)
 
-**Real product interfaces & user flows**
-- Mobbin — https://mobbin.com/
-- Page Flows — https://pageflows.com/
-- SaaSFrame — https://www.saasframe.io/
-- Really Good UX — https://www.reallygoodux.io/
-- UX Archive — https://uxarchive.com/
+**Real product interfaces, user flows and interaction details**
+Mobbin · Page Flows · UX Archive · UI Discovery · Refero · Nicelydone · SaaSFrame · Good UX by Appcues (formerly Really Good UX) · Growth.Design case studies · UX Bites by Built for Mars · Spotted in Prod · Design Spells. Links, what each one offers, and access notes are in `02-product-flow-research.md` §4.
 
 **Product design & interface inspiration**
-- Refero — https://refero.design/
 - Godly — https://godly.website/
 - Awwwards — https://www.awwwards.com/
 - SiteInspire — https://www.siteinspire.com/

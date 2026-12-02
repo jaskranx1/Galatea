@@ -16,6 +16,8 @@ For each key task, map:
 
 Base the flows on how people actually behave (from research), not on an idealised path. Cover the happy path, the common alternatives and the failure paths.
 
+Start from the flow research (`02-product-flow-research.md`): keep the conventions users will expect, and where our flow deliberately departs from them, note why. If a flow needs a task the research didn't cover, research it before designing the flow.
+
 Use Mermaid, which renders in GitHub, most docs tools and many editors:
 
 ```mermaid
@@ -68,14 +70,14 @@ A screen is not complete just because its default state looks good. For each imp
 | Element | Default | Hover | Focus | Active | Selected | Disabled | Loading | Empty | Error | Success | Warning | Permission denied | Offline |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 
-Write "n/a" for states that don't apply instead of leaving them blank. Guidance:
+Write "n/a" for states that don't apply instead of leaving them blank. Use the states the flow research observed in real products as a checklist of what can happen, and note the ones no product handled well. Guidance:
 - **Empty:** explain why it's empty and what to do next. Distinguish "nothing here yet", "no results for this filter" and "all done".
 - **Loading:** skeletons for known layouts, progress for long tasks, and what happens if it takes too long.
 - **Error:** what happened, why (if known) and how to recover. Keep the user's input.
 - **Disabled:** explain why when it isn't obvious — or replace the control with guidance.
 - **Permission denied and offline:** what still works, and how to get access or retry.
 
-For anything non-trivial, write an interaction spec: **Trigger → User action → System response → Visual feedback and timing → Resulting state → Error behaviour and edge cases.**
+For anything non-trivial, write an interaction spec: **Trigger → Initial state → User action → System response → Visual feedback and timing → Resulting state → Failure behaviour → Recovery path**, plus edge cases.
 
 ## 6. Output: experience blueprint
 

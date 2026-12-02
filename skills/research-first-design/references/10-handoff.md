@@ -14,7 +14,7 @@ The problem, the users, what we designed, why, and what's next.
 
 ## 1. Final approved problem statement
 ## 2. Research summary — key findings with sources; link the full report
-## 3. Competitive analysis — benchmark table and takeaways
+## 3. Competitive analysis — benchmark table and takeaways; the real product flows studied and what we adopted, adapted and avoided
 ## 4. User flows (Mermaid)
 ## 5. Information architecture
 ## 6. Screen inventory
@@ -22,19 +22,19 @@ The problem, the users, what we designed, why, and what's next.
 ## 8. Final UI screens — paths or links, each with its purpose and states
 ## 9. Design system — tokens for colour roles, spacing, type scale, radii, borders, elevation, motion, breakpoints; components and variants
 ## 10. Colour and typography specifications — values, usage rules, measured contrast
-## 11. Component library and sources — each library with version, licence (link) and why it was chosen
-## 12. Interaction specifications — trigger → user action → system response → visual feedback and timing → resulting state → error behaviour
+## 11. Component library and sources — each library with version, licence (link) and why it was chosen; the creative techniques used, with their fallbacks
+## 12. Interaction specifications — trigger → initial state → user action → system response → visual feedback and timing → resulting state → failure behaviour → recovery path
 ## 13. Responsive behaviour — per breakpoint: layout, navigation, priority changes
 ## 14. Accessibility considerations — per component: role, name, keyboard behaviour, focus order, announcements; plus test results
 ## 15. Empty, loading, error and success states — per screen
-## 16. Known limitations, outstanding assumptions, open questions and technical dependencies
+## 16. Known limitations, what couldn't be validated, outstanding assumptions, open questions and technical dependencies
 ## Decision log
 ```
 
 ## Decision log
 
-| Decision | Rationale | Evidence | Alternatives considered | Approved by / date |
-|---|---|---|---|---|
+| Decision | Selected approach | Reason | Traces to (research, requirement, principle or constraint) | Alternatives rejected | Approved by / date |
+|---|---|---|---|---|---|
 
 Include rejected recommendations and the reasons. It saves the next person from proposing them again.
 

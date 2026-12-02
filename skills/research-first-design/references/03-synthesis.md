@@ -29,7 +29,7 @@ Lead with a 5–10 line summary — most readers stop there. Then:
 5. User frustrations and pain points
 6. Industry and market findings
 7. Competitive analysis (benchmark table and takeaways)
-8. Existing UX patterns — conventions to keep, patterns to adapt, patterns to avoid
+8. Existing UX patterns — conventions to keep, patterns to adapt, patterns to avoid (from the flow research's comparison and fit decisions, `02-product-flow-research.md` §7–9)
 9. Behavioural and psychological insights
 10. Opportunities for improvement
 11. Relevant UX frameworks — which, why, and what they change

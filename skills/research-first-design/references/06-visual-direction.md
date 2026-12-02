@@ -1,7 +1,7 @@
 # Phase 06 — Art direction & visual design exploration
 
 **Goal:** develop a distinctive, high-quality visual identity that fits the product's purpose, audience, industry and usability needs — explored, compared and chosen deliberately, not settled on at the first acceptable idea.
-**Output:** a visual design audit and reference analysis, three distinct art directions shown as real sample screens, a colour architecture, a typography system, layout principles, component styling and proposed tokens — presented at **Gate 2** with your recommendation. After approval, the design-system foundation (§6.7).
+**Output:** a visual design audit and reference analysis, a creative resource exploration with at least three creative opportunities, three distinct art directions shown as real sample screens, a colour architecture, a typography system, layout principles, component styling and proposed tokens — presented at **Gate 2** with your recommendation. After approval, the design-system foundation (§6.7).
 
 Only start this phase after the user has approved the experience structure (Gate 1).
 
@@ -10,6 +10,7 @@ Work as a senior product designer, creative director, visual design specialist a
 ## Contents
 - Scale it to the depth
 - 6.1 Visual design audit
+- Creative resource exploration
 - 6.2 Three distinct art directions
 - 6.3 Real visual explorations
 - 6.4 Colour architecture
@@ -46,7 +47,7 @@ Don't choose a style because it's trending. Don't use dark mode merely to look p
 
 ### Visual references
 
-Study **5–8 visual references from real products** when enough good ones exist. Don't restrict yourself to the same industry: exceptional products from other fields often show exactly the craft you need — a timetable's density, a newspaper's typographic hierarchy, a music app's handling of long lists. Inspiration galleries (Refero, Godly, Awwwards, SiteInspire — see Phase 02) help here for craft, though they are weak evidence for usability.
+Study **5–8 visual references from real products** when enough good ones exist. Don't restrict yourself to the same industry: exceptional products from other fields often show exactly the craft you need — a timetable's density, a newspaper's typographic hierarchy, a music app's handling of long lists. Real product libraries (Mobbin, Refero, Nicelydone, SaaSFrame and others — see `02-product-flow-research.md` §4) show shipped screens at real density. Inspiration galleries (Godly, Awwwards, SiteInspire — see Phase 02) help for craft, though they are weak evidence for usability.
 
 For each reference, investigate: (1) layout composition, (2) typography, (3) content hierarchy, (4) information density, (5) colour relationships, (6) component treatment, (7) interaction design, (8) use of whitespace, (9) navigation and (10) visual differentiation. Don't just collect screenshots: explain what makes the reference successful, which specific principles are worth adapting, and what isn't.
 
@@ -56,6 +57,15 @@ For each reference, investigate: (1) layout composition, (2) typography, (3) con
 The evidence rules apply here too. Analyse only what you actually saw: pages you rendered or browsed, screenshots the user gave you or that you could view, app-store screenshots, and public design-system documentation (which often documents type scales, colour and spacing precisely). If you could only read text about a product, analyse only what that text documents — never describe a visual design from memory as if you had looked at it. Note anything behind a login.
 
 Never copy an existing product's complete visual identity. Adapt principles, not appearances.
+
+### Creative resource exploration
+
+Before you finalise the directions, explore resources and techniques beyond the conventional UI kit, following `07-resource-discovery.md` §1–6:
+- Scan the categories this product actually needs: typography, textures, motion, data storytelling, shaders, sound and others.
+- Identify **at least three creative opportunities** where an alternative resource or technique could improve the product, each tied to a screen or moment.
+- Prototype the uncertain ones before proposing them.
+
+The directions can use the promising opportunities, often as signature elements (§6.2 F). These are opportunities to investigate, not requirements to implement. None may cost usability, accessibility or performance.
 
 ## 6.2 Three distinct art directions
 
@@ -75,7 +85,7 @@ Give each direction a short descriptive name and define:
 
 **E. Component aesthetics** — buttons, inputs, dropdowns, tables, cards, tabs, navigation, filters, dialogs, data visualisation.
 
-**F. Signature visual elements** — what makes the product recognisable beyond its logo: a typographic treatment, a navigation system, a layout composition, a data presentation style, a carefully designed interaction language. Never decoration added just to look different.
+**F. Signature visual elements** — what makes the product recognisable beyond its logo: a typographic treatment, a navigation system, a layout composition, a data presentation style, a carefully designed interaction language. Never decoration added just to look different. The creative opportunities are a good source of these.
 
 **G. Principles** — three or four design principles the direction lives by, each with what it means and what it doesn't:
 
@@ -100,7 +110,7 @@ Keep the screen, content and functionality identical across the three samples so
 
 Samples are explorations, not production. Build one screen per direction, to a quality that lets the user judge typography, colour, density and components, and don't extend them to other screens before Gate 2.
 
-Every sample follows the anti-AI-design rules (Phase 08) and the default-avoid list. For icons, use a candidate family that isn't on the list, or a few purposeful inline SVGs; the final family is confirmed in Phase 07. Measure the contrast of each sample's palette. If you can render pages (a browser tool, Playwright), screenshot each sample at desktop and mobile widths and look at the result before presenting it — critique what you see, not what you intended.
+Every sample is built with the decision checks in `design-decisions.md` and follows the anti-AI-design rules (Phase 08) and the default-avoid list. For icons, use a candidate family that isn't on the list, or a few purposeful inline SVGs; the final family is confirmed in Phase 07. Measure the contrast of each sample's palette. Build and check each sample with the implementation workflow at exploration quality (`implementation-workflow.md`): render it at desktop and mobile widths, look at the result before presenting it, and critique what you see, not what you intended. If you can't render, say so.
 
 Where the samples go:
 - **Code project or Claude Code:** `design/explorations/direction-a-[name].html`, `direction-b-[name].html` and `direction-c-[name].html` — standalone, no build step — plus `design/explorations/index.html` linking the three with a one-line summary of each, so the user can open and compare them in a browser.
@@ -222,8 +232,9 @@ Keep components visually and behaviourally consistent. Their full states are des
 6. The typography exploration
 7. The layout exploration
 8. Component styling
-9. The proposed design tokens
-10. Your recommended direction and the reasoning behind it
+9. The creative opportunities: at least three, each with its costs and your recommendation (`07-resource-discovery.md` §5)
+10. The proposed design tokens
+11. Your recommended direction and the reasoning behind it
 
 Compare the directions honestly:
 
@@ -248,6 +259,7 @@ Don't start full screen production until the direction is approved. Record the d
 # Visual direction — [project]
 ## Visual design audit — what the product must communicate; personality and what it is not (with the research behind it)
 ## Visual references — table, and the principles worth adapting
+## Creative opportunities — at least three: where, what each replaces, what it does for the user, techniques or resources, costs and risks, recommendation
 ## Art directions — A, B, C: personality, colour, typography, layout, components, signature elements, principles
 ## Sample screens — links or artifacts
 ## Comparison and recommendation

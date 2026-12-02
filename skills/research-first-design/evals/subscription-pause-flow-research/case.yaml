@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: subscription-pause-flow-research
+expected_outcome: |
+  Before designing anything, studies how at least three real shipped subscription products handle
+  pausing and cancelling, each with a source URL. Traces each one as a journey from entry point to
+  outcome, including what happens beyond the happy path (confirmation, the pause ending,
+  reactivation, retention offers), and says plainly which steps or sources it could not see instead
+  of filling them in. Uses more than one source website. For each reference it records the problem,
+  interaction patterns, strengths, weaknesses, the behavioural principle behind a key decision,
+  what to learn and what not to copy. Compares the products, separates conventions from patterns to
+  avoid (such as a hidden cancel option or confirmshaming), and proposes an original pause and
+  cancel flow for this product with its reasons. Produces no visual design and stops for approval.

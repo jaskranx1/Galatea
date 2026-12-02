@@ -90,3 +90,5 @@ Fix what you can within the approved scope; list the rest with recommendations.
 ## 6. Be honest about what was tested
 
 Don't claim a design is user-tested unless actual users took part. Name what you did: heuristic evaluation, cognitive walkthrough, automated and manual accessibility checks. Recommend the next validation step — for example, a moderated usability test with around five participants per key user segment on the key tasks, with success criteria — and say what it would reveal that this review can't.
+
+Also list what you couldn't inspect or test in this environment, such as rendering in a real browser, a screen reader or a real device. Use the "Not validated" format in `implementation-workflow.md` step 9.
