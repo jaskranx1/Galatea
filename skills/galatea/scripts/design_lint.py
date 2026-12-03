@@ -35,6 +35,9 @@ Rules
   review  template-punctuation   "A · B · C" meta, "Learn more →", "WORD — fragment" (Eyebrows and all-caps labels)
   review  hover-scale            hover lift or scale on elements (Motion)
   review  decorative-motion      ping, bounce and infinite pulse animations (Motion)
+  review  type-size-budget       more than two distinct font sizes above 24px in one file (VDI 6.2)
+  review  shared-exploration-base direction-*.html files sharing a local stylesheet, script or :root block (06 §6.3)
+  review  image-as-icon          a .jpg, .jpeg, .webp, .avif or .png <img> shown at 48px or less (VDI 9.2)
   polish  radius-sprawl          more than 4 distinct corner-radius values (VDI 13, token lock)
   polish  shadow-sprawl          more than 4 distinct shadow values (VDI 13)
   polish  off-scale-spacing      margin/padding/gap values off a 4px grid (VDI 13)
@@ -90,6 +93,9 @@ RULES = {
     "template-punctuation": ("review", 'current-craft §4 "Eyebrows and all-caps labels"', "Template chrome when everywhere. Prefer line breaks, columns and links that name their destination."),
     "hover-scale": ("review", 'current-craft §4 "Motion"', "One hover signal per interactive element, on its container; a lift on every card is the generated version."),
     "decorative-motion": ("review", 'current-craft §4 "Motion"', "Pulsing, pinging or bouncing elements pull attention. Keep motion for a status that needs it."),
+    "type-size-budget": ("review", "VDI 6.2", "Per view: one display-size element at most, and two type sizes above 24px at most. A number is large only when it is the screen's primary information."),
+    "shared-exploration-base": ("review", "06-visual-direction §6.3", "Each Gate 2 sample starts from an empty file with its own tokens. Only the separate index.html may link the directions."),
+    "image-as-icon": ("review", "VDI 9.2", "A photo at icon size. Anything under about 48px that stands in for an icon uses the icon family; no AI-generated photos in samples or prototypes."),
     "radius-sprawl": ("polish", "VDI 13", "More radius values than the locked token set holds (three, set by element size)."),
     "shadow-sprawl": ("polish", "VDI 13", "More shadows than the locked token set holds (one raised, one floating)."),
     "off-scale-spacing": ("polish", "VDI 13", "Spacing off the locked scale. Use the spacing tokens instead of arbitrary values."),
@@ -110,13 +116,14 @@ LIBRARIES = [
      "Phosphor Icons: record why it fits the direction"),
 ]
 
-IMPORT_RES = [
+JS_IMPORT_RES = [
     re.compile(r"""(?:import|export)\s[^'";]*?\sfrom\s*['"]([^'"]+)['"]"""),
     re.compile(r"""import\s*['"]([^'"]+)['"]"""),
     re.compile(r"""import\(\s*['"]([^'"]+)['"]\s*\)"""),
     re.compile(r"""require\(\s*['"]([^'"]+)['"]\s*\)"""),
-    re.compile(r"""@import\s+(?:url\()?\s*['"]([^'"]+)['"]"""),
 ]
+CSS_IMPORT_RE = re.compile(r"""@import\s+(?:url\()?\s*['"]([^'"]+)['"]""")
+IMPORT_RES = JS_IMPORT_RES + [CSS_IMPORT_RE]
 CDN_RE = re.compile(r"(?:unpkg\.com|cdn\.jsdelivr\.net/npm|esm\.sh|cdn\.skypack\.dev|ga\.jspm\.io/npm:)/?(@[\w.-]+/[\w.-]+|[\w.-]+)")
 SHADCN_PATH_RE = re.compile(r"""['"]@/components/ui/[\w./-]+['"]""")
 
@@ -152,6 +159,22 @@ CUSTOM_PROP_LINE_RE = re.compile(r"^\s*--[\w-]+\s*:")
 
 FONT_SIZE_RE = re.compile(r"font-size\s*:\s*([^;{}]+)")
 TW_BIG_TEXT_RE = re.compile(r"(?<![\w-])text-(7xl|8xl|9xl)(?![\w-])")
+CUSTOM_PROP_DEF_RE = re.compile(r"(?<![\w-])(--[\w-]+)\s*:\s*([^;{}]+)")
+VAR_REF_RE = re.compile(r"var\(\s*(--[\w-]+)\s*(?:,\s*([^()]*))?\)")
+TW_TEXT_SIZE_RE = re.compile(r"(?<![\w-])text-(3xl|4xl|5xl|6xl|7xl|8xl|9xl|\[(\d*\.?\d+)(px|rem)\])(?![\w-])")
+TW_TEXT_PX = {"3xl": 30, "4xl": 36, "5xl": 48, "6xl": 60, "7xl": 72, "8xl": 96, "9xl": 128}
+
+DIRECTION_FILE_RE = re.compile(r"^direction-[^/\\]*\.html?$", re.I)
+LINK_TAG_RE = re.compile(r"<link\b[^>]*>", re.I)
+HREF_RE = re.compile(r"""(?<![\w-])href\s*=\s*["']([^"']+)["']""", re.I)
+SCRIPT_SRC_RE = re.compile(r"""<script\b[^>]*?(?<![\w-])src\s*=\s*["']([^"']+)["']""", re.I)
+ROOT_BLOCK_RE = re.compile(r":root\s*\{([^{}]*)\}")
+IMG_TAG_RE = re.compile(r"<img\b[^>]*>", re.I)
+IMG_SRC_RE = re.compile(r"""(?<![\w-])src\s*=\s*["']?([^"'\s>]+)""", re.I)
+IMG_DIM_ATTR_RE = re.compile(r"""(?<![\w-])(?:width|height)\s*=\s*[{"']?\s*(\d+(?:\.\d+)?)(?:px)?\s*(?=["'\s/>}])""", re.I)
+IMG_STYLE_RE = re.compile(r"""(?<![\w-])style\s*=\s*(["'])(.*?)\1""", re.I | re.S)
+STYLE_DIM_RE = re.compile(r"(?<![\w-])(?:width|height|inline-size|block-size)\s*:\s*(\d*\.?\d+)(px|rem)\b", re.I)
+PHOTO_EXT = (".jpg", ".jpeg", ".webp", ".avif", ".png")
 
 BUZZWORD_PATTERNS = [
     r"unlock (?:the|your) (?:full )?(?:power|potential)", r"\bunleash",
@@ -354,6 +377,23 @@ def to_px(value, unit):
     return v * 16 if unit == "rem" else v
 
 
+def resolve_vars(value, props, depth=3):
+    """Replace var(--x) with the value of --x defined in the same file, a few levels deep."""
+    for _ in range(depth):
+        if "var(" not in value:
+            break
+        value = VAR_REF_RE.sub(lambda v: props.get(v.group(1), v.group(2) or ""), value)
+    return value
+
+
+def local_ref(spec):
+    """The path part of a local file reference, or None for remote and inline ones."""
+    spec = spec.strip()
+    if not spec or spec.startswith(("http:", "https:", "//", "data:", "#", "mailto:", "javascript:")):
+        return None
+    return spec.split("#")[0].split("?")[0] or None
+
+
 class Linter:
     def __init__(self, max_per_rule):
         self.findings = defaultdict(list)
@@ -375,6 +415,8 @@ class Linter:
         self.outline_candidates = []
         self.font_faces = set()
         self.font_declared = False
+        self.exploration_refs = defaultdict(lambda: defaultdict(set))
+        self.exploration_roots = defaultdict(lambda: defaultdict(set))
 
     def add(self, rule, where, detail):
         tier, ref, _ = RULES[rule]
@@ -543,6 +585,59 @@ class Linter:
         if ext in TEXT_EXT:
             for m in TW_BIG_TEXT_RE.finditer(text):
                 self.add("oversized-heading", loc(m.start()), m.group(0))
+
+        # type sizes above 24px in this file (VDI 6.2), with var() resolved against its custom properties
+        props = {}
+        for m in CUSTOM_PROP_DEF_RE.finditer(text):
+            props.setdefault(m.group(1), m.group(2))
+        big = {}
+        for m in FONT_SIZE_RE.finditer(text):
+            sizes = [to_px(v, u) for v, u in LENGTH_RE.findall(resolve_vars(m.group(1), props))]
+            if sizes and max(sizes) > 24:
+                big.setdefault(round(max(sizes), 1), line_no(m.start()))
+        if ext in TEXT_EXT:
+            for m in TW_TEXT_SIZE_RE.finditer(text):
+                px = TW_TEXT_PX.get(m.group(1)) or to_px(m.group(2), m.group(3))
+                if px > 24:
+                    big.setdefault(round(px, 1), line_no(m.start()))
+        if len(big) > 2:
+            listed = ", ".join(f"{size:g}px (line {n})" for size, n in sorted(big.items()))
+            self.add("type-size-budget", f"{rel}:{min(big.values())}", f"{len(big)} sizes above 24px: {listed}")
+
+        # photos shown at icon size (VDI 9.2)
+        if ext in TEXT_EXT:
+            for m in IMG_TAG_RE.finditer(text):
+                tag = m.group(0)
+                src = IMG_SRC_RE.search(tag)
+                if not src or not src.group(1).split("#")[0].split("?")[0].lower().endswith(PHOTO_EXT):
+                    continue
+                dims = [float(v) for v in IMG_DIM_ATTR_RE.findall(tag)]
+                style = IMG_STYLE_RE.search(tag)
+                if style:
+                    dims += [to_px(v, u) for v, u in STYLE_DIM_RE.findall(style.group(2))]
+                if dims and max(dims) <= 48:
+                    self.add("image-as-icon", loc(m.start()), " ".join(tag.split())[:90])
+
+        # Gate 2 samples that share a base (06 §6.3), judged across the folder in finish()
+        if DIRECTION_FILE_RE.match(os.path.basename(path)):
+            folder = os.path.dirname(os.path.abspath(path))
+            urls = []
+            for tag in LINK_TAG_RE.findall(text):
+                href = HREF_RE.search(tag)
+                if href and (re.search(r"stylesheet", tag, re.I) or (local_ref(href.group(1)) or "").endswith(".css")):
+                    urls.append(href.group(1))
+            urls += SCRIPT_SRC_RE.findall(text)
+            urls += [m.group(1) for m in CSS_IMPORT_RE.finditer(text)]
+            urls += [m.group(1) for rx in JS_IMPORT_RES for m in rx.finditer(text) if m.group(1).startswith((".", "/"))]
+            for spec in urls:
+                local = local_ref(spec)
+                if local:  # site-root paths stay as written; relative ones resolve against the folder
+                    key = local if local.startswith("/") else os.path.relpath(os.path.join(folder, local), folder)
+                    self.exploration_refs[folder][os.path.normpath(key)].add(rel)
+            for m in ROOT_BLOCK_RE.finditer(text):
+                body = " ".join(m.group(1).split())
+                if "--" in body:
+                    self.exploration_roots[folder][body].add(rel)
 
         # buzzwords and placeholder content
         if ext in TEXT_EXT:
@@ -720,6 +815,16 @@ class Linter:
                 self.add("default-typeface", "(project)", "no typeface declared: the framework or browser default is in use")
             elif chosen and chosen <= DEFAULT_FACES:
                 self.add("default-typeface", "(project)", "only default faces: " + ", ".join(sorted(chosen)))
+        for _, refs in sorted(self.exploration_refs.items()):
+            for ref, files in sorted(refs.items()):
+                if len(files) >= 2:
+                    self.add("shared-exploration-base", sorted(files)[0],
+                             f"{', '.join(sorted(files))} all load the same local file: {ref}")
+        for _, roots in sorted(self.exploration_roots.items()):
+            for files in roots.values():
+                if len(files) >= 2:
+                    self.add("shared-exploration-base", sorted(files)[0],
+                             f"identical :root token block in {', '.join(sorted(files))}")
         if self.shadcn_path_files and not self.saw_components_json:
             sample = ", ".join(self.shadcn_path_files[:3])
             self.add("library-default-look", sample,
