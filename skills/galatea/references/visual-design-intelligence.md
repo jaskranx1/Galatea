@@ -154,7 +154,7 @@ Every text pair reaches 4.5:1; large text and UI boundaries 3:1; in every theme 
 
 - App UI uses 4–5 steps with visible jumps, such as 12, 14, 16, 20 and 24 px. Marketing pages add one to three display steps.
 - Running text never under 12 px. Functional labels never under 11 px.
-- Size headings to their place in the hierarchy, not to fill space.
+- **Hierarchy budget, per view:** at most one display-size element, and at most two type sizes above 24 px. Size headings to their place in the hierarchy, not to fill space. A number is large only when it is the screen's primary information (DDI §3); other figures use the body or heading sizes.
 
 ### 6.3 Metrics
 

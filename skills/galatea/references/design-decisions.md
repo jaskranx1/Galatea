@@ -107,6 +107,7 @@ Establish it with typography, position, spacing, contrast, scale, grouping and v
 - Is the action hierarchy clear?
 - Is supporting content competing for attention?
 - Is anything emphasised that doesn't need to be?
+- Do the type sizes stay inside the hierarchy budget (VDI §6.2)?
 - Does the page have a coherent visual rhythm?
 
 ## 4. Visual treatment
