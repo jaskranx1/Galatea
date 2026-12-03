@@ -219,6 +219,8 @@ Every text pair reaches 4.5:1; large text and UI boundaries 3:1; in every theme 
 - **Real beats drawn.** Real material beats illustration. The running product beats a drawn mock of it: capture it in a telling state.
 - **Deletion test.** If removing an image loses nothing, remove it.
 - **No imitation.** No "product UI" of styled boxes where a screenshot belongs, no hand-drawn browser chrome, no AI-generated people or products presented as real.
+- **In Gate 2 samples and prototypes:** no AI-generated photos, and no photos as icons: an image under about 48 px that stands in for an icon uses the icon family (§9.1). If the key moment needs a photo and no real one exists, design the screen without it, or leave a plain tonal image slot and write its role outside the artboard.
+- **Labels stay outside the design.** Labels saying what is illustrative or how images were made (F8) never go inside a sample or prototype. In code, put them in the explorations `index.html` or in a caption outside the sample frame; on a canvas, outside the artboard. They stay visible next to the sample.
 - **Photo share.** On Persuade surfaces, photographs below the hero cover about a third of the page at most, unless the page is a gallery of the user's own work.
 - **Alt text** says what the image shows in context, or `alt=""` when it is decorative.
 
