@@ -52,7 +52,7 @@ Phase 06 §6.2 owns what a direction must contain. This round produces candidate
 
 1. **Write the brief packet** (template in §9): product, users, the approved problem, the IA and key screen, constraints, the surface mode, the concept line, the taste patterns, the category clichés, the rut and the calibration list.
 2. **Assign starting worlds far apart:** the three kept from the eight sketches (`06-visual-direction.md`, "Going beyond average", step 4), each with its three references.
-3. **Each generator returns** its direction lines, the one element it pushes to 100%, 2–3 token sets (VDI §13), a layout idea, its riskiest assumption and, when it can write files, one sample screen built from its recommended set.
+3. **Each generator returns** its direction lines, the one element it pushes to 100%, 2–3 token sets (VDI §13), a greyscale composition of the key screen, its riskiest assumption and, when it can write files, one sample screen built from its recommended set.
 4. **The director ranks** the anonymised samples against the brief and the date and average lenses (VDI §12): which one a strong design lead would fight for and why, and what each must not lose.
 5. **The orchestrator synthesises** the three Gate 2 directions. It may combine ideas only if the parts still work together, then builds the samples to the standard in Phase 06 §6.3.
 
@@ -125,8 +125,9 @@ list only on purpose, and say so.
 Apply the taste patterns. Return: the direction lines [the table in visual-design-intelligence.md
 §3], never using the words clean, modern, sleek, minimal or premium; the one element you push
 to 100%; 2–3 token sets (font pair, type scale, radius set, shadow, palette seed, spacing base);
-the layout idea for the key screen; your riskiest assumption; and, if you can write files, one
-standalone HTML sample of the key screen at [path], built only from your recommended set.
+a greyscale wireframe of the key screen (its lead element, structure and density); your
+riskiest assumption; and, if you can write files, one standalone HTML sample of the key screen
+at [path], built only from your recommended set.
 ```
 
 **Design director:**

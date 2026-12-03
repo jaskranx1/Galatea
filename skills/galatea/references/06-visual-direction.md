@@ -1,7 +1,7 @@
 # Phase 06 — Art direction & visual design exploration
 
 **Goal:** develop a distinctive, high-quality visual identity that fits the product's purpose, audience, industry and usability needs — explored, compared and chosen deliberately, not settled on at the first acceptable idea.
-**Output:** a visual design audit, a reference board, eight quick sketches with the three most predictable dropped, three distinct art directions each with one pushed signature and a locked token set, shown as real sample screens refined against references, a colour architecture, a typography system, layout principles and component styling — presented at **Gate 2** with your recommendation. After the user chooses, the design-system foundation (§6.7).
+**Output:** a visual design audit, a reference board, eight quick sketches with the three most predictable dropped, three distinct art directions each with its own greyscale composition, one pushed signature and a locked token set, shown as real sample screens refined against references, a colour architecture, a typography system, layout principles and component styling — presented at **Gate 2** with your recommendation. After the user chooses, the design-system foundation (§6.7).
 
 Only start this phase after the user has approved the experience structure (Gate 1), and make no sketches, directions or token sets without taste input (`reference-taste.md` §1).
 
@@ -63,8 +63,9 @@ The first idea is the average of everything the model has seen. These steps turn
 3. **Reference board** (§6.1, "Visual references").
 4. **Diverge.** Sketch 8 quick directions: a World line, a few character words and a rough layout each (a box diagram is enough). Mark the 3 most predictable and drop them: they are the rut, the average. Of the other 5, keep the 3 furthest apart, or take the standing exit on purpose (VDI §2).
 5. **Signature.** For each remaining direction, pick ONE element to push to 100%: type, layout, colour, an interaction or motion. Keep everything else simple and precise (`current-craft.md` §1). Look beyond the usual kit for it (`07-resource-discovery.md` §1–6): find at least three creative opportunities, each tied to a screen or moment, and prototype the uncertain ones. None may cost usability, accessibility or performance.
-6. **Build 3 samples** (§6.3), each through the reference comparison loop (`implementation-workflow.md` step 5).
-7. **The user chooses** (§6.8). You recommend; you never pick the final direction yourself.
+6. **Compose in greyscale.** Draw three greyscale wireframes of the key screen, one per direction: boxes, real copy and real type sizes, with no colour and no imagery. Each has a different lead element (what the eye lands on first), structure (how the regions are arranged, how the content flows, what is hidden) and density. Put them side by side. If two look alike without colour, redo one before any colour or token work.
+7. **Build 3 samples** (§6.3), each through the reference comparison loop (`implementation-workflow.md` step 5).
+8. **The user chooses** (§6.8). You recommend; you never pick the final direction yourself.
 
 ## 6.2 Three distinct art directions
 
@@ -92,9 +93,9 @@ Give each direction a short descriptive name, its **direction lines** (VDI §3),
 |---|---|---|
 | [two to four words] | [what it changes on the screen, specific enough to check] | [the misreading it rules out] |
 
-**Are they genuinely different?** Imagine swapping the palettes between two directions. If they would then look alike, they are one direction in two colours. Real alternatives differ in at least three of: typography, grid and composition, density, component treatment, colour philosophy and signature element.
+**Are they genuinely different?** Imagine swapping the palettes between two directions. If they would then look alike, they are one direction in two colours. Then view them in greyscale ("Going beyond average", step 6): if two share a lead element, structure and density, they are one layout in two styles. Real alternatives differ in at least three of: typography, grid and composition, density, component treatment, colour philosophy and signature element.
 
-**Same problem, different expression.** All three solve the approved problem with the approved information architecture, content and functionality. Don't turn the exploration into three different product concepts.
+**Same content, different composition.** All three carry the approved content, tasks and IA; the composition differs. Same IA means the same information and actions are available, not the same layout. Don't turn the exploration into three different product concepts.
 
 **When the user asked for a specific look** (their colours, a gradient, "make it feel like X"), make one direction that look done as well as it can be done (§6.4).
 
@@ -108,7 +109,7 @@ This is the heart of the phase. Mood words like "clean, modern, bold" mean somet
 
 For each direction, build at least one sample screen: a high-priority screen from the approved screen inventory — usually the one users spend the most time on, or the one that decides whether the product succeeds. Show the real information architecture, realistic content, the typography, colour, components, navigation and hierarchy, and the main interactive elements with hover and focus states visible.
 
-Keep the screen, content and functionality identical across the three samples, so only the direction changes. Use realistic, domain-plausible content — long names, realistic amounts and dates, an edge case or two — and label illustrative data as illustrative. Samples are explorations, not production: one screen per direction, good enough to judge typography, colour, density and components.
+Keep the content, tasks and IA the same in all three samples; the composition differs (§6.2). Use realistic, domain-plausible content — long names, realistic amounts and dates, an edge case or two — and label illustrative data as illustrative. Samples are explorations, not production: one screen per direction, good enough to judge typography, colour, density and components.
 
 Before building, score each sample's plan with the six-axis critique in `design-decisions.md` §11. Build it from its locked token set, with the decision checks in `design-decisions.md`, the craft in VDI and `current-craft.md`, and no hard tells (`08-anti-ai-design.md`). For icons, choose a family deliberately and record why (`07-resource-discovery.md` §7), or draw a few inline SVGs; Phase 07 confirms the family. Measure each palette's contrast. Run each sample through the implementation workflow (`implementation-workflow.md`), with at least two rounds of the comparison loop against its structure reference, at desktop and mobile widths. If you can't render, say so.
 
@@ -249,6 +250,7 @@ Don't start full screen production until the direction is approved.
 ## Reference board — `reference-taste.md` §9, with the share check and the taste patterns applied
 ## Sketches — the category clichés, the eight sketches, and the three dropped as predictable
 ## Creative opportunities — at least three (`07-resource-discovery.md` §5): where, what each replaces, what it does for the user, techniques or resources, costs and risks, recommendation
+## Compositions — the three greyscale wireframes side by side, with each one's lead element, structure and density
 ## Art directions — A, B, C: direction lines, colour, typography, layout, components, signature, principles
 ## Token sets — per direction: the specimens and the pick
 ## Sample screens — links or artifacts, and each one's comparison rounds
