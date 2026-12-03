@@ -58,7 +58,7 @@ Build the reference board with `reference-taste.md`: start from the user's taste
 
 The first idea is the average of everything the model has seen. These six steps turn it into a choice. They include naming the rut (VDI §2) and the creative resource exploration.
 
-1. **Concept line.** One sentence about what this product should feel like, taken from the product itself, not its category: "clearing a claim should feel like a pit wall calling a tyre change: fast, certain, no chatter".
+1. **Concept line.** One sentence about what this product should feel like, taken from the product itself, not its category.
 2. **Reference board** (§6.1, "Visual references").
 3. **Diverge.** Sketch 8 quick directions: a World line, a few character words and a rough layout each (a box diagram is enough). Mark the 3 most predictable and drop them: they are the rut, the average. Of the other 5, keep the 3 furthest apart, or take the standing exit on purpose (VDI §2).
 4. **Signature.** For each remaining direction, pick ONE element to push to 100%: type, layout, colour, an interaction or motion. Keep everything else simple and precise (`current-craft.md` §1). Look beyond the usual kit for it (`07-resource-discovery.md` §1–6): find at least three creative opportunities, each tied to a screen or moment, and prototype the uncertain ones. None may cost usability, accessibility or performance.
@@ -69,7 +69,7 @@ The first idea is the average of everything the model has seen. These six steps 
 
 Develop **three genuinely different directions** wherever the scope allows — different design philosophies, not the same interface in three colourways.
 
-Possible starting points, not templates. Current: a quiet keyboard-first tool with warm low-chroma greys · data-forward, with figures as the hero · expressive shape and colour with springy motion · layered glass chrome over full-bleed content · big editorial type on a strong grid · soft tactile surfaces. From outside UI: sports broadcast graphics · airport and transit wayfinding · technical outdoor gear · current skincare or food packaging · car instrument clusters · lab equipment · festival identities · contemporary architecture and interiors.
+Each direction's world comes from the concept line, the user's taste and the reference board, never from a list in this skill.
 
 **Start from different worlds, not different colours.** Give each direction a different World line (VDI §3) and its own three references (`reference-taste.md` §6). Keep the three as far apart as the brief allows. Apply the patterns in `taste.md`, and say which shaped each direction. At Full depth, the direction round in `design-council.md` §4 can generate candidates in parallel, from independent agents.
 
@@ -89,8 +89,7 @@ Give each direction a short descriptive name, its **five direction lines** (VDI 
 
 | Principle | This means | This doesn't mean |
 |---|---|---|
-| Numbers first | The key figures are the most prominent elements on the screen; labels support them | Decorative big numbers with no decision attached |
-| Quiet until it matters | Neutral interface; colour reserved for status and the primary action | Everything grey and low-contrast |
+| [two to four words] | [what it changes on the screen, specific enough to check] | [the misreading it rules out] |
 
 **Are they genuinely different?** Imagine swapping the palettes between two directions. If they would then look alike, they are one direction in two colours. Real alternatives differ in at least three of: typography, grid and composition, density, component treatment, colour philosophy and signature element.
 
@@ -131,8 +130,7 @@ Build tonal scales for the main hues with `scripts/palette.py` from the directio
 
 | Token | Hex | Role | Used on / with | Measured contrast |
 |---|---|---|---|---|
-| `--color-text` | #26221E | Primary text | `--color-bg` #FBFAF8 · `--color-surface-sunken` #F1EEE9 | 15.13:1 · 13.64:1 |
-| `--color-border-strong` | #8C877F | Input outlines | `--color-surface` #FFFFFF | 3.56:1 — passes for UI boundaries (3:1), fails as text (4.5:1) |
+| `--color-[role]` | #[hex] | [role] | [each token it meets, with its hex] | [each ratio, and the use it passes or fails: text 4.5:1, UI boundaries 3:1] |
 
 Show the colours working in the samples, and note where each accent appears and why ("accent only on the primary action and the selected row"). At Gate 2, show the full architecture for your recommended direction and the core palette, with its key pairs measured, for the other two. Complete it for whichever direction, or combination, the user chooses.
 
@@ -184,8 +182,9 @@ Once the user has chosen, turn the direction into the foundation Phase 07 builds
 
 Keep components visually and behaviourally consistent. Their full states are designed in Phase 07 (§7.7). In a code project, write this up in `design/06-design-system.md` alongside the tokens file.
 
-**DESIGN.md.** Also write the system as a `DESIGN.md` at the project root, so later agents and design tools apply it without this conversation. Use the open DESIGN.md format (`google-labs-code/design.md`, version alpha): YAML front matter with the tokens, then Markdown sections in this order, omitting any that don't apply:
+**DESIGN.md.** Also write the system as a `DESIGN.md` at the project root, so later agents and design tools apply it without this conversation. Use the open DESIGN.md format (`google-labs-code/design.md`, version alpha): YAML front matter with the tokens, then Markdown sections in this order, omitting any that don't apply.
 
+Format example: never use its subject, world, look or values.
 ```markdown
 ---
 version: alpha

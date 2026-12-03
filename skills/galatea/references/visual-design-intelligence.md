@@ -51,26 +51,10 @@ Write every direction as five lines before drawing anything. Phase 06 §6.2 uses
 | Line | What it states | Rules |
 |---|---|---|
 | **Product** | What it is, for whom, and the job, in one sentence | From the approved problem statement |
-| **Character** | Two or three concrete words, plus what it is not | Banned, because they describe every product: clean, modern, sleek, minimal, premium, intuitive, seamless. Prefer words with a material sense: "pit-wall precise", "matte-hardware calm", "festival-loud" |
-| **World** | Where the visual language comes from: the subject's own materials, tools, places, products and printed matter | From the audience's culture and the subject, never the product category. Current sources count as much as old ones: products, objects, packaging, architecture, broadcast graphics. Borrow discipline, not costume: a timing screen's density, a transit map's legend. On Operate surfaces, never dress the interface as the audience's own tools, like a fake terminal for developers |
+| **Character** | Two or three concrete words, plus what it is not | Banned, because they describe every product: clean, modern, sleek, minimal, premium, intuitive, seamless. Prefer words with a material sense, drawn from the direction's World line |
+| **World** | Where the visual language comes from (`06-visual-direction.md` §6.2) | Never the product category. Current sources count as much as old ones. Borrow discipline, not costume. On Operate surfaces, never dress the interface as the audience's own tools, like a fake terminal for developers |
 | **Moments** | The one to three places where the design gets richer | Each tied to a screen and a reason from research |
 | **Signature** | The one thing a user would remember and recognise | A typographic treatment, a data presentation, an interaction or a composition. Never decoration added to look different |
-
-Examples, for a work tool and a consumer app:
-
-```
-Product: an approvals queue for finance leads who clear 40–80 claims a day.
-Character: pit-wall precise, calm under load, plain-spoken. Not playful, not corporate blue.
-World: race-team timing screens and a banking app's transaction list: dense rows, tabular figures, one colour per status.
-Moments: the amount and policy check on each claim; the cleared-queue end state.
-Signature: large tabular amounts anchoring every row, with a running total of what's been cleared.
-
-Product: a running app's Today screen for people training for a first half marathon.
-Character: matte-hardware calm, festival-loud at the finish. Not neon, not a fitness dashboard.
-World: running-shoe tech labels and stadium scoreboards: condensed numerals, small spec text, one hard accent.
-Moments: today's pace target; the finished run.
-Signature: a huge condensed pace numeral that owns the top of the screen.
-```
 
 ## 4. Where the richness goes
 
@@ -319,14 +303,14 @@ Record failures in the defect list (`implementation-workflow.md` step 6).
 
 Much of the generic look comes from the model choosing these values fresh each time. So before any sample screen, propose 2–3 small token sets per direction, and the user picks one (`06-visual-direction.md`, "Lock the visual system").
 
-| Token | A set fixes | Example |
-|---|---|---|
-| Font pair | Display and text faces, with weights | Archivo (variable): display at width 115 and weight 650; text at 400 and 500 |
-| Type scale | 4–5 app steps; 1–3 display steps on marketing pages | 12, 14, 16, 20, 24 px; display 40 and 64 px |
-| Radius set | 2–3 values by element size, concentric | 4, 8, 12 px |
-| Shadow | One raised and one floating shadow | §8 |
-| Palette seed | Accent, neutral hue and neutral chroma | Accent `oklch(0.62 0.19 25)`; neutrals hue 25, chroma 0.01 |
-| Spacing base | The unit and the steps in use | 4 px: 4, 8, 12, 16, 24, 32, 48 |
+| Token | A set fixes |
+|---|---|
+| Font pair | Display and text faces, with the weights or axis values in use |
+| Type scale | 4–5 app steps; 1–3 display steps on marketing pages (§6.2) |
+| Radius set | 2–3 values by element size, concentric (§8) |
+| Shadow | One raised and one floating shadow (§8) |
+| Palette seed | The accent in OKLCH, plus the neutral hue and chroma (§5) |
+| Spacing base | The unit and the steps in use (§7) |
 
 - **Specimen.** Each set on one compact page: the type scale in the product's own words, a button, an input, a card, a table row, the ramps (`design/explorations/tokens.html` in a code project).
 - **Lock.** Once the user picks, samples and screens use only those tokens. A new value joins the set deliberately, with its reason in DESIGN.md, before it's used; the lint's sprawl checks catch strays.

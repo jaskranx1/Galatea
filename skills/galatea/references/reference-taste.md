@@ -28,11 +28,11 @@ The user's taste outranks yours. Research outranks both on usability and access:
 
 ## 2. Where to look
 
-| Share of the board | Source | Examples |
-|---|---|---|
-| At least half | Outside UI: current objects, packaging, architecture and interiors, signage and wayfinding, print, broadcast and sports graphics, fashion, tools and hardware | A station sign's line colours; a skincare bottle's single small type size; a camera's control labels; a stadium scoreboard |
-| At most a quarter | The product's own category | The competitors from Phase 02 |
-| The rest | Other software | The benchmark products (`current-craft.md` §2); a music app's long lists for a CRM table |
+| Share of the board | Source |
+|---|---|
+| At least half | Outside UI: objects, packaging, print, places and other made things, found through the user's taste and the concept line |
+| At most a quarter | The product's own category: the competitors from Phase 02 |
+| The rest | Other software: the benchmark products (`current-craft.md` §2), or software from another field that solves a similar problem |
 
 **Strong sources:** shipped products you can open, or their screens at real density in Pixlpin, or Mobbin or Refero through the user's connector (`02-product-flow-research.md` §4); the user's images (`benchmarks/`); photographs of real objects and places; [Fonts In Use](https://fontsinuse.com/) for type in real work; boards curated by people, such as [Are.na](https://www.are.na/) and [Cosmos](https://www.cosmos.so/); public design systems, for behaviour.
 
@@ -58,17 +58,17 @@ Keep a reference only if it passes all seven:
 
 A reference supplies one quality, not a look. Name it with a property, specifically enough to measure:
 
-| Property | A quality, stated well |
+| Property | Name it with |
 |---|---|
-| Type | "Display set tight, about −0.02em, with a big jump down to small body text" |
-| Space | "Groups separated by twice the space inside them; no rules" |
-| Colour | "Neutrals carry everything; one signal colour appears only for live state" |
-| Surface | "Panels separated by one lightness step, no borders" |
-| Shape | "Corners grow with the object; small controls almost square" |
-| Composition | "One huge number top left; everything else small, on its baseline" |
-| Motion | "Panels arrive fast and settle without bounce" |
-| Detail | "Every label sits on the baseline of its value" |
-| Voice | "Labels are nouns; buttons say the outcome; no adjectives" |
+| Type | Sizes, weights, tracking and the ratio between levels |
+| Space | The gap inside a group against the gap between groups |
+| Colour | Which roles carry colour, and the accent's share of the view |
+| Surface | How layers separate: lightness steps, borders or shadows |
+| Shape | The radius values and what sets them |
+| Composition | Where the eye lands first, and how the regions are arranged |
+| Motion | What moves, for how long, with which easing |
+| Detail | The alignment rules: baselines, edges, optical centres |
+| Voice | The grammar of labels and buttons |
 
 "Clean", "premium", "modern" and "bold" are not qualities: they describe everything.
 
@@ -78,9 +78,7 @@ Every quality becomes something you can build and check: a value, a rule or a te
 
 | Reference | Quality | Rule or token |
 |---|---|---|
-| A stadium scoreboard | One number that matters per line, set huge | The key figure 40 px with tabular figures, its label 12 px; nothing else above 16 px |
-| A pharmacy label | One small size; hierarchy by weight alone | Body and labels 13 px; hierarchy only by weight (400, 600) and position |
-| A transit map | Colour only codes lines | Accent at most 5% of the view; one hue per status; no decorative colour |
+| [what it is] | [its one quality (§4)] | [a value, rule or test you can check in the render] |
 
 The rules and tokens feed the direction's token sets (VDI §13) and principles (`06-visual-direction.md` §6.2 F).
 

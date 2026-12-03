@@ -70,6 +70,8 @@ Each rule has one owner. When two files seem to disagree, the owner wins.
 | `references/07-resource-discovery.md` | Choosing a library, font, icon set, asset or technique | The library policy, evaluation, licences, approval |
 | `references/02-product-flow-research.md` | Before designing any screen's task, at Full and Focused depth | How real products handle the task; which sources an agent can actually see |
 
+Examples in these files show the format only: never use an example's subject, world, look or values as a reference.
+
 ## Approval gates
 
 Research and analysis are authorised: do them without asking. Creating or changing the actual design, applying recommendations to someone's product, or moving into the next major stage needs the user's approval. There are three hard gates.

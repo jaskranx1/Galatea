@@ -199,7 +199,7 @@ For major design decisions, keep a concise record in the decision log (`decision
 
 | Decision | Selected approach | Reason | Traces to | Alternative rejected |
 |---|---|---|---|---|
-| Layout of the approvals queue | Master–detail with a contextual detail panel | Approvers work through claims one by one and need the list in view | Phase 04 key task; research finding R3 | Separate detail page (loses the place in the queue) |
+| [The decision] | [The approach chosen] | [Why, in one line] | [The research finding, requirement or principle] | [The alternative, and why it lost] |
 
 Worth recording: why a split-pane layout was chosen, why a typeface, why the primary action sits where it does, why a table is compact, why a component uses a border instead of a card surface.
 
