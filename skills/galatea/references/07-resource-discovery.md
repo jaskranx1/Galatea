@@ -1,311 +1,151 @@
-# Phases 06–07 — Creative resource exploration & library discovery
+# Phases 06–07 — Creative resources and library discovery
 
-**Objective:** before finalising the visual direction and before implementing the interface, actively explore modern, free, open-source and lesser-known resources, and find the right ones for this product. That means neither the most familiar ones nor as many as possible. Don't restrict yourself to conventional UI component libraries or to the libraries you already know. Discover, investigate, compare and recommend high-quality resources and creative techniques (established, niche, experimental, emerging) that improve the visual design, component craft, interaction quality and implementation.
-
-This is the skill's library research policy: the default-avoid list, the evaluation rules and the approval rules all live here.
+**Use it when** you choose a library, font, icon set, asset or technique: in Phase 06, before the directions are final (creative opportunities), and in Phase 07, before the build (the shortlist). It owns the library policy (§7), evaluation and licences (§8) and resource approval (§11).
 
 **Use technology to expand design possibilities, not to replace design judgement.**
 
 ## Contents
 1. When to use it
 2. Resource categories and starting points
-3. Discovery directories, and looking beyond them
+3. Discovery directories, and beyond
 4. Exploration rules
 5. Creative opportunities: at least three per project
 6. Guardrails for effects, motion, sound and haptics
-7. The default-avoid list
+7. Library policy
 8. Evaluate every shortlisted resource
 9. Compare alternatives
-10. Design first, library second
-11. Avoid unnecessary libraries and combinations
-12. Resource approval
-13. The aim
+10. Design first, fewer dependencies
+11. Resource approval
 
 ## 1. When to use it
 
 | When | What to do |
 |---|---|
-| Phase 06, before finalising the visual direction | Scan the categories this product needs (§2). Identify at least three creative opportunities (§5), let the art directions use the promising ones, and present them at Gate 2 |
-| Phase 07, before implementing | Shortlist the specific resources the build needs, evaluate and compare them (§8–9), and get approval before introducing significant new dependencies (§12) |
+| Phase 06, before the directions are final | Scan the categories this product needs (§2). Find at least three creative opportunities (§5); the promising ones become signature candidates. Present them at Gate 2 |
+| Phase 07, before implementing | Shortlist what the build needs, evaluate and compare it (§8–9), and get approval before significant new dependencies (§11) |
 
-**By depth:**
-- **Full:** everything in this file.
-- **Focused:** there's no new art direction, so opportunities and resources have to work inside the existing design system. Still look for at least three opportunities.
-- **Quick:** skip it, and keep to what the project already uses.
+At **Full** depth, all of this file. At **Focused** depth, opportunities and resources work inside the existing design system; still find at least three opportunities. At **Quick** depth, skip it and keep to what the project already uses.
 
 ## 2. Resource categories and starting points
 
-These are initial discovery references, not recommendations and not mandatory dependencies. Use them to widen the search, then look for current alternatives, because this landscape changes fast. Explore the categories the product actually needs and skip the rest. The links were checked on 2 December 2026.
+Starting points for a search, not recommendations and not a new default set: search again for each project, because this landscape changes fast, and explore only the categories the product needs. Links checked on 2 December 2026.
 
-**1. Real product interfaces and user flows.** Use the libraries and evidence rules in `02-product-flow-research.md` §4. In Phases 06–07, use them to see how shipped products handle density, states and detail.
+- **Real product interfaces.** Use the sources and evidence rules in `02-product-flow-research.md` §4: in Phases 06–07, to see how shipped products handle density, states and detail.
+- **Visual references.** Build the board with `reference-taste.md`: it says where to look and which sources are weak.
+- **CSS and layout techniques.** [MDN CSS reference](https://developer.mozilla.org/en-US/docs/Web/CSS) · [Chrome for Developers blog](https://developer.chrome.com/blog) · [Utopia](https://utopia.fyi/) (fluid type and space scales) · [Modern CSS Solutions](https://moderncss.dev/). Check browser support before relying on a new feature.
+- **Components**
+  - Headless primitives, fine when they save accessibility work (§7): [Radix UI](https://www.radix-ui.com/primitives) · [Base UI](https://base-ui.com/) · [React Aria Components](https://react-aria.adobe.com/) · [Ark UI](https://ark-ui.com/) · [Headless UI](https://headlessui.com/) · [Ariakit](https://ariakit.com/) · [Kobalte](https://kobalte.dev/) (Solid) · [Melt UI](https://melt-ui.com/) and [Bits UI](https://bits-ui.com/) (Svelte) · [Angular CDK](https://material.angular.dev/cdk/categories). Or native HTML with careful ARIA.
+  - Design systems: **learn behaviour, accessibility and states from these, not their look.** [IBM Carbon](https://carbondesignsystem.com/) · [PatternFly](https://www.patternfly.org/) · [Microsoft Fluent 2](https://fluent2.microsoft.design/) · [Adobe Spectrum](https://spectrum.adobe.com/) · [GOV.UK Frontend](https://frontend.design-system.service.gov.uk/) · [USWDS](https://designsystem.digital.gov/).
+  - Styled kits: [Web Awesome](https://webawesome.com/) · [Mantine](https://mantine.dev/) · [Chakra UI](https://chakra-ui.com/) · [PrimeReact](https://primereact.dev/) / [PrimeVue](https://primevue.dev/). Each brings a recognisable look: restyle it to the approved tokens, or use primitives.
+  - Calendars and dates: [FullCalendar](https://fullcalendar.io/) (standard edition) · [Schedule-X](https://schedule-x.dev/) · [React DayPicker](https://daypicker.dev/) · [Cally](https://wicky.nillia.ms/cally/).
+- **Typography.** [Fontshare](https://www.fontshare.com/) · [Google Fonts](https://fonts.google.com/) · [Velvetyne](https://velvetyne.fr/) · [Fontsource](https://fontsource.org/) (self-hosting) · [Bunny Fonts](https://fonts.bunny.net/) · [Collletttivo](https://www.collletttivo.it/) · [The League of Moveable Type](https://www.theleagueofmoveabletype.com/) · [Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/).
+- **Icons.** [Lucide](https://lucide.dev/) and [Phosphor](https://phosphoricons.com/) (§7) · [MingCute](https://www.mingcute.com/) · [Iconoir](https://iconoir.com/) · [Tabler Icons](https://tabler.io/icons) · [Remix Icon](https://remixicon.com/) · [Material Symbols](https://fonts.google.com/icons) · [Iconify](https://iconify.design/) (an index; licences vary per set). One family, one style. Draw custom icons on the family's grid, stroke and corners (`07-ui-craft.md` §7.5) and optimise them with [SVGO](https://github.com/svg/svgo) or [SVGOMG](https://svgomg.net/).
+- **Textures.** [fffuel](https://www.fffuel.co/) (SVG generators) · [Pattern Monster](https://pattern.monster/) · SVG noise with [`feTurbulence`](https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/feTurbulence) for grain. A texture needs a purpose, and text on it keeps full contrast (§6).
+- **Illustration and photos.** The product's own or commissioned material comes first (`visual-design-intelligence.md` §9.2). Photos: [Pexels](https://www.pexels.com/) · [Unsplash](https://unsplash.com/) · [Wikimedia Commons](https://commons.wikimedia.org/) · [Openverse](https://openverse.org/). Licences vary per image: suggest individual photos for the user to download, or use the site's official API or connector with its attribution rules. Never scrape or bulk-download: Pexels' terms forbid automated collection.
+- **Dated styles: use only on purpose.** [unDraw](https://undraw.co/), [Humaaans](https://www.humaaans.com/), [Open Peeps](https://www.openpeeps.com/), [Open Doodles](https://www.opendoodles.com/), [DrawKit](https://www.drawkit.com/), [Hero Patterns](https://heropatterns.com/) and [Haikei](https://haikei.app/). Their flat people, blobs, waves and repeating patterns filled late-2010s templates, so they now read as template: the generated column of the Illustrations row in `current-craft.md` §4. Use one only when a direction wants that look on purpose, and record why.
+- **Shaders, WebGL and creative coding.** [The Book of Shaders](https://thebookofshaders.com/) (for learning) · [Paper Shaders](https://shaders.paper.design/) · [three.js](https://threejs.org/) · [Shadertoy](https://www.shadertoy.com/) (many shaders are non-commercial, §8) · [p5.js](https://p5js.org/) · [PixiJS](https://pixijs.com/) · [Babylon.js](https://www.babylonjs.com/) · [Spline](https://spline.design/) (hosted, free and paid plans; not open source). Read §6 first: shaders are the easiest way to hurt performance and readability.
+- **Motion.** CSS transitions and the [View Transitions API](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API) first. Then [Motion](https://motion.dev/) · [AutoAnimate](https://auto-animate.formkit.com/) · [Rive](https://rive.app/) · [Anime.js](https://animejs.com/) · [GSAP](https://gsap.com/) (licence, §8) · [Lottie](https://lottie.airbnb.tech/). [Easings.net](https://easings.net/) for curves.
+- **Data visualisation.** [Apache ECharts](https://echarts.apache.org/) · [Observable Plot](https://observablehq.com/plot/) · [uPlot](https://github.com/leeoniya/uPlot) · [visx](https://visx.airbnb.tech/) · [Vega-Lite](https://vega.github.io/vega-lite/) · [D3](https://d3js.org/). Choosing a chart: [FT Visual Vocabulary](https://github.com/Financial-Times/chart-doctor/tree/main/visual-vocabulary) · [From Data to Viz](https://www.data-to-viz.com/) · [Datawrapper](https://www.datawrapper.de/) (hosted; not open source).
+- **Tables and data grids.** [TanStack Table](https://tanstack.com/table/) · [AG Grid](https://www.ag-grid.com/) · [React Data Grid](https://github.com/Comcast/react-data-grid) · [Tabulator](https://tabulator.info/) · [Glide Data Grid](https://grid.glideapps.com/) (canvas, for very large datasets) · [RevoGrid](https://rv-grid.com/).
+- **AI-native interfaces.** Patterns before kits: [Shape of AI](https://www.shapeof.ai/) · [People + AI Guidebook](https://pair.withgoogle.com/guidebook/) · [HAX Toolkit](https://www.microsoft.com/en-us/haxtoolkit/). Design for uncertainty and sources, correction and undo, streaming, and failure. Many AI chat kits are built on shadcn/ui (§7).
+- **Maps.** [MapLibre](https://maplibre.org/) · [Leaflet](https://leafletjs.com/) · [OpenLayers](https://openlayers.org/) · [deck.gl](https://deck.gl/) · [Protomaps](https://protomaps.com/). Check the tile provider's terms, for example [OpenStreetMap's tile usage policy](https://operations.osmfoundation.org/policies/tiles/).
+- **Tokens and colour.** [Design Tokens Community Group](https://www.designtokens.org/) · [Style Dictionary](https://styledictionary.com/) · [Terrazzo](https://terrazzo.app/) · [Leonardo](https://leonardocolor.io/) · [OKLCH colour picker](https://oklch.com/) · [Huetone](https://huetone.ardov.me/). Check every pair with `scripts/contrast_check.py`.
+- **Sound and haptics.** [Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API) · [Tone.js](https://tonejs.github.io/) · [Freesound](https://freesound.org/) (a licence per sound) · Apple's [Playing haptics](https://developer.apple.com/design/human-interface-guidelines/playing-haptics) · Android's [haptics design principles](https://developer.android.com/develop/ui/views/haptics/haptics-principles) · the [Vibration API](https://developer.mozilla.org/en-US/docs/Web/API/Vibration_API) (mainly Chromium on Android; not Safari or Firefox).
+- **Mock data.** [Faker](https://fakerjs.dev/) · [Mock Service Worker](https://mswjs.io/) (slow and failing responses too) · [Big List of Naughty Strings](https://github.com/minimaxir/big-list-of-naughty-strings). Generated data is illustrative: label it, include worst cases, and never let it pose as real metrics (Floor F8).
+- **Browser support.** [Baseline](https://web.dev/baseline) · [Can I use](https://caniuse.com/). Testing tools and methods are in Phase 09; emulators don't replace a real phone for touch, performance and haptics.
 
-**2. Creative visual inspiration.** [Godly](https://godly.website/) · [Awwwards](https://www.awwwards.com/) · [SiteInspire](https://www.siteinspire.com/) · [Minimal Gallery](https://minimal.gallery/) · [Are.na](https://www.are.na/) · [Cosmos](https://www.cosmos.so/). These are mostly marketing sites and moodboards: good for craft and ideas, weak evidence for product usability.
+## 3. Discovery directories, and beyond
 
-**3. Experimental CSS and layout techniques.** [MDN CSS reference](https://developer.mozilla.org/en-US/docs/Web/CSS) · [Chrome for Developers blog](https://developer.chrome.com/blog) (new CSS and UI features) · [Utopia](https://utopia.fyi/) (fluid type and space scales) · [Modern CSS Solutions](https://moderncss.dev/) · [Ahmad Shadeed's articles](https://ishadeed.com/articles/) · [CodePen](https://codepen.io/) (live experiments; check the licence before reusing code). Check browser support (category 19) before relying on a new feature.
+Checked on 2 December 2026. Directories list entries without evaluating them: apply §8 to anything you find.
+- [buildcool.sh/resources](https://buildcool.sh/resources): about 100 tools for motion, effects, textures and 3D. Many component entries are built on shadcn/ui (§7); "liquid glass" effects follow the Glass and blur row of `current-craft.md` §4. Some tools copy existing websites: never use them on someone else's product.
+- [designresources.dev](https://designresources.dev/): a searchable site built from an MIT-licensed list of about 1,250 resources, marked free, open source or no-signup.
+- [Open Source Design — links](https://opensourcedesign.net/resources/links/): about 140 openly licensed tools and assets; some carry their own licences.
 
-**4. Advanced UI component libraries**
-- Accessible, unstyled primitives: [Ark UI](https://ark-ui.com/) · [React Aria Components](https://react-aria.adobe.com/) · [Headless UI](https://headlessui.com/) · [Ariakit](https://ariakit.com/) (React) · [Kobalte](https://kobalte.dev/) (Solid) · [Melt UI](https://melt-ui.com/) and [Bits UI](https://bits-ui.com/) (Svelte) · [Angular CDK](https://material.angular.dev/cdk/categories). Or use native HTML elements with careful ARIA.
-- Design systems to learn from or build on: [IBM Carbon](https://carbondesignsystem.com/) · [PatternFly](https://www.patternfly.org/) · [Microsoft Fluent 2](https://fluent2.microsoft.design/) · [Adobe Spectrum](https://spectrum.adobe.com/) · [GOV.UK Frontend](https://frontend.design-system.service.gov.uk/) · [USWDS](https://designsystem.digital.gov/).
-- Styled kits and web components: [Web Awesome](https://webawesome.com/) (formerly Shoelace) · [Mantine](https://mantine.dev/) · [Chakra UI](https://chakra-ui.com/) · [PrimeReact](https://primereact.dev/) / [PrimeVue](https://primevue.dev/). Kits bring a recognisable look: theme them to the approved direction, or use primitives instead.
-- Calendars and dates: [FullCalendar](https://fullcalendar.io/) (standard edition) · [Schedule-X](https://schedule-x.dev/) · [React DayPicker](https://daypicker.dev/) · [Cally](https://wicky.nillia.ms/cally/).
-
-**5. Typography and editorial design.** [Fontshare](https://www.fontshare.com/) · [Google Fonts](https://fonts.google.com/) · [Velvetyne](https://velvetyne.fr/) · [Fontsource](https://fontsource.org/) (self-hosting packages) · [Bunny Fonts](https://fonts.bunny.net/) · [Collletttivo](https://www.collletttivo.it/) · [The League of Moveable Type](https://www.theleagueofmoveabletype.com/) · [Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/). For editorial craft, see [Fonts In Use](https://fontsinuse.com/) (typefaces in real editorial and product work) and [Practical Typography](https://practicaltypography.com/). See Phase 06 §6.5.
-
-**6. Iconography and custom SVG assets.** [MingCute](https://www.mingcute.com/) · [IconPark](https://iconpark.oceanengine.com/) · [Iconoir](https://iconoir.com/) · [Tabler Icons](https://tabler.io/icons) · [Remix Icon](https://remixicon.com/) · [Hugeicons](https://hugeicons.com/) (free set) · [Heroicons](https://heroicons.com/) · [Material Symbols](https://fonts.google.com/icons) · [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons) · [Carbon icons](https://www.carbondesignsystem.com/building-blocks/foundations/icons/library) · [Bootstrap Icons](https://icons.getbootstrap.com/) · [Akar Icons](https://akaricons.com/) · [Iconify](https://iconify.design/) (an index across many sets; the licence varies per set). Use one family and one style. Draw custom icons on the family's grid, stroke and corner treatment (`07-ui-craft.md` §7.5), and optimise them with [SVGO](https://github.com/svg/svgo) or [SVGOMG](https://svgomg.net/).
-
-**7. Textures, patterns and backgrounds.** [Haikei](https://haikei.app/) (SVG background generator) · [Hero Patterns](https://heropatterns.com/) · [fffuel](https://www.fffuel.co/) (SVG generators) · [Pattern Monster](https://pattern.monster/) · SVG noise with [`feTurbulence`](https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/feTurbulence) for grain. Use a texture only with a purpose, and keep any text on top at full contrast (§6).
-
-**Also: illustrations, images and photos.** The product's own or commissioned work comes first.
-- Illustration: [Open Doodles](https://www.opendoodles.com/) · [unDraw](https://undraw.co/) · [Open Peeps](https://www.openpeeps.com/) · [Humaaans](https://www.humaaans.com/) · [DrawKit](https://www.drawkit.com/). Avoid generic illustration with no connection to the product.
-- Photos: [Pexels](https://www.pexels.com/) · [Unsplash](https://unsplash.com/) · [Wikimedia Commons](https://commons.wikimedia.org/) · [Openverse](https://openverse.org/). Licences vary per image. Suggest individual photos and let the user download them, or use the site's official API or connector and follow its attribution rules. Never scrape or bulk-download: Pexels' terms forbid automated collection. Photos come after the material inventory in `visual-design-intelligence.md` §9.2.
-
-**8. Shader and WebGL effects.** [The Book of Shaders](https://thebookofshaders.com/) (for learning) · [Paper Shaders](https://shaders.paper.design/) · [three.js](https://threejs.org/) · [Shadertoy](https://www.shadertoy.com/), a huge gallery of shaders, many under a non-commercial licence (§8). Read §6 first: shaders are the easiest way to hurt performance and readability.
-
-**9. 2D and 3D creative coding.** [p5.js](https://p5js.org/) · [PixiJS](https://pixijs.com/) (2D WebGL rendering) · [three.js](https://threejs.org/) · [Babylon.js](https://www.babylonjs.com/) · [Spline](https://spline.design/) (a hosted 3D design tool with free and paid plans; not open source).
-
-**10. Motion and micro-interactions.** Start with CSS transitions and the [View Transitions API](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API). Then consider [Motion](https://motion.dev/) · [AutoAnimate](https://auto-animate.formkit.com/) · [Rive](https://rive.app/) · [Anime.js](https://animejs.com/) · [GSAP](https://gsap.com/) (see the licence notes) · [Lottie](https://lottie.airbnb.tech/). [Easings.net](https://easings.net/) helps with easing curves. Always respect `prefers-reduced-motion`.
-
-**11. Data storytelling and advanced visualisation**
-- Engines: [Apache ECharts](https://echarts.apache.org/) · [Observable Plot](https://observablehq.com/plot/) · [uPlot](https://github.com/leeoniya/uPlot) · [visx](https://visx.airbnb.tech/) · [Chart.js](https://www.chartjs.org/) · [Vega-Lite](https://vega.github.io/vega-lite/) · [Nivo](https://nivo.rocks/) · [Recharts](https://recharts.org/) · [D3](https://d3js.org/).
-- Choosing and telling: [Financial Times Visual Vocabulary](https://github.com/Financial-Times/chart-doctor/tree/main/visual-vocabulary) · [From Data to Viz](https://www.data-to-viz.com/) · [Scrollama](https://github.com/russellsamora/scrollama) (scroll-driven storytelling) · [Observable Framework](https://observablehq.com/framework/) · [Datawrapper](https://www.datawrapper.de/) (a hosted charting tool with free and paid plans; not open source) · [The Pudding](https://pudding.cool/) (visual essays, for inspiration).
-
-**12. Enterprise tables and complex data grids.** [TanStack Table](https://tanstack.com/table/) · [AG Grid](https://www.ag-grid.com/) · [React Data Grid](https://github.com/Comcast/react-data-grid) · [Tabulator](https://tabulator.info/) · [Glide Data Grid](https://grid.glideapps.com/) (canvas-rendered, for very large datasets) · [RevoGrid](https://rv-grid.com/).
-
-**13. AI-native product interfaces.** Start with patterns and guidance, not kits: [Shape of AI](https://www.shapeof.ai/) (AI UX patterns) · [People + AI Guidebook](https://pair.withgoogle.com/guidebook/) (Google PAIR) · [HAX Toolkit](https://www.microsoft.com/en-us/haxtoolkit/) (Microsoft's guidelines for human–AI interaction) · [Carbon for AI](https://www.carbondesignsystem.com/building-blocks/foundations/carbon-for-ai) (IBM). Design for what AI features need beyond a chat box:
-- uncertainty and sources;
-- correction, undo and user control;
-- streaming and partial results;
-- failure.
-
-Several AI chat component kits are built on shadcn/ui or Radix UI, so check what a kit depends on before choosing it (§7).
-
-**14. Maps and geographical visualisation.** [MapLibre](https://maplibre.org/) · [Leaflet](https://leafletjs.com/) · [OpenLayers](https://openlayers.org/) · [deck.gl](https://deck.gl/) (large-scale data layers) · [Protomaps](https://protomaps.com/) (self-hostable map tiles). Check the tile provider's terms and attribution rules too, for example [OpenStreetMap's tile usage policy](https://operations.osmfoundation.org/policies/tiles/).
-
-**15. Design tokens and colour systems.** [Design Tokens Community Group](https://www.designtokens.org/) (the W3C community group's token format) · [Style Dictionary](https://styledictionary.com/) · [Terrazzo](https://terrazzo.app/) (token tooling) · [Leonardo](https://leonardocolor.io/) (contrast-based colour scales) · [OKLCH colour picker](https://oklch.com/) · [Huetone](https://huetone.ardov.me/) (accessible palettes). Check every pair with `scripts/contrast_check.py`.
-
-**16. Accessibility and usability testing**
-- Automated checks: [axe-core](https://github.com/dequelabs/axe-core) (also used inside Playwright tests and browser extensions) · [Accessibility Insights](https://accessibilityinsights.io/) · [WAVE](https://wave.webaim.org/) · [Pa11y](https://pa11y.org/).
-- Screen readers: the [NVDA](https://www.nvaccess.org/) screen reader on Windows, and the built-in VoiceOver (Apple) and TalkBack (Android).
-- Patterns: the [ARIA Authoring Practices Guide](https://www.w3.org/WAI/ARIA/apg/).
-
-Automated tools find only some of the problems. Phase 09 covers manual checks and usability evaluation.
-
-**17. Sound and haptic feedback.** [Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API) · [Howler.js](https://howlerjs.com/) · [Tone.js](https://tonejs.github.io/) · [Freesound](https://freesound.org/) (each sound has its own Creative Commons licence, some non-commercial) · Apple's [Playing haptics](https://developer.apple.com/design/human-interface-guidelines/playing-haptics) guidelines · Android's [haptics design principles](https://developer.android.com/develop/ui/views/haptics/haptics-principles) · the [Vibration API](https://developer.mozilla.org/en-US/docs/Web/API/Vibration_API). On the web, vibration works mainly in Chromium browsers on Android: Safari, including on iOS, doesn't support it, and Firefox removed it. See §6.
-
-**18. Realistic mock data and content generation.** [Faker](https://fakerjs.dev/) (locale-aware names, addresses and dates) · [Mock Service Worker](https://mswjs.io/) (mock APIs, including slow and failing responses for loading and error states) · [Mockaroo](https://www.mockaroo.com/) (dataset generator with free and paid plans) · [Big List of Naughty Strings](https://github.com/minimaxir/big-list-of-naughty-strings) (edge-case input) · [Falsehoods programmers believe about names](https://www.kalzumeus.com/2010/06/17/falsehoods-programmers-believe-about-names/). Generated data is still illustrative data:
-- label it as illustrative;
-- include worst cases (long names, empty values, many items);
-- never let it pose as real metrics (SKILL.md, Floor F8).
-
-**19. Responsive testing and browser compatibility.** [Baseline](https://web.dev/baseline) · [Can I use](https://caniuse.com/) · [MDN browser compatibility data](https://github.com/mdn/browser-compat-data) · [Playwright](https://playwright.dev/) (screenshots in Chromium, Firefox and WebKit at any viewport size) · [Responsively App](https://responsively.app/) (many viewports side by side). Emulators don't replace a real phone for touch, performance and haptics.
-
-**20. Design system documentation.** [Storybook](https://storybook.js.org/) · [Histoire](https://histoire.dev/) (Vue and Svelte) · [Ladle](https://ladle.dev/) (React) · [The Component Gallery](https://component.gallery/) (how other design systems name and document components) · [Adele](https://adele.uxpin.com/) (a repository of public design systems). The handoff (`10-handoff.md`) sets what the documentation must contain.
-
-## 3. Discovery directories, and looking beyond them
-
-Use these directories to discover more resources. They were checked on 2 December 2026.
-
-| Directory | What it is | Use it for | Watch for |
-|---|---|---|---|
-| [buildcool.sh/resources](https://buildcool.sh/resources) | About 100 hand-picked tools (components, motion, visual effects, textures, 3D, AI tools, inspiration), filterable by free, free + paid, or open source | Emerging motion, effect and texture tools | Many component entries are built on shadcn/ui (§7). Trend-led effects such as "liquid glass" need the reason test (`08-anti-ai-design.md`). Some tools copy existing websites: never use them on someone else's product |
-| [designresources.dev](https://designresources.dev/) | A searchable, independent site built from [bradtraversy/design-resources-for-developers](https://github.com/bradtraversy/design-resources-for-developers), an MIT-licensed list of about 1,250 resources. Marks entries as free, open source or no-signup | Broad sweeps: fonts, colours, icons, CSS, animation, design tools | Entries are listed, not evaluated: apply §8 |
-| [Open Source Design — links](https://opensourcedesign.net/resources/links/) | About 140 openly licensed tools, icons, fonts, images and articles, from the Open Source Design community | Openly licensed assets and open-source design tools | Some works carry their own licences: check each one |
-| [400 Free Design Resources](https://github.com/noahelhadedy/400-free-design-resources) | One designer's list of about 445 free resources: fonts, icons, illustrations, 3D, textures, mockups, colour, sound, accessibility | Free assets and small tools | "Free" here doesn't mean open source; licences vary per resource |
-
-Then look beyond the lists:
-- GitHub, including topic pages and curated "awesome" lists.
-- npm.
-- Official documentation, and open-source design systems.
-- Figma Community and specialist design communities.
-- Developer showcases, and new or emerging open-source projects.
-
-Check who maintains a list and when it last changed. Prefer the original over copies: lists are often republished, and corrections land in the original.
-
-Look for specialist solutions rather than always reaching for a general-purpose UI kit:
-
-| If the product needs | Research |
-|---|---|
-| Advanced tables | Spreadsheet and data-grid libraries |
-| Complex charts | Data-visualisation engines |
-| A data story | Scroll-driven narrative tools and chart-choice guides |
-| Enterprise forms | Accessible form components and validation |
-| Sophisticated motion | Animation runtimes |
-| Geographic interfaces | Mapping libraries and tile providers |
-| AI features | AI interaction pattern guides, before any chat kit |
-| A unique visual identity | Typography, icon, texture and shader resources |
+Then look beyond the lists: GitHub topics and "awesome" lists, npm, open-source design systems and Figma Community. Check who maintains a list and when it last changed. Prefer a specialist to a general-purpose kit: a data grid for tables, a visualisation engine for charts, an animation runtime for complex motion, AI pattern guides before any chat kit.
 
 ## 4. Exploration rules
 
-- **Start from the product's needs:** the blueprint, the research and the visual direction, not a gallery of effects.
-- **Prefer original and less-explored solutions when they add meaningful value,** but never put novelty above quality.
-- **Never choose a resource just because it's visually impressive.** It has to do a job for the user.
-- **Investigate the official documentation and the live examples.** Try the demos with a keyboard, at 200% zoom, with reduced motion turned on and at a narrow width.
-- **Verify licence, commercial use, maintenance and framework compatibility** (§8), and tell open-source resources apart from free commercial products.
-- **Don't introduce unnecessary dependencies** (§11).
-- **Don't keep recommending the same popular libraries.** The starting points in §2 are where a search begins, not a new default set. Search again for each project, and choose for this product's needs.
-- **Never let a visual effect compromise usability, accessibility or performance** (§6).
+- Start from the product's needs (the blueprint, the research and the direction), not a gallery of effects.
+- Never choose a resource because it's impressive or popular: it has to do a job for the user.
+- Try the official demos with a keyboard, at 200% zoom, with reduced motion on and at a narrow width.
+- Verify licence, commercial use, maintenance and framework fit (§8), and tell open source apart from free commercial products.
+- Don't keep recommending the same libraries: search again for each project.
+- Never let an effect cost usability, accessibility or performance (§6).
 
 ## 5. Creative opportunities: at least three per project
 
-For every project at Full or Focused depth, identify **at least three opportunities** where an alternative resource or creative technique could improve the product. Tie each one to a specific screen, moment or problem from the research. For example:
-- a distinctive typographic composition instead of another generic heading;
-- a custom data visualisation instead of a conventional chart;
-- a meaningful transition instead of a static screen change;
-- a carefully designed texture instead of a generic gradient;
-- a contextual interaction instead of another generic button;
-- a custom component instead of an unmodified library component.
+At Full and Focused depth, find **at least three opportunities** where an alternative resource or technique could improve the product, each tied to a screen, moment or problem from the research: a typographic composition instead of a generic heading, a custom data presentation instead of a stock chart, a meaningful transition instead of a static change. They are options, not requirements; finding that one isn't worth it is a valid result.
 
-These are opportunities to investigate, not requirements to implement. Some won't be worth it, and finding that out is a valid result.
-
-| Opportunity | Where (screen or moment) | The generic default it replaces | What it does for the user (trace it to the research) | Techniques or resources | Costs and risks: performance, accessibility, effort, licence | Recommendation |
+| Opportunity | Where (screen or moment) | The default it replaces | What it does for the user (trace it to research) | Techniques or resources | Costs and risks: performance, accessibility, effort, licence | Recommendation |
 |---|---|---|---|---|---|---|
 
-**Experiment before proposing.** When an opportunity is promising but uncertain, build a small throwaway prototype (in a code project, in `design/explorations/experiments/`). Check:
-- the frame rate with the CPU throttled;
-- reduced motion;
-- keyboard and screen-reader access;
-- contrast over the busiest area;
-- what happens when it fails to load.
+**Experiment before proposing** an uncertain one, in a throwaway prototype (`design/explorations/experiments/`): check the frame rate with the CPU throttled, reduced motion, keyboard and screen-reader access, contrast over the busiest area, and failure to load. Report what you learned.
 
-Report what you learned, including the limitations.
-
-**Where they go**
-- **Phase 06:** let the art directions use the promising opportunities. They often become signature elements (`06-visual-direction.md` §6.2 F). Show the strongest ones in the sample screens, and list all of them at Gate 2 with your recommendation.
-- **Phase 07:** implement only the ones the user approved, and critique them like everything else (`07-ui-craft.md` §7.10). Drop any that hurts usability.
+**Where they go.** In Phase 06 the strongest become signature candidates (`06-visual-direction.md`, "Going beyond average", step 4); list all of them at Gate 2 with your recommendation. In Phase 07, implement only the ones the user approved, critique them like everything else (`07-ui-craft.md` §7.10), and drop any that hurts usability.
 
 ## 6. Guardrails for effects, motion, sound and haptics
 
-Visual effects, creative coding, motion, sound and haptics must earn their place, and must not cost usability, accessibility or performance.
+Every effect must do a job you can name, and must not cost usability, accessibility or performance.
+- **Performance.** Load heavy libraries (WebGL, 3D, big chart engines) only where they're used. Pause animation off screen, cap canvas resolution, and test with the CPU throttled. Effects never slow repetitive work.
+- **Fallbacks.** A static fallback when WebGL is unavailable or fails; the content stays complete and usable without the effect.
+- **Motion** follows Floor F4 (WCAG 2.2.2 and 2.3.1).
+- **Contrast.** Text over a texture, image, blur or shader meets contrast against the busiest part behind it.
+- **Sound** never autoplays, is off by default unless audio is the core, can be paused after three seconds (1.4.2), and is never the only signal. **Haptics** reinforce other feedback, never replace it.
+- **Custom data visualisation** needs a text summary or data table, keyboard access, and meaning beyond colour.
 
-- **A job, not decoration.** Apply the reason test from `08-anti-ai-design.md` to every effect.
-- **Performance**
-  - Load heavy libraries (WebGL, 3D, large chart engines) only on the screens that use them.
-  - Pause animation when it's off screen or the tab is hidden, and cap canvas resolution on high-density displays.
-  - Test on a mid-range device, or with the CPU throttled.
-  - On data-heavy and enterprise screens, effects must never slow down repetitive work.
-- **Fallbacks.** Provide a static fallback when WebGL is unavailable or fails, and keep the content complete and usable without the effect.
-- **Motion**
-  - Respect `prefers-reduced-motion`.
-  - Anything that moves, blinks or scrolls automatically for more than five seconds needs a way to pause, stop or hide it (WCAG SC 2.2.2).
-  - Nothing flashes more than three times a second (SC 2.3.1).
-- **Contrast.** Text over a texture, image or shader must meet contrast against the busiest part of the background behind it. Measure it there.
-- **Sound**
-  - Never autoplay sound. Keep it off by default unless audio is the product's core.
-  - Audio that plays automatically for more than three seconds needs a way to pause it or control its volume (SC 1.4.2).
-  - Never make sound the only signal: pair it with a visual one.
-- **Haptics.** Use them to reinforce other feedback, never as the only feedback. Follow the platform guidelines, and remember that web support is limited (§2, category 17).
-- **Custom data visualisation.** It needs the same accessibility as a standard chart: a text summary or a data table, keyboard access, and meaning that doesn't depend on colour alone.
+## 7. Library policy
 
-## 7. The default-avoid list
+Primitives are fine; their default styling and shadcn/ui's default look are not; every component is styled to the approved direction.
 
-Don't use these as the default design foundation:
-- **Lucide**
-- **Phosphor Icons**
-- **shadcn/ui**
-- **Radix UI**
-- **Base UI**
-
-Don't use them just because they're familiar or convenient. Use one only if the user explicitly approves an exception. Familiar defaults are a large part of why AI-generated products look and behave alike, and avoiding them forces a deliberate choice.
-
-Raise these related cases with the user rather than deciding alone:
-- Ports and derivatives, such as shadcn-vue, shadcn-svelte, or Reka UI (the successor to Radix Vue).
-- Kits built on one of the five. Many AI chat kits and animated-component collections are built on shadcn/ui or Radix UI.
-- An existing codebase that already uses one of the five. Don't silently remove it or silently build more on it: ask.
+| Library | Rule |
+|---|---|
+| Headless primitives: Radix UI, Base UI, React Aria and the others in §2 | Use them when they save accessibility work: focus management, keyboard support, ARIA. Style every component to the approved tokens |
+| shadcn/ui, Radix Themes and other styled kits | Their default look is not acceptable: it is the generated column of the Type, Radius, Colour and Cards rows (`current-craft.md` §4). Use the code only restyled to the approved tokens, and get approval as for any significant dependency (§11) |
+| Lucide, Phosphor Icons | Allowed when chosen deliberately to fit the direction (stroke, corners, weight), with the reason recorded in the decision log |
+| Ports and derivatives (shadcn-vue, shadcn-svelte, Reka UI and others) | The same rule as the original |
+| Already in the codebase | Keep it. If its default look is shipping, point that out and propose restyling; don't silently remove it |
 
 ## 8. Evaluate every shortlisted resource
 
-Check each candidate against official sources, not a blog post or a directory listing: the official website, documentation and live examples, the LICENSE file in the official repository, and the package metadata for the exact version you'd install.
+Check each candidate against official sources (the documentation and live examples, the LICENSE in the official repository, the package metadata for the exact version), not a blog post or a directory:
+1. Maintenance: recent releases, responsive issues, more than one maintainer.
+2. Licence: open source (OSI-approved) or only free? Attribution, field-of-use or redistribution limits? Paid features?
+3. Framework fit and rendering approach, such as server-side rendering.
+4. Accessibility: documented keyboard, focus, ARIA and screen-reader behaviour.
+5. Customisation: can it take the approved direction without a fight?
+6. Weight: dependencies, size, peer requirements; fit with the project's complexity.
+7. Known limitations and better alternatives.
 
-1. Official website, documentation and live examples
-2. Repository, latest release and maintenance activity (recent releases, responsive issues, more than one maintainer)
-3. Licence and commercial use: is it genuinely open source (an OSI-approved licence) or only free to use? Are there attribution, field-of-use or redistribution restrictions?
-4. Free versus paid features: which parts need a paid licence?
-5. Framework compatibility and rendering approach (for example, server-side rendering)
-6. Accessibility: keyboard use, focus management, ARIA, screen readers. Look for documented behaviour
-7. Customisation: can it take the approved visual direction without a fight?
-8. Design quality and visual flexibility
-9. Performance and bundle impact: dependencies, size, peer requirements
-10. Suitability for the project's complexity (not a heavy kit for two components)
-11. Known limitations
-12. Better alternatives
-
-Never recommend a resource just because it's popular, and never assume something is open source because it's free.
-
-**Third-party agent skills, design kits and MCP servers** need one more check, because they change how the agent works:
-- Read every file before installing. Scripts and hooks run code, and hooks can change the agent's settings.
-- Install hooks only with the user's explicit approval.
-- Prefer adopting a kit's methods over installing its house style: a kit's fixed look (required hover lifts, banned hues, a single font list) can conflict with the approved direction and with this skill's rules.
-- For an MCP server, check who runs it, what it can read and write, and its free limits.
+**Third-party agent skills, design kits and MCP servers** change how the agent works: read every file before installing (scripts and hooks run code; hooks can change the agent's settings), install hooks only with the user's explicit approval, adopt a kit's methods rather than its house style, and check who runs an MCP server and what it can read and write.
 
 ### Kinds of licence, and examples worth knowing
 
-Licences differ, and they change. These examples show the differences to look for. Verify the current terms yourself, because they may have changed since this was written.
-
-- **Open-source software licences** (OSI-approved, such as MIT, Apache-2.0, BSD, ISC or MPL): most of the libraries above. Still read the LICENSE for the version you'd install.
-- **Custom licences that allow commercial use:** free, but not open source, often with conditions.
-  - **GSAP** became free for commercial use in 2025 after Webflow acquired it, under its own "Standard 'No Charge' License", with restrictions.
-  - **Remix Icon:** older versions were Apache-2.0. Later versions use its own "Remix Icon License", which was updated again in January 2026, and some Linux distributions have treated its status as unclear.
-  - **unDraw** has its own licence: commercial use without attribution, but with restrictions, for example on redistributing the illustrations as packs, replicating unDraw, or using them for machine learning.
-  - **Fontshare** fonts use the foundry's own free font licence, not the SIL Open Font License.
-- **Free asset licences:**
-  - Fonts: most Google Fonts families use the SIL OFL, but check each family.
-  - Photos: the Unsplash and Pexels licences are free but not CC0, and they restrict some uses. Both bar compiling photos into a competing service; Pexels also bars scraping, bulk or automated collection, and machine-learning use. Unsplash+ images carry a separate paid licence that bars AI and machine-learning use.
-  - Creative Commons licences on Openverse and Wikimedia Commons vary per file (CC0, attribution-only, NonCommercial and others).
-- **Licences that vary per item:**
-  - **Shadertoy shaders:** many carry the non-commercial CC BY-NC-SA 3.0, which is widely reported as the site's default unless the author states otherwise. Check the shader's header and the site's terms before using one in a commercial product.
-  - **Freesound** sounds are CC0, attribution or non-commercial, per file.
-  - Check the individual item, not the site.
-- **Free tiers with usage restrictions:**
-  - Hugeicons offers a free set and a paid Pro set: check what the free licence allows before commercial use.
-  - Map tile providers have their own usage terms.
-  - Rive's runtimes are open source, while its editor is a separate product with its own plans.
-  - Hosted tools such as Spline, Datawrapper and Mockaroo are free to start but aren't open source. Check what the free plan allows, including commercial use and export.
-- **Paid features and premium dependencies:**
-  - AG Grid: Community is open source; Enterprise features are paid.
-  - RevoGrid: the core is MIT; RevoGrid Pro is paid.
-  - FullCalendar: some views are paid premium plugins.
-  - Motion: the library is open source; Motion+ is a paid toolkit on top.
-  - Highcharts and Handsontable: a commercial licence is required for commercial use.
-- **A design system's code licence doesn't cover everything it shows:** Fluent 2's typeface, Segoe UI, is a Microsoft font rather than an open font.
+Licences differ and change: verify the current terms yourself.
+- **Open-source software licences** (OSI-approved: MIT, Apache-2.0, BSD, ISC, MPL) cover most libraries above. Still read the LICENSE for the version you'd install.
+- **Custom licences** are free but not open source, often with conditions: **GSAP** (free for commercial use since 2025, its own "Standard 'No Charge' License"), **Remix Icon** (Apache-2.0 in older versions, now its own licence, updated January 2026), **Fontshare** (the foundry's own licence, not the SIL OFL).
+- **Free asset licences.** Most Google Fonts families use the SIL OFL; check each. Unsplash and Pexels are free but not CC0: both bar compiling a competing service, and Pexels bars scraping and machine-learning use; Unsplash+ bars AI use. Creative Commons licences vary per file.
+- **Licences per item.** Many **Shadertoy** shaders carry the non-commercial CC BY-NC-SA 3.0, widely reported as the site's default unless the author says otherwise: check the shader's header. **Freesound** sounds are CC0, attribution or non-commercial, per file.
+- **Free tiers and paid features.** Rive (open-source runtimes, paid editor plans); Spline and Datawrapper (check commercial use on the free plan); AG Grid (Enterprise paid); RevoGrid (paid Pro); FullCalendar (paid premium plugins); Motion (paid Motion+); Highcharts and Handsontable (commercial licence for commercial use).
+- **A design system's code licence doesn't cover everything it shows:** Fluent 2's typeface, Segoe UI, is a Microsoft font, not an open font.
 
 ## 9. Compare alternatives
 
-For each important category, compare two or three suitable candidates when they exist:
+For each important category, compare two or three candidates when they exist:
 
 | Resource | Category | Best use | Licence (link to the official text) | Advantages | Limitations |
 |---|---|---|---|---|---|
 
-Then explain which resources are worth using for this project and why. "None: native HTML and CSS" is a valid answer when it's viable.
+Then say which are worth using here and why. "None: native HTML and CSS" is a valid answer when it works.
 
-## 10. Design first, library second
+## 10. Design first, fewer dependencies
 
-This is mandatory. Never let a library dictate the product's visual identity. The design direction is established independently (Phase 06), and libraries serve it: interaction logic, accessibility, specialised functionality and efficient implementation. Customise their appearance to the approved design system, and don't accept default styles because they came in the box. A component library is a technical foundation, not a finished design.
+Before adding a dependency, ask whether the platform already does it: `<dialog>`, the Popover API, `<details>`, form validation, grid, container queries, `:has()` and view transitions cover a lot. One component foundation, one icon family, specialists only where needed. Never two libraries for the same problem.
 
-## 11. Avoid unnecessary libraries and combinations
+## 11. Resource approval
 
-Before adding any dependency, ask whether the platform already does it. Native HTML and CSS now cover a lot: `<dialog>`, the Popover API, `<details>`, built-in form validation, CSS grid, container queries, `:has()` and view transitions. Don't introduce a dependency when a simple native implementation is enough.
-
-Prefer:
-- one appropriate component foundation;
-- one consistent icon family;
-- specialist libraries for charts, tables, maps, animation or creative effects only where they're needed;
-- custom components when they add meaningful value.
-
-Never install several libraries that solve the same problem. Every dependency must earn its place, because it brings weight, licence questions and upgrade work.
-
-## 12. Resource approval
-
-Before installing unfamiliar dependencies or making major architectural changes, present:
-- the selected resources and why they're needed;
-- their documentation and licences (links to the official texts);
-- their limitations;
-- the combination you recommend.
-
-Get the user's approval before introducing significant new dependencies. Present this right after Gate 2, or at Gate 2 if you already know what the recommended direction needs.
-
+Before installing unfamiliar dependencies or making major architectural changes, present the resources and why they're needed, their licences (links to the official texts), their limitations and the combination you recommend. Get approval right after Gate 2, or at Gate 2 if you already know what the recommended direction needs.
 - Native HTML and CSS need no approval.
-- If the user has delegated a choice ("pick the icon set yourself"), make it and verify the licence from the official source. Report the name, your reason, the licence link and whether commercial use is allowed. No separate stop is needed.
-- If the codebase already uses a default-avoided library, raise it (§7).
+- When the user has delegated a choice ("pick the icon set yourself"), make it and verify the licence from the official source. Report the name, your reason, the licence link and whether commercial use is allowed. No separate stop is needed.
 
 ```markdown
 ## Recommended resources
@@ -317,11 +157,3 @@ Get the user's approval before introducing significant new dependencies. Present
 ```
 
 In a code project, save this as `design/07-resources.md`.
-
-## 13. The aim
-
-Discover resources and techniques that help the product move beyond conventional AI-generated patterns. Choose them for visual freedom, component quality, interaction craft, accessibility, performance, maintainability and originality.
-
-Don't just build interfaces with the tools that happen to be available. Explore what's possible, understand the limitations, experiment with suitable techniques, and create a distinctive experience.
-
-**Use technology to expand design possibilities, not to replace design judgement.**
