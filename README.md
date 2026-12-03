@@ -107,6 +107,8 @@ The skill now stops for taste input before any visual direction. If your profile
 
 **Back both up before updating or reinstalling the skill:** a reinstall replaces the folder. Where the folder can't be written (claude.ai, read-only installs), the agent keeps the profile in your project as `design/taste.md`.
 
+To keep your taste out of git in a clone of this repo, put your `taste.md` and a `benchmarks/` folder in `personal/` (git-ignored) and run `scripts/build-personal-skill.sh`: it writes `dist/galatea.skill`, the public skill with your files in place, ready to install.
+
 ### Tips
 
 - Turn on web search so the agent can research with real sources.
