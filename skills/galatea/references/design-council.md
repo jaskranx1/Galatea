@@ -50,8 +50,8 @@ Each subagent starts cold and costs tokens: prefer fewer, well-briefed agents. G
 
 Phase 06 §6.2 owns what a direction must contain. This round produces candidates for it.
 
-1. **Write the brief packet** (template in §9): product, users, the approved problem, the IA and key screen, constraints, the surface mode, the concept line, the taste patterns, the rut and the calibration list.
-2. **Assign starting worlds far apart:** the three kept from the eight sketches (`06-visual-direction.md`, "Going beyond average", step 3), each with its three references. For example: one from the subject's own material culture; one from an unrelated field with the right discipline; one the standing exit, the category standard played straight and superbly (`visual-design-intelligence.md` §2).
+1. **Write the brief packet** (template in §9): product, users, the approved problem, the IA and key screen, constraints, the surface mode, the concept line, the taste patterns, the category clichés, the rut and the calibration list.
+2. **Assign starting worlds far apart:** the three kept from the eight sketches (`06-visual-direction.md`, "Going beyond average", step 4), each with its three references.
 3. **Each generator returns** its direction lines, the one element it pushes to 100%, 2–3 token sets (VDI §13), a layout idea, its riskiest assumption and, when it can write files, one sample screen built from its recommended set.
 4. **The director ranks** the anonymised samples against the brief and the date and average lenses (VDI §12): which one a strong design lead would fight for and why, and what each must not lose.
 5. **The orchestrator synthesises** the three Gate 2 directions. It may combine ideas only if the parts still work together, then builds the samples to the standard in Phase 06 §6.3.
@@ -110,6 +110,7 @@ Surface mode: [Operate / Read / Persuade / Experience]
 Constraints: [brand, existing system, platform, accessibility, stack]
 Concept line: [one sentence, from the product itself]
 Taste: [the Patterns and Dislikes in taste.md]
+Category clichés: [the 5–8 from 06-visual-direction.md, "Going beyond average", step 2]
 The rut: [the three predictable sketches that were dropped]
 Calibration list: [copy from 08-anti-ai-design.md]
 ```
@@ -119,7 +120,8 @@ Calibration list: [copy from 08-anti-ai-design.md]
 You are proposing one visual direction for the product below. Other designers are proposing
 directions from different starting points; you will not see theirs.
 Your starting world: [assigned world]. Your references: [structure, voice, material].
-Read the brief packet. Avoid the rut; land on the calibration list only on purpose, and say so.
+Read the brief packet. Avoid the rut; use one category cliché at most and land on the calibration
+list only on purpose, and say so.
 Apply the taste patterns. Return: five direction lines (product, character, world, moments,
 signature; never the words clean, modern, sleek, minimal or premium); the one element you push
 to 100%; 2–3 token sets (font pair, type scale, radius set, shadow, palette seed, spacing base);

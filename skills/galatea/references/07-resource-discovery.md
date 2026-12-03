@@ -81,7 +81,7 @@ At Full and Focused depth, find **at least three opportunities** where an altern
 
 **Experiment before proposing** an uncertain one, in a throwaway prototype (`design/explorations/experiments/`): check the frame rate with the CPU throttled, reduced motion, keyboard and screen-reader access, contrast over the busiest area, and failure to load. Report what you learned.
 
-**Where they go.** In Phase 06 the strongest become signature candidates (`06-visual-direction.md`, "Going beyond average", step 4); list all of them at Gate 2 with your recommendation. In Phase 07, implement only the ones the user approved, critique them like everything else (`07-ui-craft.md` §7.10), and drop any that hurts usability.
+**Where they go.** In Phase 06 the strongest become signature candidates (`06-visual-direction.md`, "Going beyond average", step 5); list all of them at Gate 2 with your recommendation. In Phase 07, implement only the ones the user approved, critique them like everything else (`07-ui-craft.md` §7.10), and drop any that hurts usability.
 
 ## 6. Guardrails for effects, motion, sound and haptics
 

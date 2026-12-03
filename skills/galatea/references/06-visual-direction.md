@@ -56,14 +56,15 @@ Build the reference board with `reference-taste.md`: start from the user's taste
 
 ## Going beyond average
 
-The first idea is the average of everything the model has seen. These six steps turn it into a choice. They include naming the rut (VDI §2) and the creative resource exploration.
+The first idea is the average of everything the model has seen. These steps turn it into a choice. They include naming the rut (VDI §2) and the creative resource exploration.
 
 1. **Concept line.** One sentence about what this product should feel like, taken from the product itself, not its category.
-2. **Reference board** (§6.1, "Visual references").
-3. **Diverge.** Sketch 8 quick directions: a World line, a few character words and a rough layout each (a box diagram is enough). Mark the 3 most predictable and drop them: they are the rut, the average. Of the other 5, keep the 3 furthest apart, or take the standing exit on purpose (VDI §2).
-4. **Signature.** For each remaining direction, pick ONE element to push to 100%: type, layout, colour, an interaction or motion. Keep everything else simple and precise (`current-craft.md` §1). Look beyond the usual kit for it (`07-resource-discovery.md` §1–6): find at least three creative opportunities, each tied to a screen or moment, and prototype the uncertain ones. None may cost usability, accessibility or performance.
-5. **Build 3 samples** (§6.3), each through the reference comparison loop (`implementation-workflow.md` step 5).
-6. **The user chooses** (§6.8). You recommend; you never pick the final direction yourself.
+2. **Category clichés.** Before any references or sketches, write 5–8 clichés of this specific category, each a look you could sketch: a layout, a colour habit, a component, a kind of image. A world taken from the category's own culture counts as a cliché. Each direction may use at most one, only on purpose, named in its direction lines with the reason. The rut (VDI §2) draws on this list.
+3. **Reference board** (§6.1, "Visual references").
+4. **Diverge.** Sketch 8 quick directions: a World line, a few character words and a rough layout each (a box diagram is enough). Mark the 3 most predictable and drop them: they are the rut, the average. Of the other 5, keep the 3 furthest apart, or take the standing exit on purpose (VDI §2).
+5. **Signature.** For each remaining direction, pick ONE element to push to 100%: type, layout, colour, an interaction or motion. Keep everything else simple and precise (`current-craft.md` §1). Look beyond the usual kit for it (`07-resource-discovery.md` §1–6): find at least three creative opportunities, each tied to a screen or moment, and prototype the uncertain ones. None may cost usability, accessibility or performance.
+6. **Build 3 samples** (§6.3), each through the reference comparison loop (`implementation-workflow.md` step 5).
+7. **The user chooses** (§6.8). You recommend; you never pick the final direction yourself.
 
 ## 6.2 Three distinct art directions
 
@@ -83,7 +84,7 @@ Give each direction a short descriptive name, its **five direction lines** (VDI 
 
 **D. Component aesthetics** — buttons, inputs, dropdowns, tables, cards, tabs, navigation, filters, dialogs, data visualisation.
 
-**E. Signature** — the element pushed to 100% ("Going beyond average", step 4): what it is, where it appears, and how a user would recognise the product by it.
+**E. Signature** — the element pushed to 100% ("Going beyond average", step 5): what it is, where it appears, and how a user would recognise the product by it.
 
 **F. Principles** — three or four design principles the direction lives by, each with what it means and what it doesn't:
 
@@ -246,7 +247,7 @@ Don't start full screen production until the direction is approved.
 # Visual direction — [project]
 ## Visual design audit — what the product must communicate; personality and what it is not (with the research behind it); the surface modes; the concept line
 ## Reference board — `reference-taste.md` §9, with the share check and the taste patterns applied
-## Sketches — the eight, and the three dropped as predictable
+## Sketches — the category clichés, the eight sketches, and the three dropped as predictable
 ## Creative opportunities — at least three (`07-resource-discovery.md` §5): where, what each replaces, what it does for the user, techniques or resources, costs and risks, recommendation
 ## Art directions — A, B, C: direction lines, colour, typography, layout, components, signature, principles
 ## Token sets — per direction: the specimens and the pick
