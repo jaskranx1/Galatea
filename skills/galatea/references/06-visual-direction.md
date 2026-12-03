@@ -3,7 +3,7 @@
 **Goal:** develop a distinctive, high-quality visual identity that fits the product's purpose, audience, industry and usability needs — explored, compared and chosen deliberately, not settled on at the first acceptable idea.
 **Output:** a visual design audit, a reference board, eight quick sketches with the three most predictable dropped, three distinct art directions each with one pushed signature and a locked token set, shown as real sample screens refined against references, a colour architecture, a typography system, layout principles and component styling — presented at **Gate 2** with your recommendation. After the user chooses, the design-system foundation (§6.7).
 
-Only start this phase after the user has approved the experience structure (Gate 1).
+Only start this phase after the user has approved the experience structure (Gate 1), and make no sketches, directions or token sets without taste input (`reference-taste.md` §1).
 
 Work as a senior product designer and creative director. **Explore, compare, challenge, refine — then let the user decide.** The first acceptable idea is usually the most generic one, because every generator reaches it first.
 

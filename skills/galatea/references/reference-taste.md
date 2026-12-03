@@ -2,7 +2,7 @@
 
 **Use it when** you build the reference board in Phase 06 (`06-visual-direction.md` §6.1, "Visual references"), whenever the user shares images or names products they like, and after every Gate 2, to update `taste.md`.
 
-Without references, a model designs the average of everything it has seen. This file turns the user's taste and a few chosen references into rules and tokens. It owns the reference board and the taste profile's rules; `current-craft.md` owns the benchmark products.
+Without references, a model designs the average of everything it has seen. This file turns the user's taste and a few chosen references into rules and tokens. It owns the taste stop, the reference board and the taste profile's rules; `current-craft.md` owns the benchmark products.
 
 ## Contents
 1. Start from the user's taste
@@ -22,7 +22,13 @@ Read these first:
 2. `benchmarks/notes.md` and the images it names.
 3. Anything the user has shared: screenshots, links, products they named, comments at Gate 1.
 
-If all of these are empty, ask once, in one message, before searching: "Name two or three products, objects or places whose look you like, and one you don't, and say why. If you'd rather skip this, I'll start from the benchmark products." Record the answer in `taste.md` (Likes, Dislikes).
+**No taste input, no directions.** Phase 06 makes no sketches, directions or token sets until it has taste input: a filled `taste.md` (here or `design/taste.md`), benchmark notes, or references the user gave in this project. If there is none, stop and offer two ways, in one message:
+- **Five questions:** three apps or websites whose look they love, and the one thing they like about each; three things in UI design they're tired of seeing; non-screen things whose look they love (posters, packaging, brands, magazines, places, objects); their leaning (light or dark, dense or airy, sharp or rounded, calm or bold); and what the product's user should feel in the first 3 seconds.
+- **Pick what you like:** 9 contrasting references, at least 5 from outside UI, spread across the four leanings: real images or rendered tiles, never AI-generated. The user picks 3 and rejects 2, with a few words about each.
+
+Record the answers in `taste.md` in their own words (Likes, Dislikes, Products I look up to), and the 3-second answer in the visual design audit too (`06-visual-direction.md` §6.1). Never write a reason for them.
+
+Only an explicit waiver ("skip it, just design") lets Phase 06 go on without taste input; then the first line of Gate 2 says the directions rest on no taste input. Delegating other choices ("pick what you'd recommend") is not a waiver. In an unattended run, stop and ask.
 
 The user's taste outranks yours. Research outranks both on usability and access: where a look they like would hurt their users, show the conflict (`06-visual-direction.md` §6.4) and let them decide.
 

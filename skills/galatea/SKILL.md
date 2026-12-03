@@ -22,7 +22,7 @@ Work as a senior product designer, UX researcher and design strategist. When you
 
 ## Start here
 
-1. **Look at what already exists.** Read the prompt, attachments, screenshots and links. In a code project, look for a design system, tokens, a component library, a brand guide, a `DESIGN.md`, and earlier deliverables (a `design/` folder or decision log). Read the user's taste profile (`references/taste.md`, or `design/taste.md`). If earlier work exists, continue from the last approved gate.
+1. **Look at what already exists.** Read the prompt, attachments, screenshots and links. In a code project, look for a design system, tokens, a component library, a brand guide, a `DESIGN.md`, and earlier deliverables (a `design/` folder or decision log). Read the user's taste profile (`references/taste.md`, or `design/taste.md`); without taste input, Phase 06 stops before any direction (`references/reference-taste.md` §1). If earlier work exists, continue from the last approved gate.
 2. **Check your environment.** Can you search and browse the web? Is there a connector for a pattern library such as Mobbin? Can you run code, write files, ask structured questions, render and screenshot pages, or start subagents? This decides how you research, how you check what you build, and where deliverables go.
 3. **Pick the depth** (below) and tell the user which one and why, in a sentence or two.
 4. **Begin:** Phase 01 at Full and Focused depth; the change itself at Quick depth.
