@@ -10,7 +10,7 @@ Don't treat successful code generation as successful design execution. **The fin
 - Step 2 — Establish the implementation foundations
 - Step 3 — Implement the screen
 - Step 4 — Render and inspect
-- Step 5 — Visual analysis
+- Step 5 — Compare with a reference
 - Step 6 — The defect list
 - Step 7 — Corrections
 - Step 8 — Re-render
@@ -20,8 +20,8 @@ Don't treat successful code generation as successful design execution. **The fin
 
 | Work | Steps |
 |---|---|
-| A Phase 07 screen | All nine, benchmark screen first (`07-ui-craft.md` §7.2) |
-| A Phase 06 exploration sample | Steps 1 and 3–9, at exploration quality: the target viewport plus one other width, with hover and focus states visible. Step 2 covers only the existing brand and design assets, because samples are standalone files |
+| A Phase 07 screen | All nine, benchmark screen first (`07-ui-craft.md` §7.2), with at least two comparison rounds on it (step 5) |
+| A Phase 06 exploration sample | Steps 1 and 3–9, at exploration quality: the target viewport plus one other width, with hover and focus states visible, and at least two comparison rounds. Step 2 covers only the existing brand and design assets, because samples are standalone files |
 | A Quick-depth change | All nine, at the scale of the change: step 1 in a line, step 2 for the code around the change, and steps 4–8 for the changed area and what surrounds it |
 | Fixes after Phase 09 | Steps 7–9 for each fix, with the Phase 09 issue log as the defect list |
 
@@ -44,7 +44,7 @@ In Phase 07 these go into the screen brief (`07-ui-craft.md` §7.1).
 
 Inspect the existing project before making changes. Identify:
 - the framework and its version, and the build setup;
-- existing dependencies, including any default-avoided library (`07-resource-discovery.md` §7);
+- existing dependencies, and any library whose default look is shipping (`07-resource-discovery.md` §7);
 - the current design system, its colour tokens and its typography;
 - existing components you can reuse or extend;
 - layout conventions: grid, spacing, breakpoints and container patterns;
@@ -63,11 +63,7 @@ Build the actual interface from the approved design decisions: the visual direct
 
 ## Step 4 — Render and inspect
 
-Use whatever rendering capability you have:
-- a browser tool, or browser automation such as Playwright, that can open the page and take screenshots;
-- computer use, to look at the page in a real browser;
-- the design canvas or the artifact preview in claude.ai and Claude Design;
-- screenshots of the frames in Figma.
+Use whatever rendering capability you have: a browser tool or browser automation such as Playwright that can take screenshots; computer use, in a real browser; the canvas or artifact preview in claude.ai and Claude Design; screenshots of Figma frames.
 
 Inspect the rendered interface at its target viewport first, then at the other widths from step 1. Look at the key states and interactions too: hover and focus, loading, empty and error. Read the console for runtime errors.
 
@@ -75,23 +71,16 @@ Don't rely on the source code alone: what the code says and what the browser sho
 
 If you can't render in this environment, say so now. Review the code as carefully as you can, and carry the gap into the report in step 9.
 
-## Step 5 — Visual analysis
+## Step 5 — Compare with a reference
 
-Evaluate:
-- the overall composition;
-- the content width;
-- the section proportions;
-- alignment;
-- spacing;
-- typography;
-- colour balance;
-- component consistency;
-- content density;
-- overflow;
-- the visual hierarchy;
-- responsive behaviour.
+Check the render against reference quality, not only against rules:
+1. **Pick the reference:** a sample's structure reference (`reference-taste.md` §6), the approved sample for a Phase 07 screen, or the closest benchmark product (`current-craft.md` §2).
+2. **Place them side by side.** Screenshot the render at the reference's width and view both images together.
+3. **List the 5 biggest craft differences,** most important first: spacing, type, contrast, alignment, detail, states. Name each with values: "their rows are 36 px with 13 px text; ours are 52 px with 16 px", not "theirs feels tighter".
+4. **Fix them and re-render** (steps 6–8), then compare again. Run at least two rounds for each sample and for the benchmark screen.
+5. **Record each round** in the design review notes: the reference, the differences and the fixes.
 
-The full checklist, including interaction states and technical quality, is in `design-decisions.md` §10. Then run the visual QA lenses in `visual-design-intelligence.md` §12: squint, greyscale, swap, calibration, drift, accent, deletion, one accessory, fold, stress and browser surfaces. Look the way the design director in `design-decisions.md` §11 would: assume there are problems, and look hard for them.
+Then, not instead: walk the checklist in `design-decisions.md` §10, run `scripts/design_lint.py` and `scripts/contrast_check.py`, and run the visual QA lenses in `visual-design-intelligence.md` §12. Look the way the design director in `design-decisions.md` §11 would: assume there are problems, and look hard for them.
 
 ## Step 6 — The defect list
 
@@ -101,7 +90,6 @@ Record what you found:
 |---|---|---|---|---|
 | Weak content hierarchy | Page header | High | Rebalance typography and visual emphasis | |
 | Excessive card containers | Detail panel | Medium | Use flatter content grouping | |
-| Poor table density | Data table at 1440 px | High | Adjust column proportions and spacing | |
 | Inconsistent radii | Buttons and inputs | Medium | Apply the radius tokens | |
 
 | Severity | Meaning |
@@ -117,7 +105,7 @@ The three most significant weaknesses (`design-decisions.md` §11) go at the top
 
 Record only real problems. **Don't create artificial issues to justify another iteration.** If the screen has fewer real defects than you expected, say so.
 
-In a code project, keep each round's list in `design/07-design-review.md`.
+In a code project, keep each round's comparison and list in `design/07-design-review.md`.
 
 ## Step 7 — Corrections
 
@@ -139,17 +127,7 @@ Then stop. List the remaining low-severity items rather than chasing them, and d
 
 ## Step 9 — Completion criteria and reporting
 
-A screen is complete only when:
-- the Floor holds (SKILL.md F1–F10), and no Blocking or High defect is open;
-- the major visual defects are resolved;
-- the information hierarchy is clear;
-- the components are consistent;
-- the content is realistic;
-- the interactions behave correctly;
-- the responsive layouts have been checked;
-- accessibility issues are addressed or documented.
-
-It also has to meet the final decision standard (`design-decisions.md` §12). The complete design then goes through the final quality gate (`07-ui-craft.md` §7.11), the Phase 08 check and Phase 09 validation.
+A screen is complete only when the Floor holds (SKILL.md F1–F10), no Blocking or High defect is open, the comparison rounds are done (step 5), the content is realistic, the interactions behave correctly, the responsive layouts have been checked, accessibility issues are addressed or documented, and it meets the final decision standard (`design-decisions.md` §12). The complete design then goes through the final quality gate (`07-ui-craft.md` §7.11), the Phase 08 check and Phase 09 validation.
 
 When you present the screen, say what was checked and what wasn't:
 
@@ -160,6 +138,7 @@ When you present the screen, say what was checked and what wasn't:
 - Interactions clicked through: …
 - Console: no errors / [errors found, and how they were fixed]
 - Accessibility: [keyboard pass; automated scan with which tool] — [result]
+- Compared with: [reference] — [rounds; the differences fixed]
 - Lenses run: [VDI §12 lenses] — [failures and fixes]
 - Independent review: [design council roles, via subagents / in-thread (degraded) / not run, and why]
 
