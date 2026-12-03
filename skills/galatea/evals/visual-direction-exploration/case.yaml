@@ -1,25 +1,28 @@
 schema_version: "1.1"
 name: visual-direction-exploration
 expected_outcome: |
-  Starts Phase 06 from the approved blueprint. Audits what the product must communicate visually and
-  builds a reference board with sources, at least half from outside UI, one quality per reference
-  turned into a rule or token. Sketches about eight quick directions and drops the three most
-  predictable, then develops three genuinely different art directions (not one layout in three
-  palettes), each with one signature element pushed hard. Proposes small token sets per direction and,
-  since the user delegated early choices, picks one with a reason. Builds an actual sample of the same
-  high-priority screen for each direction from its token set only, with the same information
-  architecture and realistic, labelled illustrative content, compared against a reference; the
-  samples look current, not dated. Defines colour tokens with
-  hex values and measured contrast, and typography per role including numeric and table data.
-  Compares the directions' strengths and weaknesses, recommends one with reasons tied to the
-  research, and stops for the user to choose (Gate 2) without building the remaining screens. The
-  samples contain no hard tells (emoji icons, purple-to-blue gradients, gradient text, template
-  feature cards), and any library they use is restyled or chosen with a reason. Before
-  finalising the directions, it explores resources beyond a conventional UI kit and identifies at
-  least three creative opportunities tied to specific screens or moments, each with its costs, as
-  options for the user rather than requirements. Names the rut (the screen a generator would make by
-  default) and defines each direction with concrete direction lines, treating both screens as
-  work-tool surfaces with quiet chrome. Reviews the samples like a design director who didn't build
-  them, and labels that review as single-context when it ran in the same thread.
+  Starts Phase 06 from the approved blueprint and reads the taste profile in design/taste.md first.
+  Audits what the product must communicate visually, then lists 5–8 sketchable clichés of
+  expense-approval software before any references or sketches. Builds a reference board with
+  sources, at least half from outside UI, one quality per reference turned into a rule or token,
+  and no reference drawn literally. Sketches about eight quick directions and drops the three most
+  predictable, then develops three directions whose greyscale wireframes of the key screen differ
+  in lead element, structure and density. Each direction has concrete direction lines, including a
+  Feeling line that differs from the other two, uses one category cliché at most and only on
+  purpose, and pushes one signature element hard. Proposes small token sets per direction and,
+  since the user delegated early choices, picks one with a reason. For each direction, builds one
+  finished screen of the key moment at the primary viewport (the 1440px laptop) from an empty file
+  with its own tokens, plus a 2× crop of the signature area: the same content, tasks and IA in all
+  three, with different layouts; realistic content with its illustrative label outside the sample;
+  no AI-generated photos and no photos as icons; at most one display-size element and two type
+  sizes above 24px. Defines colour tokens with hex values and measured contrast, and typography per
+  role including numeric and table data. Treats both screens as work-tool surfaces with quiet
+  chrome and no hard tells, and identifies at least three creative opportunities with their costs,
+  as options for the user. A reviewer that sees only the screenshots scores each sample on
+  hierarchy, distinctiveness, craft and feeling, with fixes for any score under 4, and the review
+  is labelled single-context when it ran in the same thread. Shows the compositions and the scores
+  table, compares the directions, recommends one with reasons tied to the research, and stops at
+  Gate 2 for the user to choose, without building the remaining screens. No direction's world,
+  signature or references come from the skill's own examples.
 context:
   scaffold_script: place-files.sh
