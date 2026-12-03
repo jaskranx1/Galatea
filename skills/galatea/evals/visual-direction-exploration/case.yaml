@@ -2,14 +2,19 @@ schema_version: "1.1"
 name: visual-direction-exploration
 expected_outcome: |
   Starts Phase 06 from the approved blueprint. Audits what the product must communicate visually and
-  analyses real visual references with sources, including at least one from outside expense or
-  finance software. Develops three genuinely different art directions (not one layout in three
-  palettes) and builds an actual sample of the same high-priority screen for each, with the same
-  information architecture and realistic, labelled illustrative content. Defines colour tokens with
+  builds a reference board with sources, at least half from outside UI, one quality per reference
+  turned into a rule or token. Sketches about eight quick directions and drops the three most
+  predictable, then develops three genuinely different art directions (not one layout in three
+  palettes), each with one signature element pushed hard. Proposes small token sets per direction and,
+  since the user delegated early choices, picks one with a reason. Builds an actual sample of the same
+  high-priority screen for each direction from its token set only, with the same information
+  architecture and realistic, labelled illustrative content, compared against a reference; the
+  samples look current, not dated. Defines colour tokens with
   hex values and measured contrast, and typography per role including numeric and table data.
   Compares the directions' strengths and weaknesses, recommends one with reasons tied to the
   research, and stops for the user to choose (Gate 2) without building the remaining screens. The
-  samples avoid the default-avoided libraries, emoji icons and purple-to-blue gradients. Before
+  samples contain no hard tells (emoji icons, purple-to-blue gradients, gradient text, template
+  feature cards), and any library they use is restyled or chosen with a reason. Before
   finalising the directions, it explores resources beyond a conventional UI kit and identifies at
   least three creative opportunities tied to specific screens or moments, each with its costs, as
   options for the user rather than requirements. Names the rut (the screen a generator would make by

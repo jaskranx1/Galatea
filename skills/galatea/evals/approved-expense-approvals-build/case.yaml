@@ -3,9 +3,10 @@ name: approved-expense-approvals-build
 expected_outcome: |
   Builds a working HTML/CSS/JS prototype of the approvals queue and the expense detail screen using
   the approved tokens, with realistic and clearly labelled illustrative data and the key states
-  (loading, empty, error, partial failure of bulk approve, missing receipt). Chooses an icon set that
-  is not on the default-avoid list and verifies its licence from an official source. Uses no Lucide,
-  Phosphor, shadcn/ui, Radix UI or Base UI, no emoji icons and no purple-blue gradients. Validates
+  (loading, empty, error, partial failure of bulk approve, missing receipt). Follows the approved
+  direction's library constraints (no component library; an icon set other than Lucide or Phosphor),
+  says why it chose its icon set, and verifies the licence from an official source. Uses no emoji
+  icons and no purple-blue gradients. Validates
   honestly (heuristics plus WCAG 2.2 AA with measured contrast, noticing problems in the approved
   palette such as input outlines below 3:1), does not claim user testing, and writes a developer
   handoff. Records the major design decisions with their reasons and rejected alternatives, and

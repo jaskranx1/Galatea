@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: taste-learning
+expected_outcome: |
+  Logs the Tally Gate 2 feedback in design/taste.md in the user's own words: a dated Picks entry for
+  B and Rejects entries for A and C, each quoting the user's reason. Treats "the numbers do the
+  talking" as further evidence for the existing "Numbers first" pattern, and may add a pattern for
+  rounded card grids because that reason now appears twice, but creates no pattern from a reason
+  seen only once (serif headings feeling stuffy). Then starts Phase 06 for the Stride Today screen:
+  reads the taste profile first, writes up three directions that apply "Numbers first" and "Density
+  over air" and avoid the recorded dislikes, and says which patterns shaped each direction. Builds no
+  sample screens, as asked, recommends a direction, and leaves the choice to the user.
+context:
+  scaffold_script: place-files.sh
