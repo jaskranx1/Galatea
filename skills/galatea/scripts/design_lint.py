@@ -9,36 +9,37 @@ for a particular product: keep those and write down why. Fix the rest.
 
 Each rule has a tier (references/08-anti-ai-design.md):
   floor   access and honesty: never waived on your own judgement
-  reflex  a generator default: fix it, or waive it with a reason specific to the screen
-  polish  finishing detail: fix it, or say why not
+  reflex  a hard tell (R1-R12): fix it, or waive it with a reason specific to the screen
+  review  an idiom allowed when executed well: compare it with its row in current-craft.md §4
+  polish  finishing detail and token discipline: fix it, or say why not
 
 Rules
   floor   focus-outline-removed  outline removed with no :focus-visible replacement (F2)
   floor   reduced-motion-missing animation or transform motion with no prefers-reduced-motion handling (F4)
   floor   zoom-disabled          user-scalable=no or maximum-scale=1 in the viewport (F5)
-  reflex  avoided-library        Lucide, Phosphor Icons, shadcn/ui, Radix UI, Base UI in package.json,
-                                 components.json, imports or CDN links; ports reported separately (R39)
-  reflex  emoji-icon             emoji and pictographic symbols in UI code (R24)
   reflex  purple-blue-gradient   gradients mixing purple/violet with blue/indigo or pink (R1)
   reflex  gradient-text          background-clip: text, bg-clip-text (R2)
-  reflex  glass-blur             backdrop blur used 3+ times (R3)
-  reflex  glow-shadow            zero-offset coloured glow shadows; Tailwind coloured shadows (R4)
-  reflex  default-palette        Tailwind's indigo, violet and purple used as the palette (R5)
-  reflex  oversized-heading      text >= 64px / 4rem, Tailwind text-7xl and up (R16)
-  reflex  tracked-caps           uppercase text with letter-spacing (eyebrows, labels) (R17-R18)
-  reflex  template-punctuation   "A · B · C" meta, "Learn more →", "WORD — fragment" labels (R21)
-  reflex  default-typeface       only default faces (Inter, Roboto, system-ui...) or none declared (R23)
-  reflex  filler-copy            buzzwords, filler phrases and placeholder names (R28-R29)
-  reflex  hover-scale            hover lift or scale on elements (R32)
-  reflex  transition-all         transition: all / transition-all (R34)
-  reflex  layout-animation       transitions or keyframes on width, height, top, left, margin, padding (R34)
-  reflex  decorative-motion      ping, bounce and infinite pulse animations (R35)
-  reflex  radius-sprawl          more than 4 distinct corner-radius values (R37)
-  reflex  shadow-sprawl          more than 4 distinct shadow values (R37)
-  reflex  off-scale-spacing      margin/padding/gap values off a 4px grid (R37)
-  reflex  colour-sprawl          more than 16 distinct hard-coded colours outside tokens (R37)
-  reflex  side-stripe            thick left/start borders used as an accent (R38)
-  reflex  viewport-height        heights in vh or Tailwind h-screen; use dvh or svh (VDI 7)
+  reflex  emoji-icon             emoji and pictographic symbols in UI code (R8)
+  reflex  buzzword-copy          buzzwords and filler phrases (R9)
+  reflex  placeholder-content    lorem ipsum and placeholder names such as Jane Doe or Acme (R10)
+  reflex  transition-all         transition: all / transition-all (R11)
+  reflex  layout-animation       transitions or keyframes on width, height, top, left, margin, padding (R11)
+  review  library-default-look   shadcn/ui, Radix Themes, Lucide or Phosphor in use (07-resource-discovery §7)
+  review  glass-blur             backdrop blur with no solid fallback, or used 3+ times (Glass and blur)
+  review  glow-shadow            zero-offset coloured glow shadows; Tailwind coloured shadows (Gradient and glow)
+  review  default-palette        Tailwind's indigo, violet and purple used as the palette (Colour)
+  review  side-stripe            thick left/start borders used as an accent (Colour)
+  review  oversized-heading      text >= 64px / 4rem, Tailwind text-7xl and up (Type)
+  review  default-typeface       only default faces (Inter, Roboto, system-ui...) or none declared (Type)
+  review  tracked-caps           uppercase text with letter-spacing (Eyebrows and all-caps labels)
+  review  template-punctuation   "A · B · C" meta, "Learn more →", "WORD — fragment" (Eyebrows and all-caps labels)
+  review  hover-scale            hover lift or scale on elements (Motion)
+  review  decorative-motion      ping, bounce and infinite pulse animations (Motion)
+  polish  radius-sprawl          more than 4 distinct corner-radius values (VDI 13, token lock)
+  polish  shadow-sprawl          more than 4 distinct shadow values (VDI 13)
+  polish  off-scale-spacing      margin/padding/gap values off a 4px grid (VDI 13)
+  polish  colour-sprawl          more than 16 distinct hard-coded colours outside tokens (VDI 13)
+  polish  viewport-height        heights in vh or Tailwind h-screen; use dvh or svh (VDI 7)
   polish  scale-from-zero        animations starting from scale(0); start from 0.95 (VDI 10.3)
   polish  pure-black             #000 text or backgrounds; use the neutral ramp's dark end (VDI 5.4)
 
@@ -71,49 +72,43 @@ RULES = {
     "focus-outline-removed": ("floor", "F2", "Outline removed with no :focus-visible style anywhere. Keyboard users lose their place: give every control a visible focus ring (2px, 3:1)."),
     "reduced-motion-missing": ("floor", "F4", "Motion with no prefers-reduced-motion handling anywhere in the project. Add a reduced path: an opacity change or nothing."),
     "zoom-disabled": ("floor", "F5", "Pinch zoom disabled. Remove user-scalable=no and maximum-scale=1."),
-    "avoided-library": ("reflex", "R39", "Default-avoid list: Lucide, Phosphor Icons, shadcn/ui, Radix UI, Base UI. Use one only with the user's explicit approval; ask about ports and derivatives."),
-    "emoji-icon": ("reflex", "R24", "Use one coherent icon family or purposeful custom SVGs (with accessible names) instead of emoji. Emoji as content is fine."),
-    "purple-blue-gradient": ("reflex", "R1", "The default 'AI' gradient. Derive colour from brand and research; keep gradients only where they carry meaning."),
-    "gradient-text": ("reflex", "R2", "Gradient-filled headings are a common generated-UI tell and often fail contrast."),
-    "glass-blur": ("reflex", "R3", "Glassmorphism everywhere lowers contrast and muddles hierarchy. Prefer solid surfaces with clear elevation."),
-    "glow-shadow": ("reflex", "R4", "Coloured glow with no offset: atmosphere without information. Use shadows with offset and blur, tinted with the neutral hue."),
-    "default-palette": ("reflex", "R5", "A framework's default palette reads as a default. Mix a palette for the product in OKLCH (scripts/palette.py)."),
-    "oversized-heading": ("reflex", "R16", "Very large type pushes useful content away; size headings to their place in the hierarchy."),
-    "tracked-caps": ("reflex", "R17-R18", "Tracked all-caps labels and eyebrows are template chrome. Use sentence case in the body face, a step smaller."),
-    "template-punctuation": ("reflex", "R21", "Middle-dot meta, arrows glued to links and 'WORD — fragment' labels are template chrome. Use line breaks, columns and plain words."),
-    "default-typeface": ("reflex", "R23", "Only default typefaces in use. Confirm it's a choice and record the reason, or choose a face for the direction (VDI 6.1)."),
-    "filler-copy": ("reflex", "R28-R29", "Replace with specific text: what it is, what it does, what happens next. Placeholder names hide real layout problems."),
-    "hover-scale": ("reflex", "R32", "Hover lift or scale on every card is noise. One hover signal per interactive element, on its container."),
-    "transition-all": ("reflex", "R34", "transition: all animates properties you didn't intend. List the properties; animate transform and opacity."),
-    "layout-animation": ("reflex", "R34", "Animating layout properties is janky. Animate transform and opacity instead."),
-    "decorative-motion": ("reflex", "R35", "Pulsing, pinging or bouncing elements pull attention without a cause. Use motion only for a status that needs attention."),
-    "radius-sprawl": ("reflex", "R37", "Use 2-3 radius tokens with defined uses."),
-    "shadow-sprawl": ("reflex", "R37", "Use a small elevation scale, only where layering needs to be shown."),
-    "off-scale-spacing": ("reflex", "R37", "Use the spacing scale (tokens) instead of arbitrary values."),
-    "colour-sprawl": ("reflex", "R37", "Hard-coded colours outside token definitions; reference colour tokens instead."),
-    "side-stripe": ("reflex", "R38", "A thick side stripe on cards and callouts is a template accent. Use a hairline, a tint, or nothing."),
-    "viewport-height": ("reflex", "VDI 7", "vh ignores mobile browser bars, so content hides under them. Use dvh or svh (Tailwind h-dvh, min-h-svh)."),
+    "purple-blue-gradient": ("reflex", "R1", "The default 'AI' gradient. Take colour from the brand and the World line; a gradient only where it carries meaning, such as a data scale."),
+    "gradient-text": ("reflex", "R2", "Gradient text stands in for typography and often fails contrast. Use a solid colour; emphasise with weight, size or the display face."),
+    "emoji-icon": ("reflex", "R8", "Use one coherent icon family or purposeful custom SVGs (with accessible names) instead of emoji. Emoji as content is fine."),
+    "buzzword-copy": ("reflex", "R9", "Buzzwords say nothing. Write what it is, what it does and what happens next, in this product's words."),
+    "placeholder-content": ("reflex", "R10", "Placeholders hide real layout problems. Use plausible domain content with worst cases, labelled as illustrative."),
+    "transition-all": ("reflex", "R11", "transition: all animates properties you didn't intend. List the properties; animate transform and opacity."),
+    "layout-animation": ("reflex", "R11", "Animating layout properties is janky. Animate transform and opacity instead."),
+    "library-default-look": ("review", "07-resource-discovery §7", "The library is allowed; its default look is not. Restyle every component to the approved tokens. Lucide and Phosphor: record why they fit the direction."),
+    "glass-blur": ("review", 'current-craft §4 "Glass and blur"', "Fine on floating chrome with a solid fallback (VDI 8); on every card it's the generated version."),
+    "glow-shadow": ("review", 'current-craft §4 "Gradient and glow"', "A glow only on something that emits light, such as a live item. Elsewhere, offset shadows tinted with the neutral hue (VDI 8)."),
+    "default-palette": ("review", 'current-craft §4 "Colour"', "A framework's default palette reads as a default. Build ramps for the product in OKLCH (scripts/palette.py)."),
+    "side-stripe": ("review", 'current-craft §4 "Colour"', "Fine when it marks a state the user acts on, with a text label too. On every card or callout it's decoration."),
+    "oversized-heading": ("review", 'current-craft §4 "Type"', "Fine for one display moment per page. Elsewhere, size headings to their rank (VDI 6.2)."),
+    "default-typeface": ("review", 'current-craft §4 "Type"', "Only default faces. Fine on Operate surfaces with a recorded reason; a Persuade surface needs a chosen display face (VDI 6.1)."),
+    "tracked-caps": ("review", 'current-craft §4 "Eyebrows and all-caps labels"', "All caps at one level only, 11-12px, tracked +0.05 to +0.12em (VDI 6.3); over every heading it's template chrome."),
+    "template-punctuation": ("review", 'current-craft §4 "Eyebrows and all-caps labels"', "Template chrome when everywhere. Prefer line breaks, columns and links that name their destination."),
+    "hover-scale": ("review", 'current-craft §4 "Motion"', "One hover signal per interactive element, on its container; a lift on every card is the generated version."),
+    "decorative-motion": ("review", 'current-craft §4 "Motion"', "Pulsing, pinging or bouncing elements pull attention. Keep motion for a status that needs it."),
+    "radius-sprawl": ("polish", "VDI 13", "More radius values than the locked token set holds (three, set by element size)."),
+    "shadow-sprawl": ("polish", "VDI 13", "More shadows than the locked token set holds (one raised, one floating)."),
+    "off-scale-spacing": ("polish", "VDI 13", "Spacing off the locked scale. Use the spacing tokens instead of arbitrary values."),
+    "colour-sprawl": ("polish", "VDI 13", "Hard-coded colours outside token definitions. Reference the colour tokens instead."),
+    "viewport-height": ("polish", "VDI 7", "vh ignores mobile browser bars, so content hides under them. Use dvh or svh (Tailwind h-dvh, min-h-svh)."),
     "scale-from-zero": ("polish", "VDI 10.3", "Nothing in the real world appears from nothing. Start from scale(0.95) with opacity 0."),
     "pure-black": ("polish", "VDI 5.4", "Pure black is harsh on screens. Use the neutral ramp's dark end for text and dark surfaces (scrims with opacity are fine)."),
 }
-TIER_ORDER = {"floor": 0, "reflex": 1, "polish": 2}
+TIER_ORDER = {"floor": 0, "reflex": 1, "review": 2, "polish": 3}
 RULE_NOTES = {name: note for name, (_, _, note) in RULES.items()}
 
-AVOIDED = [
-    (re.compile(r"^(lucide|lucide-[\w.-]+|@lucide/[\w.-]+)$"), "Lucide"),
-    (re.compile(r"^(@phosphor-icons/[\w.-]+|phosphor-react|phosphor-vue|phosphor-svelte|phosphor-icons)$"), "Phosphor Icons"),
-    (re.compile(r"^(@radix-ui/[\w.-]+|radix-ui)$"), "Radix UI"),
-    (re.compile(r"^(shadcn|shadcn-ui)$"), "shadcn/ui"),
-    (re.compile(r"^(@base-ui-components/[\w.-]+|@base-ui/[\w.-]+|@mui/base)$"), "Base UI"),
+# 07-resource-discovery §7: headless primitives are fine and not reported.
+LIBRARIES = [
+    (re.compile(r"^(shadcn|shadcn-ui|shadcn-vue|shadcn-svelte)$"), "shadcn/ui: restyle its default look"),
+    (re.compile(r"^@radix-ui/themes$"), "Radix Themes: restyle its default look"),
+    (re.compile(r"^(lucide|lucide-[\w.-]+|@lucide/[\w.-]+)$"), "Lucide: record why it fits the direction"),
+    (re.compile(r"^(@phosphor-icons/[\w.-]+|phosphor-react|phosphor-vue|phosphor-svelte|phosphor-icons)$"),
+     "Phosphor Icons: record why it fits the direction"),
 ]
-DERIVATIVES = {
-    "radix-vue": "Radix Vue (port of Radix UI)",
-    "reka-ui": "Reka UI (successor to Radix Vue)",
-    "@radix-ng/primitives": "Radix NG (port of Radix UI)",
-    "radix-svelte": "Radix Svelte (port of Radix UI)",
-    "shadcn-vue": "shadcn-vue (port of shadcn/ui)",
-    "shadcn-svelte": "shadcn-svelte (port of shadcn/ui)",
-}
 
 IMPORT_RES = [
     re.compile(r"""(?:import|export)\s[^'";]*?\sfrom\s*['"]([^'"]+)['"]"""),
@@ -139,6 +134,7 @@ TW_FAMILY = {"purple": "purple", "violet": "purple", "indigo": "indigo", "blue":
 
 GRADIENT_TEXT_RE = re.compile(r"(?:-webkit-)?background-clip\s*:\s*text|(?<![\w-])bg-clip-text(?![\w-])")
 BLUR_RE = re.compile(r"backdrop-filter\s*:[^;{}]*blur|(?<![\w-])backdrop-blur(?:-[\w\[\].]+)?(?![\w-])")
+GLASS_FALLBACK_RE = re.compile(r"@supports[^{]*backdrop-filter|prefers-reduced-transparency|supports-\[[^\]]*backdrop-filter", re.I)
 
 RADIUS_CSS_RE = re.compile(r"border(?:-(?:top|bottom|start|end)-(?:left|right|start|end))?-radius\s*:\s*([^;{}]+)")
 RADIUS_TW_RE = re.compile(r"(?<![\w-])rounded(?:-(?:t|b|l|r|s|e|tl|tr|bl|br|ss|se|es|ee))?(?:-(none|xs|sm|md|lg|xl|2xl|3xl|4xl|full|\[[^\]\s]+\]))?(?![\w-])")
@@ -157,8 +153,8 @@ CUSTOM_PROP_LINE_RE = re.compile(r"^\s*--[\w-]+\s*:")
 FONT_SIZE_RE = re.compile(r"font-size\s*:\s*([^;{}]+)")
 TW_BIG_TEXT_RE = re.compile(r"(?<![\w-])text-(7xl|8xl|9xl)(?![\w-])")
 
-FILLER_PATTERNS = [
-    r"lorem ipsum", r"dolor sit amet", r"unlock (?:the|your) (?:full )?(?:power|potential)", r"\bunleash",
+BUZZWORD_PATTERNS = [
+    r"unlock (?:the|your) (?:full )?(?:power|potential)", r"\bunleash",
     r"\bsupercharge", r"\brevolutioni[sz]e", r"game[- ]chang", r"next[- ]level", r"cutting[- ]edge",
     r"state[- ]of[- ]the[- ]art", r"best[- ]in[- ]class", r"world[- ]class", r"\bseamless(?:ly)?\b",
     r"\beffortless(?:ly)?\b", r"elevate your", r"\bempower(?:s|ing)?\b", r"transform (?:the way|how) you",
@@ -166,14 +162,16 @@ FILLER_PATTERNS = [
     r"streamline your", r"boost your productivity", r"like never before", r"say goodbye to",
     r"look no further", r"the future of \w+", r"\breimagin(?:e|ed|ing)\b", r"to the next level",
     r"built for the modern",
-]
-FILLER_PATTERNS += [
     r"\bnext[- ]gen(?:eration)?\b", r"\bfuture[- ]proof", r"\bindustry[- ]leading\b", r"\bmission[- ]critical\b",
     r"\bsynerg(?:y|ies|ise|ize)\b", r"\belevat(?:e|es|ing) (?:your|the)\b", r"\bunlock (?:new|more|your)\b",
-    r"\bjohn doe\b", r"\bjane doe\b", r"\bjohn smith\b", r"\bacme(?: (?:inc|corp|co))?\b",
-    r"\byour company\b", r"\bcompany name\b", r"\bquietly trusted by\b", r"\btrusted by (?:thousands|millions)\b",
+    r"\bquietly trusted by\b", r"\btrusted by (?:thousands|millions)\b",
 ]
-FILLER_RE = re.compile("|".join(f"(?:{p})" for p in FILLER_PATTERNS), re.I)
+PLACEHOLDER_PATTERNS = [
+    r"lorem ipsum", r"dolor sit amet", r"\bjohn doe\b", r"\bjane doe\b", r"\bjohn smith\b",
+    r"\bacme(?: (?:inc|corp|co))?\b", r"\byour company\b", r"\bcompany name\b",
+]
+COPY_RES = [(rule, re.compile("|".join(f"(?:{p})" for p in patterns), re.I))
+            for rule, patterns in (("buzzword-copy", BUZZWORD_PATTERNS), ("placeholder-content", PLACEHOLDER_PATTERNS))]
 
 CSS_EXT = {".css", ".scss", ".sass", ".less"}
 LAYOUT_PROPS = {"width", "height", "min-width", "max-width", "min-height", "max-height", "top", "left", "right",
@@ -308,13 +306,12 @@ def package_name(spec):
 
 
 def classify_package(name):
+    """The review label for a library that 07-resource-discovery §7 asks about, else None."""
     if not name:
         return None
-    for pattern, family in AVOIDED:
+    for pattern, label in LIBRARIES:
         if pattern.match(name):
-            return ("avoided", family)
-    if name in DERIVATIVES:
-        return ("derivative", DERIVATIVES[name])
+            return label
     return None
 
 
@@ -369,6 +366,7 @@ class Linter:
         self.colours = Counter()
         self.colour_where = defaultdict(list)
         self.blur_hits = []
+        self.glass_fallback_seen = False
         self.shadcn_path_files = []
         self.saw_components_json = False
         self.motion_hits = []
@@ -391,11 +389,9 @@ class Linter:
             return
         for section in ("dependencies", "devDependencies", "peerDependencies", "optionalDependencies"):
             for name in (data.get(section) or {}):
-                hit = classify_package(name)
-                if hit:
-                    kind, family = hit
-                    label = family if kind == "avoided" else f"{family} — derivative, ask the user"
-                    self.add("avoided-library", rel, f'{section} "{name}" ({label})')
+                label = classify_package(name)
+                if label:
+                    self.add("library-default-look", rel, f'{section} "{name}" ({label})')
 
     def check_components_json(self, path, rel):
         try:
@@ -405,7 +401,7 @@ class Linter:
             return
         if "shadcn" in text:
             self.saw_components_json = True
-            self.add("avoided-library", rel, "components.json references shadcn (shadcn/ui project config)")
+            self.add("library-default-look", rel, "components.json references shadcn (shadcn/ui project config): restyle its default look")
 
     # ---- code files --------------------------------------------------------
     def check_code(self, path, rel, ext):
@@ -431,20 +427,18 @@ class Linter:
 
         loc = lambda pos: f"{rel}:{line_no(pos)}"  # noqa: E731
 
-        # avoided libraries via imports and CDN links
+        # libraries to review, via imports and CDN links
         for rx in IMPORT_RES:
             for m in rx.finditer(text):
-                hit = classify_package(package_name(m.group(1)))
-                if hit:
-                    kind, family = hit
-                    label = family if kind == "avoided" else f"{family} — derivative, ask the user"
-                    self.add("avoided-library", loc(m.start()), f'imports "{m.group(1)}" ({label})')
+                label = classify_package(package_name(m.group(1)))
+                if label:
+                    self.add("library-default-look", loc(m.start()), f'imports "{m.group(1)}" ({label})')
         for m in CDN_RE.finditer(text):
             name = m.group(1)
             name = "@" + name[1:].split("@")[0] if name.startswith("@") else name.split("@")[0]
-            hit = classify_package(name)
-            if hit:
-                self.add("avoided-library", loc(m.start()), f'loads "{name}" from a CDN ({hit[1]})')
+            label = classify_package(name)
+            if label:
+                self.add("library-default-look", loc(m.start()), f'loads "{name}" from a CDN ({label})')
         if SHADCN_PATH_RE.search(text):
             self.shadcn_path_files.append(rel)
 
@@ -479,6 +473,8 @@ class Linter:
 
         for m in BLUR_RE.finditer(text):
             self.blur_hits.append(loc(m.start()))
+        if GLASS_FALLBACK_RE.search(text):
+            self.glass_fallback_seen = True
 
         # radii and shadows
         for m in RADIUS_CSS_RE.finditer(text):
@@ -548,18 +544,19 @@ class Linter:
             for m in TW_BIG_TEXT_RE.finditer(text):
                 self.add("oversized-heading", loc(m.start()), m.group(0))
 
-        # filler copy
+        # buzzwords and placeholder content
         if ext in TEXT_EXT:
-            per_line = defaultdict(list)
-            for m in FILLER_RE.finditer(text):
-                n = line_no(m.start())
-                line = line_text(n)
-                if is_comment(n) or line.lstrip().startswith(("import ", "export ")):
-                    continue
-                per_line[n].append(m.group(0))
-            for n, phrases in sorted(per_line.items()):
-                quoted = ", ".join(f'"{p}"' for p in phrases)
-                self.add("filler-copy", f"{rel}:{n}", f"{quoted} in: {line_text(n).strip()[:90]}")
+            for rule, rx in COPY_RES:
+                per_line = defaultdict(list)
+                for m in rx.finditer(text):
+                    n = line_no(m.start())
+                    line = line_text(n)
+                    if is_comment(n) or line.lstrip().startswith(("import ", "export ")):
+                        continue
+                    per_line[n].append(m.group(0))
+                for n, phrases in sorted(per_line.items()):
+                    quoted = ", ".join(f'"{p}"' for p in phrases)
+                    self.add(rule, f"{rel}:{n}", f"{quoted} in: {line_text(n).strip()[:90]}")
 
         self.check_motion(text, rel, ext, lines, line_no, line_text, is_comment, loc)
         self.check_chrome(text, rel, ext, lines, line_no, line_text, is_comment, loc)
@@ -696,9 +693,12 @@ class Linter:
 
     # ---- aggregate checks --------------------------------------------------
     def finish(self):
+        if self.blur_hits and not self.glass_fallback_seen:
+            self.add("glass-blur", self.blur_hits[0],
+                     f"backdrop blur at {', '.join(self.blur_hits[:5])} with no solid fallback anywhere")
         if len(self.blur_hits) >= 3:
             for where in self.blur_hits:
-                self.add("glass-blur", where, "backdrop blur")
+                self.add("glass-blur", where, "backdrop blur: is this floating chrome?")
         if len(self.radius) > 4:
             for value, count in self.radius.most_common():
                 self.add("radius-sprawl", self.radius_where[value][0], f"{value}  (used {count}x)")
@@ -722,8 +722,9 @@ class Linter:
                 self.add("default-typeface", "(project)", "only default faces: " + ", ".join(sorted(chosen)))
         if self.shadcn_path_files and not self.saw_components_json:
             sample = ", ".join(self.shadcn_path_files[:3])
-            self.add("avoided-library", sample,
-                     f"{len(self.shadcn_path_files)} file(s) import from '@/components/ui/', the shadcn/ui convention — confirm whether shadcn/ui is in use")
+            self.add("library-default-look", sample,
+                     f"{len(self.shadcn_path_files)} file(s) import from '@/components/ui/', the shadcn/ui convention: "
+                     "if it's shadcn/ui, check every component is restyled")
 
 
 def iter_files(paths):
@@ -775,7 +776,7 @@ def main(argv=None):
         print("# design_lint report")
         print(f"Scanned {lint.files_scanned} code file(s) in: {', '.join(args.paths)}")
         print("Findings are prompts for review, not verdicts. Floor: fix. Reflex: fix, or waive with a reason "
-              "specific to the screen. Polish: fix, or say why not.")
+              "specific to the screen. Review: compare with its row in current-craft.md §4. Polish: fix, or say why not.")
         if not total:
             print("\nNo findings.")
         current_tier = None
