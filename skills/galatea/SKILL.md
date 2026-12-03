@@ -3,7 +3,7 @@ name: galatea
 description: "Research-led UI/UX design for apps, websites, dashboards, landing pages, screens, flows, onboarding and design systems. Use it whenever someone asks to design, redesign, review, prototype or build an interface (in code or on a design canvas), for UX research, and for quick UI fixes or 'just make a UI for X' requests. It researches users and real products, gets flows approved, explores distinct art directions from the user's taste and real references, and builds accessible, current interfaces checked against references in the rendered result."
 compatibility: "Any agent that supports Agent Skills, such as Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and OpenCode, plus claude.ai and Claude Design. Web search and fetch strongly recommended for research. Python 3 optional for the bundled scripts. Subagents optional, for independent reviews."
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
 ---
 
 # Galatea
@@ -46,7 +46,7 @@ When unsure, choose the deeper one but keep it proportionate. The user can overr
 | 03 | Research synthesis & problem definition | Research report, problem statement, How Might We questions, priorities | `references/03-synthesis.md` |
 | 04 | User flow & information architecture | Experience blueprint: flows, IA, screen inventory, states | `references/04-flows-and-ia.md` |
 | 05 | **Gate 1:** review & approval | Research and experience plan presented for approval | `references/05-approval-gate.md` |
-| 06 | Art direction & visual exploration | Reference board, eight sketches cut to three directions with pushed signatures and locked tokens, real sample screens, colour, type (**Gate 2**); then the design system and `DESIGN.md` | `references/06-visual-direction.md`, `references/reference-taste.md`, `references/current-craft.md`, `references/visual-design-intelligence.md`, `references/07-resource-discovery.md`, `references/design-council.md` |
+| 06 | Art direction & visual exploration | Cliché list, reference board, eight sketches cut to three directions with greyscale compositions, pushed signatures and locked tokens, scored key-moment samples, colour, type (**Gate 2**); then the design system and `DESIGN.md` | `references/06-visual-direction.md`, `references/reference-taste.md`, `references/current-craft.md`, `references/visual-design-intelligence.md`, `references/07-resource-discovery.md`, `references/design-council.md` |
 | 07 | High-fidelity UI craft & execution | Resource shortlist, benchmark screen (**Gate 3**), remaining screens, reviews, final quality gate | `references/07-ui-craft.md`, `references/visual-design-intelligence.md`, `references/07-resource-discovery.md`, `references/design-council.md` |
 | 08 | Anti-AI-design check | Hard tells found and fixed, waivers, allowed idioms checked against the execution table, Polish answers | `references/08-anti-ai-design.md` |
 | 09 | Usability, accessibility & validation | Validation report and prioritised issue log | `references/09-validation.md` |
@@ -60,13 +60,13 @@ Each rule has one owner. When two files seem to disagree, the owner wins.
 
 | File | Read it when | It owns |
 |---|---|---|
-| `references/visual-design-intelligence.md` (VDI) | Deciding or changing how anything looks: Phases 06–07, Quick visual changes, visual reviews | Surface modes, the rut, direction lines, colour, type, space, surfaces, icons, imagery, motion, browser surfaces, visual QA lenses, the token lock |
+| `references/visual-design-intelligence.md` (VDI) | Deciding or changing how anything looks: Phases 06–07, Quick visual changes, visual reviews | Surface modes, the rut, direction lines, colour, type and the hierarchy budget, space, surfaces, icons, imagery and the image policy, motion, browser surfaces, visual QA lenses, the token lock |
 | `references/current-craft.md` | Setting a direction; building or reviewing any visual | The target: the principle, benchmark products, current conventions, the execution table |
-| `references/reference-taste.md`, with `taste.md` and `benchmarks/` | Building a reference board; after every Gate 2 | References, the taste filter, the user's taste profile and how it's updated |
+| `references/reference-taste.md`, with `taste.md` and `benchmarks/` | Building a reference board; after every Gate 2 | The taste stop, references, the taste filter, the literal test, the user's taste profile and how it's updated |
 | `references/design-decisions.md` (DDI) | Designing, changing or reviewing any interface | Purpose, hierarchy, composition, component structure, density and cognitive load, interaction and writing, the decision record, self-critique |
 | `references/implementation-workflow.md` | Building or changing any interface | The build loop: analyse, build, render, compare with a reference, fix, re-render, report; defect severity |
 | `references/08-anti-ai-design.md` | Phases 06–08, and Quick changes to visuals | The hard tells, waivers, the allowed idioms, the Polish checklist, the calibration list |
-| `references/design-council.md` | Phase 06 directions, the Gate 3 benchmark, the final review, contested decisions | Independent review and multi-agent reasoning |
+| `references/design-council.md` | Phase 06 directions, the Gate 3 benchmark, the final review, contested decisions | Independent review, the Gate 2 scorer and multi-agent reasoning |
 | `references/07-resource-discovery.md` | Choosing a library, font, icon set, asset or technique | The library policy, evaluation, licences, approval |
 | `references/02-product-flow-research.md` | Before designing any screen's task, at Full and Focused depth | How real products handle the task; which sources an agent can actually see |
 
@@ -108,7 +108,7 @@ What follows from this:
 **Be current by default, and distinctive in the signature** (`references/current-craft.md`). Visual quality is decided as deliberately as the research:
 - **Start from the user's taste** and real references, at least half from outside UI (`references/reference-taste.md`).
 - **Set the ambition per surface** (VDI §1): a work tool and a landing page deserve different boldness.
-- **Go beyond average** (`references/06-visual-direction.md`): a concept line, eight sketches with the three most predictable dropped (the rut, VDI §2), and three directions, each defined by the direction lines (VDI §3) with one signature pushed to 100%.
+- **Go beyond average** (`references/06-visual-direction.md`): a concept line, a list of the category's clichés, eight sketches with the three most predictable dropped (the rut, VDI §2), three greyscale compositions that differ without colour, and three directions, each defined by the direction lines (VDI §3) with its own Feeling line and one signature pushed to 100%.
 - **Lock the tokens** (VDI §13) before any sample: the system's values, or VDI's when there are none (VDI §5–11).
 - **Execute idioms the crafted way** (`references/current-craft.md` §4), with quiet chrome and rich moments (VDI §4).
 - **Prove it in the render:** compare it with a reference, fix the five biggest differences and re-render (`references/implementation-workflow.md` step 5); then run the lint, the contrast checks and the visual QA lenses (VDI §12), and get a fresh pair of eyes (below).
