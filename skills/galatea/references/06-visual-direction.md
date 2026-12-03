@@ -113,7 +113,9 @@ Keep the content, tasks and IA the same in all three samples; the composition di
 
 Before building, score each sample's plan with the six-axis critique in `design-decisions.md` §11. Build it from its locked token set, with the decision checks in `design-decisions.md`, the craft in VDI and `current-craft.md`, and no hard tells (`08-anti-ai-design.md`). For icons, choose a family deliberately and record why (`07-resource-discovery.md` §7), or draw a few inline SVGs; Phase 07 confirms the family. Measure each palette's contrast. Run each sample through the implementation workflow (`implementation-workflow.md`), with at least two rounds of the comparison loop against its structure reference. If you can't render, say so.
 
-Where the samples go: in a code project, `design/explorations/direction-[a|b|c]-[name].html`, standalone with no build step, plus an `index.html` linking the three with a one-line summary each; on claude.ai, an artifact per direction or one with a switcher; in Claude Design or Figma (when connected and wanted), the three side by side; with no file or artifact tools, self-contained HTML blocks the user can save and open.
+Where the samples go: in a code project, `design/explorations/direction-[a|b|c]-[name].html`, standalone with no build step, plus an `index.html` linking the three with a one-line summary each; on claude.ai, an artifact per direction; in Claude Design or Figma (when connected and wanted), the three side by side; with no file or artifact tools, self-contained HTML blocks the user can save and open.
+
+Each direction's sample starts from an empty file with its own tokens: no shared stylesheet, no shared component CSS, and no blocks copied from another direction. Only the separate `index.html` may link the three. In code, the lint checks this (`shared-exploration-base`).
 
 ## 6.4 Colour architecture
 
