@@ -1,7 +1,7 @@
 # Phase 06 — Art direction & visual design exploration
 
 **Goal:** develop a distinctive, high-quality visual identity that fits the product's purpose, audience, industry and usability needs — explored, compared and chosen deliberately, not settled on at the first acceptable idea.
-**Output:** a visual design audit, a reference board, eight quick sketches with the three most predictable dropped, three distinct art directions each with its own greyscale composition, one pushed signature and a locked token set, shown as real sample screens refined against references, a colour architecture, a typography system, layout principles and component styling — presented at **Gate 2** with your recommendation. After the user chooses, the design-system foundation (§6.7).
+**Output:** a visual design audit, a reference board, eight quick sketches with the three most predictable dropped, three distinct art directions each with its own greyscale composition, one pushed signature and a locked token set, each shown as one finished key-moment screen refined against references, a colour architecture, a typography system, layout principles and component styling — presented at **Gate 2** with your recommendation. After the user chooses, the design-system foundation (§6.7).
 
 Only start this phase after the user has approved the experience structure (Gate 1), and make no sketches, directions or token sets without taste input (`reference-taste.md` §1).
 
@@ -63,7 +63,7 @@ The first idea is the average of everything the model has seen. These steps turn
 3. **Reference board** (§6.1, "Visual references").
 4. **Diverge.** Sketch 8 quick directions: a World line, a few character words and a rough layout each (a box diagram is enough). Mark the 3 most predictable and drop them: they are the rut, the average. Of the other 5, keep the 3 furthest apart, or take the standing exit on purpose (VDI §2).
 5. **Signature.** For each remaining direction, pick ONE element to push to 100%: type, layout, colour, an interaction or motion. Keep everything else simple and precise (`current-craft.md` §1). Look beyond the usual kit for it (`07-resource-discovery.md` §1–6): find at least three creative opportunities, each tied to a screen or moment, and prototype the uncertain ones. None may cost usability, accessibility or performance.
-6. **Compose in greyscale.** Draw three greyscale wireframes of the key screen, one per direction: boxes, real copy and real type sizes, with no colour and no imagery. Each has a different lead element (what the eye lands on first), structure (how the regions are arranged, how the content flows, what is hidden) and density. Put them side by side. If two look alike without colour, redo one before any colour or token work.
+6. **Compose in greyscale.** Draw three greyscale wireframes of the key moment's screen (§6.3), one per direction: boxes, real copy and real type sizes, with no colour and no imagery. Each has a different lead element (what the eye lands on first), structure (how the regions are arranged, how the content flows, what is hidden) and density. Put them side by side. If two look alike without colour, redo one before any colour or token work.
 7. **Build 3 samples** (§6.3), each through the reference comparison loop (`implementation-workflow.md` step 5).
 8. **The user chooses** (§6.8). You recommend; you never pick the final direction yourself.
 
@@ -107,11 +107,11 @@ Before building samples, propose 2–3 small token sets per direction (VDI §13)
 
 This is the heart of the phase. Mood words like "clean, modern, bold" mean something different to everyone; the user needs to **see** the differences, not imagine them.
 
-For each direction, build at least one sample screen: a high-priority screen from the approved screen inventory — usually the one users spend the most time on, or the one that decides whether the product succeeds. Show the real information architecture, realistic content, the typography, colour, components, navigation and hierarchy, and the main interactive elements with hover and focus states visible.
+For each direction, build **one screen of the key moment**: the moment that decides whether the product succeeds, at the product's primary viewport (a phone, for a mobile-first product). Finish it to Phase 07 quality: real states, visible focus, measured contrast. Add **a 2× close-up crop** of the signature area. No full dashboards and no desktop-plus-phone sets at Gate 2. The Floor still applies to samples: check reflow at 320 px (F5).
 
-Keep the content, tasks and IA the same in all three samples; the composition differs (§6.2). Use realistic, domain-plausible content — long names, realistic amounts and dates, an edge case or two — and label illustrative data as illustrative. Samples are explorations, not production: one screen per direction, good enough to judge typography, colour, density and components.
+Keep the content, tasks and IA the same in all three samples; the composition differs (§6.2). Use realistic, domain-plausible content — long names, realistic amounts and dates, an edge case or two — and label illustrative data as illustrative, outside the sample (VDI §9.2).
 
-Before building, score each sample's plan with the six-axis critique in `design-decisions.md` §11. Build it from its locked token set, with the decision checks in `design-decisions.md`, the craft in VDI and `current-craft.md`, and no hard tells (`08-anti-ai-design.md`). For icons, choose a family deliberately and record why (`07-resource-discovery.md` §7), or draw a few inline SVGs; Phase 07 confirms the family. Measure each palette's contrast. Run each sample through the implementation workflow (`implementation-workflow.md`), with at least two rounds of the comparison loop against its structure reference, at desktop and mobile widths. If you can't render, say so.
+Before building, score each sample's plan with the six-axis critique in `design-decisions.md` §11. Build it from its locked token set, with the decision checks in `design-decisions.md`, the craft in VDI and `current-craft.md`, and no hard tells (`08-anti-ai-design.md`). For icons, choose a family deliberately and record why (`07-resource-discovery.md` §7), or draw a few inline SVGs; Phase 07 confirms the family. Measure each palette's contrast. Run each sample through the implementation workflow (`implementation-workflow.md`), with at least two rounds of the comparison loop against its structure reference. If you can't render, say so.
 
 Where the samples go: in a code project, `design/explorations/direction-[a|b|c]-[name].html`, standalone with no build step, plus an `index.html` linking the three with a one-line summary each; on claude.ai, an artifact per direction or one with a switcher; in Claude Design or Figma (when connected and wanted), the three side by side; with no file or artifact tools, self-contained HTML blocks the user can save and open.
 
@@ -253,7 +253,7 @@ Don't start full screen production until the direction is approved.
 ## Compositions — the three greyscale wireframes side by side, with each one's lead element, structure and density
 ## Art directions — A, B, C: direction lines, colour, typography, layout, components, signature, principles
 ## Token sets — per direction: the specimens and the pick
-## Sample screens — links or artifacts, and each one's comparison rounds
+## Sample screens — per direction, the key-moment screen and its 2× crop as links or artifacts, with the comparison rounds
 ## Comparison and recommendation — the table above; the council's ranking and director's notes when a direction round ran (`design-council.md` §4), or that it ran in-thread
 ## Your requested direction vs the research-supported alternative (if they differ) — decision needed
 ## Colour architecture — roles, tonal scales, tokens with hex values, light/dark, measured contrast
