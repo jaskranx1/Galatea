@@ -1,7 +1,7 @@
 # Phase 06 — Art direction & visual design exploration
 
 **Goal:** develop a distinctive, high-quality visual identity that fits the product's purpose, audience, industry and usability needs — explored, compared and chosen deliberately, not settled on at the first acceptable idea.
-**Output:** a visual design audit, a reference board, eight quick sketches with the three most predictable dropped, three distinct art directions each with its own greyscale composition, one pushed signature and a locked token set, each shown as one finished key-moment screen refined against references, a colour architecture, a typography system, layout principles and component styling — presented at **Gate 2** with your recommendation. After the user chooses, the design-system foundation (§6.7).
+**Output:** a visual design audit, a category cliché list, a reference board, eight quick sketches with the three most predictable dropped, three distinct art directions each with its own greyscale composition, one pushed signature and a locked token set, each shown as one finished key-moment screen refined against references and scored, a colour architecture, a typography system, layout principles and component styling — presented at **Gate 2** with your recommendation. After the user chooses, the design-system foundation (§6.7).
 
 Only start this phase after the user has approved the experience structure (Gate 1), and make no sketches, directions or token sets without taste input (`reference-taste.md` §1).
 
@@ -93,7 +93,7 @@ Give each direction a short descriptive name, its **direction lines** (VDI §3),
 |---|---|---|
 | [two to four words] | [what it changes on the screen, specific enough to check] | [the misreading it rules out] |
 
-**Are they genuinely different?** Imagine swapping the palettes between two directions. If they would then look alike, they are one direction in two colours. Then view them in greyscale ("Going beyond average", step 6): if two share a lead element, structure and density, they are one layout in two styles. Real alternatives differ in at least three of: typography, grid and composition, density, component treatment, colour philosophy and signature element.
+**Are they genuinely different?** Imagine swapping the palettes between two directions. If they would then look alike, they are one direction in two colours. Then view them in greyscale ("Going beyond average", step 6): if two look alike without colour, they are one layout in two styles. Real alternatives differ in at least three of: typography, grid and composition, density, component treatment, colour philosophy and signature element.
 
 **Same content, different composition.** All three carry the approved content, tasks and IA; the composition differs. Same IA means the same information and actions are available, not the same layout. Don't turn the exploration into three different product concepts.
 

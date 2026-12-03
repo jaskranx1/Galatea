@@ -42,7 +42,7 @@ The rut is the page every generator would make for this brief, plus its predicta
 
 A direction that lands on the calibration list in `08-anti-ai-design.md` must be a deliberate choice, backed by the concept line and executed better than the default.
 
-**The standing exit.** The category standard, played straight and executed superbly, is a legitimate destination when research shows users rely on it. Choose it on purpose, say so, and make the craft visibly better than the default. The signature then lives in typography, data presentation or interaction rather than novelty.
+**The standing exit.** The category standard, played straight and executed superbly, is a legitimate destination when research shows users rely on it. Choose it on purpose, say so, and make the craft visibly better than the default. It keeps the structure users rely on, not the category's look: one category cliché at most, as for any direction. The signature then lives in typography, data presentation or interaction rather than novelty.
 
 ## 3. Write the direction lines
 

@@ -1,6 +1,6 @@
 # Reference and taste
 
-**Use it when** you build the reference board in Phase 06 (`06-visual-direction.md` §6.1, "Visual references"), whenever the user shares images or names products they like, and after every Gate 2, to update `taste.md`.
+**Use it when** you start Phase 06 (the taste stop, §1), build the reference board in Phase 06 (`06-visual-direction.md` §6.1, "Visual references"), whenever the user shares images or names products they like, and after every Gate 2, to update `taste.md`.
 
 Without references, a model designs the average of everything it has seen. This file turns the user's taste and a few chosen references into rules and tokens. It owns the taste stop, the reference board and the taste profile's rules; `current-craft.md` owns the benchmark products.
 
