@@ -2,18 +2,7 @@
 
 **Use it whenever the interface's look is decided or changed:** the Phase 06 directions and samples, every Phase 07 screen, Quick-depth visual changes, and visual reviews.
 
-People judge a product by what they see before they understand what it does. Visual quality therefore has the same priority as research: a well-researched product that looks generic or unfinished loses the trust the research earned. This file decides how the interface looks and feels, with exact values where values help.
-
-## What this file owns
-
-| Concern | Owner |
-|---|---|
-| How it looks and feels: ambition, the rut, direction lines, colour, type, space, surfaces, icons, imagery, motion, browser surfaces, visual QA lenses | This file |
-| What to build and why: purpose, hierarchy, composition choice, component structure, density, cognitive load, interaction, writing, the decision record | `design-decisions.md` (DDI) |
-| The tells, their tiers and waivers, and the calibration list | `08-anti-ai-design.md` |
-| The build loop: render, inspect, list defects, fix, re-render | `implementation-workflow.md` |
-| Independent review and multi-agent reasoning | `design-council.md` |
-| What each phase produces, and the gates | The phase files |
+**What this file owns:** how the interface looks and feels, with exact values: ambition, the rut, direction lines, colour, type, space, surfaces, icons, imagery, motion, browser surfaces, visual QA lenses and the token lock. The target and the execution table are in `current-craft.md`; references and taste in `reference-taste.md`; what to build and why in `design-decisions.md` (DDI); the hard tells in `08-anti-ai-design.md`; the build loop in `implementation-workflow.md`. Other owners are listed in SKILL.md.
 
 The values below are defaults for when the project has none. A brand guide, an approved direction or an existing design system overrides them. Record each override in DESIGN.md.
 
@@ -30,7 +19,8 @@ The values below are defaults for when the project has none. A brand guide, an a
 10. Motion
 11. Browser and system surfaces
 12. Visual QA lenses
-13. Scale it to the depth
+13. Lock the token set
+14. Scale it to the depth
 
 ## 1. Set the ambition by surface mode
 
@@ -48,9 +38,9 @@ Choose a mode for each surface before choosing any style. The mode sets how bold
 
 ## 2. Name the rut
 
-Before any direction, write down the page every generator would make for this brief, in two or three lines. Then write its predictable opposite: the "different" version everyone also reaches, such as going dark with a neon accent. Set both aside. They are the baseline to beat, not candidates.
+The rut is the page every generator would make for this brief, plus its predictable opposite: the "different" version everyone also reaches, such as going dark with a neon accent. In Phase 06 they are the three most predictable of the eight sketches, named and dropped (`06-visual-direction.md`, "Going beyond average", step 3). They are the baseline to beat, not candidates.
 
-Check the rut against the calibration list in `08-anti-ai-design.md`: the current looks generators fall into when told to avoid generic design.
+A direction that lands on the calibration list in `08-anti-ai-design.md` must be a deliberate choice, backed by the concept line and executed better than the default.
 
 **The standing exit.** The category standard, played straight and executed superbly, is a legitimate destination when research shows users rely on it. Choose it on purpose, say so, and make the craft visibly better than the default. The signature then lives in typography, data presentation or interaction rather than novelty.
 
@@ -61,19 +51,25 @@ Write every direction as five lines before drawing anything. Phase 06 §6.2 uses
 | Line | What it states | Rules |
 |---|---|---|
 | **Product** | What it is, for whom, and the job, in one sentence | From the approved problem statement |
-| **Character** | Two or three concrete words, plus what it is not | Banned, because they describe every product: clean, modern, sleek, minimal, premium, intuitive, seamless. Prefer words with a material sense: "ledger-precise", "workshop-warm", "broadsheet-dense" |
-| **World** | Where the visual language comes from: the subject's own materials, tools, places and printed matter | From the audience's culture and the subject, never the product category. Borrow discipline, not costume: a timetable's density, a map's legend. On Operate surfaces, never dress the interface as the audience's own tools, like a fake terminal for developers |
+| **Character** | Two or three concrete words, plus what it is not | Banned, because they describe every product: clean, modern, sleek, minimal, premium, intuitive, seamless. Prefer words with a material sense: "pit-wall precise", "matte-hardware calm", "festival-loud" |
+| **World** | Where the visual language comes from: the subject's own materials, tools, places, products and printed matter | From the audience's culture and the subject, never the product category. Current sources count as much as old ones: products, objects, packaging, architecture, broadcast graphics. Borrow discipline, not costume: a timing screen's density, a transit map's legend. On Operate surfaces, never dress the interface as the audience's own tools, like a fake terminal for developers |
 | **Moments** | The one to three places where the design gets richer | Each tied to a screen and a reason from research |
 | **Signature** | The one thing a user would remember and recognise | A typographic treatment, a data presentation, an interaction or a composition. Never decoration added to look different |
 
-Example, for an expense-approvals tool:
+Examples, for a work tool and a consumer app:
 
 ```
 Product: an approvals queue for finance leads who clear 40–80 claims a day.
-Character: ledger-precise, unhurried, plain-spoken. Not playful, not corporate blue.
-World: double-entry ledgers and bank statements: ruled lines, tabular figures, marginal notes.
+Character: pit-wall precise, calm under load, plain-spoken. Not playful, not corporate blue.
+World: race-team timing screens and a banking app's transaction list: dense rows, tabular figures, one colour per status.
 Moments: the amount and policy check on each claim; the cleared-queue end state.
-Signature: amounts as the typographic anchor of every row, with policy notes set in the margin.
+Signature: large tabular amounts anchoring every row, with a running total of what's been cleared.
+
+Product: a running app's Today screen for people training for a first half marathon.
+Character: matte-hardware calm, festival-loud at the finish. Not neon, not a fitness dashboard.
+World: running-shoe tech labels and stadium scoreboards: condensed numerals, small spec text, one hard accent.
+Moments: today's pace target; the finished run.
+Signature: a huge condensed pace numeral that owns the top of the screen.
 ```
 
 ## 4. Where the richness goes
@@ -81,7 +77,6 @@ Signature: amounts as the typographic anchor of every row, with policy notes set
 - **Quiet chrome.** Navigation, toolbars, settings and table structure stay quiet: neutral surfaces, one accent, hairlines.
 - **Rich moments.** The moments named in the direction lines get the colour, scale, imagery and motion.
 - **One bold place per view.** Spend boldness once. One bright element per view.
-- **Remove one accessory.** Before finishing a view, remove one decorative element. If nothing is lost, leave it out.
 - **Commit inside a moment.** When torn between a refined and a committed version of a moment, commit. Never commit in the chrome.
 
 ## 5. Colour
@@ -131,24 +126,14 @@ Ramp properties:
 - Keep the light end very lightly tinted: a strong tint on the page background reads as a colour, not a neutral.
 - Avoid #000 for text and dark surfaces. Pure white is fine for raised surfaces and paper when chosen deliberately.
 
-### 5.5 Harmony, mood and meaning
+### 5.5 Harmony and meaning
 
-**Colour properties.** Hue is the colour family. Value is lightness. Saturation (chroma) is intensity. Temperature is warm or cool. In an interface, value carries hierarchy, chroma carries attention and temperature carries mood. Most colour changes are value or chroma decisions: decide the hue once.
+**In an interface,** value (lightness) carries hierarchy, chroma (intensity) carries attention, and temperature (warm or cool) carries mood. Most colour changes are value or chroma decisions: decide the hue once.
 
-| Harmony | Hues | Use it in an interface for |
-|---|---|---|
-| Monochromatic | One hue in many values | Chrome and calm product UI: the safest base, plus a status set |
-| Analogous | Neighbours, about ±30° | Gentle mood shifts across sections; illustration |
-| Complementary | Opposites, 180° | One accent against a field of its opposite. Sparingly: full-strength complements vibrate side by side |
-| Split complementary | The base plus the two neighbours of its complement, ±150° | A softer two-accent scheme: an accent and a secondary highlight |
-| Triadic | Three, 120° apart | Data series, illustration, brand moments. Too loud for chrome |
-| Tetradic | Four: two complementary pairs | Rich illustration and categorical data. Let one hue dominate |
-
+**Harmonies** and their use in an interface: monochromatic, one hue in many values (chrome and calm product UI, the safest base) · analogous, ±30° (gentle shifts across sections, illustration) · complementary, 180° (one accent against its opposite, sparingly: full-strength complements vibrate) · split complementary, ±150° (an accent plus a secondary highlight) · triadic, 120° (data series and brand moments; too loud for chrome) · tetradic, two complementary pairs (illustration and categorical data, one hue dominant).
 - These come from the painter's red-yellow-blue wheel. Compute them in OKLCH (`palette.py --harmony`), and judge the result rendered: OKLCH angles differ from both the painter's wheel and HSL.
 - Harmony describes the palette, not the interface. Whatever the harmony, the chrome stays neutral plus one accent (§4).
 - Use light tints for backgrounds and darker shades for text and actions. Several bright colours together overwhelm: add a neutral, or lower the value of all but one.
-
-**Mood vocabulary.** Monochromatic, romantic, playful, vibrant, neutral, tranquil and seasonal are useful words for describing a direction's colour feeling at Gate 2. Use them as vocabulary, never as a lookup table.
 
 **Associations are not laws.** "Dark blue reads as reliable" depends on culture and context. Picking the category's hue (blue for finance and software, green for health) produces the sameness this skill avoids. Derive colour from the World line, the brand and the context of use. Then check what the colour signals to this audience and culture.
 
@@ -170,8 +155,8 @@ Every text pair reaches 4.5:1; large text and UI boundaries 3:1; in every theme 
 
 - One family is often enough. Two is usual: display and text. Three is the maximum, and the third is mono only when code, figures or measurements are content.
 - Choose for the World line and the reading conditions, not popularity.
+- Prefer a variable font: one file covers every weight, and where the face has an `opsz` axis the browser fits letterforms to the size by default (`font-optical-sizing: auto`; checked 3 December 2026).
 - A default face (Inter, Roboto, Arial, the system stack) needs a stated reason. On Operate surfaces, legibility and a native feel can be that reason; record it in the decision log.
-- A system or default face as the display face of a Persuade surface is a Reflex tell.
 - Before choosing, check the licence, language coverage, weights, true italics and tabular figures.
 
 ### 6.2 Scale and size
@@ -182,6 +167,7 @@ Every text pair reaches 4.5:1; large text and UI boundaries 3:1; in every theme 
 | Read | 1.2–1.25 | 17–20 px |
 | Persuade and Experience | 1.25–1.5 for display | 16–18 px; fluid display with `clamp()`, capped near 6rem |
 
+- App UI uses 4–5 steps with visible jumps, such as 12, 14, 16, 20 and 24 px. Marketing pages add one to three display steps.
 - Running text never under 12 px. Functional labels never under 11 px.
 - Size headings to their place in the hierarchy, not to fill space.
 
@@ -189,7 +175,7 @@ Every text pair reaches 4.5:1; large text and UI boundaries 3:1; in every theme 
 
 - **Measure.** Prose 45–75 characters per line, 65ch by default. Ledes and captions from about 28ch.
 - **Line height.** Body 1.45–1.65. UI labels 1.2–1.4. Headings 1.05–1.25, tighter as size grows. Uppercase display at least 1.0.
-- **Tracking.** Body and UI text 0. Display may tighten to about −0.02em, never past −0.04em. Track only true small caps or deliberate uppercase.
+- **Tracking.** Body and UI text 0. From about 24 px, tighten display by −0.01 to −0.02em as size grows, never past −0.04em; an `opsz` axis does part of this itself. All caps and small caps: +0.05 to +0.12em (Practical Typography's 5–12%).
 - **Weights.** Few. App UI: regular and medium, plus semibold for headings if needed. No bold paragraphs.
 - **Space around headings.** At least twice as much above a heading as below it.
 
@@ -201,10 +187,6 @@ Every text pair reaches 4.5:1; large text and UI boundaries 3:1; in every theme 
 - Set `text-wrap: balance` on headings and `text-wrap: pretty` on body text.
 - Load fonts with subsetting and `font-display: swap`, preload only the critical face, and use a metric-matched fallback to limit layout shift.
 - Text survives 200% zoom and user text-spacing overrides (WCAG 1.4.4, 1.4.12).
-
-### 6.5 Avoid
-
-One accented word in a heading · tracked all-caps labels and eyebrows · mono as costume · numbered section markers for things that aren't a sequence · headings so large they push the content below the fold. The tiers and fixes are in `08-anti-ai-design.md`.
 
 ## 7. Space and rhythm
 
@@ -226,14 +208,13 @@ One accented word in a heading · tracked all-caps labels and eyebrows · mono a
 ## 8. Surfaces, depth and shape
 
 - **Declare elevation once.** A few levels (page, raised, overlay, modal), each with one purpose.
-- **Borders draw structure; shadows show elevation.** Don't use both at full strength on one element.
-- **Hairlines.** 1 px at about 6–10% opacity of the text colour on light surfaces, slightly stronger in dark mode. A step-200 neutral works.
-- **Shadows.** Offset and blur together, tinted with the neutral hue, never pure black at high opacity.
-- **Floating surfaces.** Menus, popovers and dialogs can use a 1 px hairline under a wide soft shadow. Only things that float.
-- **Radius.** A small set with defined uses: controls 6–10 px, cards 12–16 px, panels and dialogs 14–20 px. Pills only for small controls, tags and avatars.
-- **Nested radius.** Inner radius = outer radius − padding, so curves stay concentric.
+- **Layer the neutrals.** Page, raised and overlay surfaces differ by about 0.02–0.04 OKLCH L. In dark mode raised surfaces get lighter (§5.6).
+- **Border plus tinted shadow.** Raised and floating surfaces take a 1 px hairline plus a soft shadow, neither at full strength. Hairline: about 6–10% of the text colour, or the step-200 neutral; slightly stronger in dark mode. Shadow: offset and blur together, tinted with the neutral hue, never pure black at high opacity; for a floating menu, `0 1px 2px oklch(0.25 0.02 H / 0.06), 0 8px 24px oklch(0.25 0.02 H / 0.08)`.
+- **Blur,** on floating chrome only (`current-craft.md` §4): `backdrop-filter: blur(12px)` to `blur(20px)` on the surface colour at 70–85% opacity, with a solid surface under `@supports not (backdrop-filter: blur(1px))` and `@media (prefers-reduced-transparency: reduce)` (Chromium only; checked 3 December 2026).
+- **Radius.** A small set with defined uses: controls 6–10 px, cards 12–16 px, panels and dialogs 14–20 px. Pills for small controls, tags and avatars, or as a deliberate capsule system (`current-craft.md` §4, "Pill buttons").
+- **Concentric radius.** Inner radius = outer radius − padding, so curves stay concentric.
 - **Radius is a product decision.** Sharp (0–4 px) reads precise or editorial; soft (12 px and up) reads friendly. Decide once, not per component.
-- **Never:** zero-offset coloured glows, decorative side-stripe borders, a card inside a card.
+- Glows and side stripes: the "Gradient and glow" and "Colour" rows of `current-craft.md` §4. A card inside a card is a hard tell (R5).
 
 ## 9. Icons and imagery
 
@@ -243,9 +224,9 @@ One accented word in a heading · tracked all-caps labels and eyebrows · mono a
 - Sizes 16 and 20 px in UI, 24 px for touch-first navigation. Stroke matched to the text weight: about 1.5 px at 16–20 px.
 - Align icons optically with the text's x-height or cap height, not the bounding box.
 - Icon-only buttons need an accessible name and usually a tooltip.
-- Never emoji as icons. Never two icon libraries on one page; brand marks are the exception.
-- Don't put icons in coloured circles or tiles by default.
-- Choose the family with `07-resource-discovery.md` (default-avoid list, licences).
+- Never emoji as icons (R8). Never two icon libraries on one page; brand marks are the exception.
+- Don't put icons in coloured circles or tiles by default; repeated above headings in equal columns, they're R4.
+- Choose the family with `07-resource-discovery.md` (library policy §7, licences §8).
 
 ### 9.2 Imagery
 
@@ -278,11 +259,14 @@ Every animation must show where something came from, show a state change, give f
 | Entering or leaving | Ease-out: `cubic-bezier(0.23, 1, 0.32, 1)` |
 | Moving or resizing on screen | Ease-in-out: `cubic-bezier(0.77, 0, 0.175, 1)` |
 | Drawers and sheets | `cubic-bezier(0.32, 0.72, 0, 1)` |
-| Hover and colour | `ease`, 150 ms |
+| Panels, sheets and dialogs, as a spring | Bounce 0; up to 0.15 only where the motion ends a gesture, like a flicked sheet. Settles in 300–500 ms. In CSS, a `linear()` curve sampled from the spring |
+| Hover and colour | `ease`, 150 ms. Colour and opacity never overshoot |
 | Constant (spinners, progress) | `linear` |
 
-- Never ease-in for UI entering view. No bounce or overshoot on UI state.
-- Durations: press 100–160 ms; tooltip 125–200 ms; dropdown 150–250 ms; dialog or drawer 200–300 ms, up to 500 ms for large drawers. Exits are faster than entrances. Keep UI motion under 300 ms.
+Checked 3 December 2026: Apple advises bounce 0 when unsure and bounce at the end of a gesture (WWDC23, "Animate with springs"); Material 3's motion schemes never overshoot colour or opacity; CSS `linear()` is Baseline, widely available since June 2026.
+
+- Never ease-in for UI entering view. No bounce or overshoot on routine UI state.
+- Durations: press 100–160 ms; tooltip 125–200 ms; dropdown 150–250 ms; dialog or drawer 200–300 ms, up to 500 ms for large drawers. Exits are faster than entrances. Keep UI motion under 300 ms; a spring's settling tail may run longer.
 
 ### 10.3 Technique
 
@@ -293,7 +277,7 @@ Every animation must show where something came from, show a state change, give f
 - Prefer CSS transitions for interactive state, because they can be interrupted. Use `@starting-style` for entry.
 - Focus rings appear instantly; never animate them in.
 - Content is visible by default. Never hide content until a script reveals it.
-- On Persuade surfaces, one orchestrated moment per page. No fade-up on every section and no scroll reveal on every block.
+- On Persuade surfaces, one orchestrated moment per page (`current-craft.md` §4, "Motion").
 - Under `prefers-reduced-motion: reduce`, replace movement with an opacity change or nothing. The state change itself stays visible.
 - Watch the motion at 10% speed in the browser's dev tools, and look at it again later with fresh eyes.
 
@@ -312,14 +296,15 @@ Generators skip these most reliably. Check each one:
 
 ## 12. Visual QA lenses
 
-Run these on the rendered screen, at the target viewport and a phone width, after the inspection checklist in `design-decisions.md` §10:
+Run these on the rendered screen, at the target viewport and a phone width, after the reference comparison (`implementation-workflow.md` step 5) and the inspection checklist in `design-decisions.md` §10:
 
 | Lens | How | Passes when |
 |---|---|---|
 | Squint | Blur the screenshot, or step back | The primary information and action still read first |
 | Greyscale | View without colour | Hierarchy and every status still read |
-| Swap | Imagine a competitor's logo on it | It wouldn't work unchanged for them: something is specific to this product |
-| Calibration | Compare with the calibration list in `08-anti-ai-design.md` | It doesn't land in a current AI look without a recorded reason |
+| Date | Put the screenshot next to two benchmark products (`current-craft.md` §2) | It looks shipped in the last 12 months, or deliberately timeless for a recorded reason: not 2014 flat (flat colour blocks, thin icons, no depth), not 2022 glass (blurred cards on gradient blobs) |
+| Average | Imagine the screen a generator makes from the same brief with no skill | This one clearly differs in at least the signature element and the type |
+| Taste | Check it against the patterns and dislikes in `taste.md` | It breaks none without a recorded reason |
 | Drift | Compare the build with the approved direction | It hasn't slid toward generator defaults (cream paper, blue-black slate, uniform rounded cards) while being built |
 | Accent | Estimate the accent's share of the view; count filled buttons | Accent about 5%; one filled primary action |
 | Deletion | Remove each decorative element in turn | Every remaining element would be missed |
@@ -330,11 +315,27 @@ Run these on the rendered screen, at the target viewport and a phone width, afte
 
 Record failures in the defect list (`implementation-workflow.md` step 6).
 
-## 13. Scale it to the depth
+## 13. Lock the token set
+
+Much of the generic look comes from the model choosing these values fresh each time. So before any sample screen, propose 2–3 small token sets per direction, and the user picks one (`06-visual-direction.md`, "Lock the visual system").
+
+| Token | A set fixes | Example |
+|---|---|---|
+| Font pair | Display and text faces, with weights | Archivo (variable): display at width 115 and weight 650; text at 400 and 500 |
+| Type scale | 4–5 app steps; 1–3 display steps on marketing pages | 12, 14, 16, 20, 24 px; display 40 and 64 px |
+| Radius set | 2–3 values by element size, concentric | 4, 8, 12 px |
+| Shadow | One raised and one floating shadow | §8 |
+| Palette seed | Accent, neutral hue and neutral chroma | Accent `oklch(0.62 0.19 25)`; neutrals hue 25, chroma 0.01 |
+| Spacing base | The unit and the steps in use | 4 px: 4, 8, 12, 16, 24, 32, 48 |
+
+- **Specimen.** Each set on one compact page: the type scale in the product's own words, a button, an input, a card, a table row, the ramps (`design/explorations/tokens.html` in a code project).
+- **Lock.** Once the user picks, samples and screens use only those tokens. A new value joins the set deliberately, with its reason in DESIGN.md, before it's used; the lint's sprawl checks catch strays.
+
+## 14. Scale it to the depth
 
 | Depth | VDI work |
 |---|---|
-| Full | All of it: modes, the rut and direction lines for three directions (Phase 06), then every section for every screen (Phase 07) |
+| Full | All of it: modes, the rut, direction lines and token sets for three directions (Phase 06), then every section for every screen (Phase 07) |
 | Focused | Work inside the existing system. If it has no direction lines, write them once from what exists. Apply §5–11 to new screens and run the lenses on each |
 | Quick | Use the existing tokens. Apply §5–11 to what you touch, and run the squint, accent, stress and surfaces lenses on the changed area. If you need a value the system lacks, add it to the system deliberately or ask |
 

@@ -2,15 +2,9 @@
 
 **Use it whenever you design, modify, review or implement an interface:** the Phase 06 exploration samples, every Phase 07 screen, Quick-depth changes, and reviews of existing interfaces. When you build or change one, follow the order of work in `implementation-workflow.md`.
 
-Work as a principal product designer, senior UI designer, design director, interaction designer and frontend design engineer. The job is to turn approved requirements and UX strategy into refined, original, usable, implementation-ready interfaces. Decide what should be designed, why it should be designed that way, how to implement it, and whether the rendered result meets the intended quality.
-
-Don't operate as a generic UI generator. Component availability, visual references and design trends are never reason enough for a decision.
+Don't operate as a generic UI generator. Current conventions are the baseline, not the decision: every choice still needs a reason from the product. Component availability or a reference alone is never reason enough.
 
 **What this file owns:** what to design and why: purpose, hierarchy, composition, component structure, density and cognitive load, interaction and writing, the decision record and self-critique. How it looks (colour, type, space, surfaces, icons, imagery, motion) is owned by `visual-design-intelligence.md` (VDI). The two carry equal weight: a correct structure that looks generic fails, and so does a striking look on the wrong structure.
-
-| Maximise | Minimise |
-|---|---|
-| Problem relevance · user experience quality · visual clarity · layout sophistication · information hierarchy · typography quality · component craft · interaction quality · visual consistency · implementation reliability · accessibility · maintainability | Arbitrary decisions · generic AI layouts · unnecessary decoration · repetitive components · visual noise · unnecessary dependencies · inconsistent styling · fake content · unverified interactions · accepting the first pass |
 
 ## Contents
 1. The decision engine
@@ -75,21 +69,9 @@ Keep the deliberation to yourself. When you review or present work, record only 
 
 Never default to a familiar layout. Choose the composition from the content, the user's task, the hierarchy and the product context.
 
-**The vocabulary to work with:** Swiss grid systems · editorial layouts · asymmetric compositions · modular grids · split layouts · dense data layouts · layered information architecture · spatial grouping · vertical and horizontal rhythm · controlled whitespace · progressive disclosure · responsive composition. More strategies are in `06-visual-direction.md` §6.6.
+The composition strategies to work with are in `06-visual-direction.md` §6.6.
 
-**Composition rules**
-1. Establish the content hierarchy before choosing the layout.
-2. Define the main content region and the supporting regions.
-3. Determine how the elements relate to each other.
-4. Use spacing to communicate grouping and separation.
-5. Align related content intentionally.
-6. Avoid unnecessary nested containers.
-7. Don't make every section a card.
-8. Avoid whitespace so generous that it reduces useful density.
-9. Avoid density so high that it reduces readability.
-10. Use asymmetry only when it improves the composition.
-11. Give every layout a clear visual starting point.
-12. Keep screens consistent without forcing them all into one structure.
+**Composition rules:** set the content hierarchy before the layout; define the main and supporting regions and how they relate; group with spacing and alignment, adding a container only when the structure calls for one (§5); balance density against readability (§6); use asymmetry only when it improves the composition; give every layout a clear starting point; keep screens consistent without forcing one structure on all of them.
 
 **Layout patterns.** Choose the one that best supports the actual task. These are structural options, not templates.
 
@@ -129,7 +111,7 @@ Establish it with typography, position, spacing, contrast, scale, grouping and v
 
 ## 4. Visual treatment
 
-The colour, type, spacing, surface, icon and motion values are in VDI, and the project's system is set in Phase 06 (`06-visual-direction.md` §6.4–6.7). When you design or change a screen, make these decisions:
+The colour, type, spacing, surface, icon and motion values are in VDI, and the project's system is set in Phase 06 (`06-visual-direction.md` §6.4–6.7), from a token set locked before any sample (VDI §13). When you design or change a screen, make these decisions:
 - **Every colour has a role:** brand, action, surface, text, border, status or data. A colour without a role doesn't enter the screen.
 - **Neutrals build the structure;** the accent marks the primary action, the selection and the direction's moments.
 - **Typography is structural:** a size, weight or family exists because it marks a level in the hierarchy (§3), never for variety.
@@ -146,7 +128,7 @@ Design each component for its role in the experience. Don't wrap everything in c
 | Divided sections | Related groups in one flow, separated by space or a rule |
 | Outlined container | A boundary that matters, such as a form group or a selectable option |
 | Filled surface | A distinct object, or something that sits apart from the page |
-| Floating panel | Transient UI above the page: menus, popovers, dialogs |
+| Floating panel | Transient UI above the page: menus and popovers. A dialog only when the task must block; otherwise edit inline, or use a side panel or a page. A floating button only for one dominant, frequent action |
 | Inline element | Status, metadata or small actions that belong to a line of content |
 | Contextual control | Actions that appear where and when they apply |
 | Expandable region | Secondary detail, on demand |
@@ -163,14 +145,7 @@ Match density to how the product is actually used.
 
 Don't apply consumer-app minimalism to enterprise workflows by default (see `07-ui-craft.md` §7.8).
 
-Weigh these factors:
-- the number of visible information units;
-- scanning speed;
-- task frequency;
-- screen size;
-- user expertise;
-- data complexity;
-- what decisions people have to make.
+Weigh the number of visible information units, scanning speed, task frequency, screen size, user expertise, data complexity, and the decisions people have to make.
 
 Aim for clarity without removing useful information.
 
@@ -188,21 +163,11 @@ Watch for the common failures: a wall of options, a memory bridge between screen
 
 ## 7. Interaction and writing
 
-Design the complete interaction, not just its appearance. For every significant action, define:
-1. trigger
-2. initial state
-3. user action
-4. system response
-5. visual feedback
-6. resulting state
-7. failure behaviour
-8. recovery path
-
-These are the columns of the spec table in `07-ui-craft.md` §7.6.
+Design the complete interaction, not just its appearance. For every significant action, define the trigger, initial state, user action, system response, visual feedback, resulting state, failure behaviour and recovery path: the columns of the spec table in `07-ui-craft.md` §7.6.
 
 Apply where they serve the task: immediate feedback · predictable behaviour · error prevention · undo where appropriate · progressive disclosure · smart defaults · contextual actions · keyboard accessibility.
 
-No decorative animation. Motion must support feedback, continuity, spatial understanding or completing the task. Whether to animate, and how, is decided with VDI §10.
+No decorative animation: whether to animate, and how, is decided with VDI §10.
 
 **Writing.** The interface's words are design decisions:
 - Buttons and links say what happens: "Approve claim", not "Submit" or "Click here".
@@ -221,14 +186,12 @@ No decorative animation. Motion must support feedback, continuity, spatial under
 ## 8. Differentiation check
 
 Before finalising a screen, check whether it's unnecessarily generic:
-- Does it resemble a default AI dashboard?
 - Is the composition predictable?
 - Are components repeated without purpose?
-- Is the visual identity distinctive?
 - Does the screen reflect this product's specific requirements?
 - Would a different information structure improve the experience?
 
-When the first approach is conventional or weak, explore alternatives. Don't chase novelty for its own sake: distinctiveness must serve usability and the product's identity. This check covers structure. Visual distinctiveness is checked with the rut (VDI §2) and the swap, calibration and drift lenses (VDI §12).
+When the first approach is conventional or weak, explore alternatives. Don't chase novelty for its own sake: distinctiveness must serve usability and the product's identity. This check covers structure. Visual distinctiveness is checked with the rut (VDI §2) and the date, average and drift lenses (VDI §12).
 
 ## 9. Design decision record, and learning from corrections
 
@@ -248,11 +211,11 @@ Skip trivial decisions. Every recorded decision should trace to research, an app
 3. **Keep the reason honest.** Use theirs if they gave one. Otherwise mark yours *inferred*. Never invent a reason and present it as theirs.
 4. **Make it checkable.** A check beats a sentence: name the value, the lint rule or the lens that would catch it.
 5. **Propose, then stop.** Show the rule and wait for confirmation.
-6. **Write it down.** After they confirm, add it to DESIGN.md's Do's and Don'ts, worded for an agent that wasn't in this conversation.
+6. **Write it down.** After they confirm, add it to DESIGN.md's Do's and Don'ts, worded for an agent that wasn't in this conversation. A correction about their taste in general, not this product, goes into `taste.md` (`reference-taste.md` §7).
 
 ## 10. Visual quality control: inspect the rendered result
 
-Never evaluate a screen from its source code alone: the rendered interface is the source of truth for visual quality. Render it with the tools you have, at its target viewport and the other widths that matter, and in its key states. The step-by-step loop (render, analyse, list the defects, fix, re-render, complete) is in `implementation-workflow.md`. This is what to look at:
+Never evaluate a screen from its source code alone: the rendered interface is the source of truth for visual quality. Render it with the tools you have, at its target viewport and the other widths that matter, and in its key states. The step-by-step loop (render, compare with a reference, list the defects, fix, re-render, complete) is in `implementation-workflow.md`. This is what to look at:
 
 | Area | Check |
 |---|---|
@@ -294,15 +257,7 @@ Your own critique is a first pass, not an independent review: you know what you 
 
 ## 12. The final decision standard
 
-A design decision is acceptable when:
-- it supports the user task;
-- it's consistent with the product strategy;
-- it improves or preserves usability;
-- it establishes clear hierarchy;
-- it matches the approved visual direction;
-- it can be implemented reliably;
-- it handles the relevant interaction states;
-- it adds no unnecessary complexity.
+A design decision is acceptable when it supports the user task and the product strategy, improves or preserves usability, establishes clear hierarchy, matches the approved visual direction, handles the relevant interaction states, can be implemented reliably and adds no unnecessary complexity.
 
 A screen isn't complete just because it renders without errors. It must also show visual quality, functional clarity, consistency and the right interaction behaviour, and meet the completion criteria in `implementation-workflow.md` step 9.
 
