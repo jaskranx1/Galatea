@@ -21,7 +21,7 @@ The thread that built a design is its weakest reviewer: it knows what it meant, 
 |---|---|---|---|
 | **Orchestrator** (the builder) | Prepares the packets, runs the rounds, synthesises, fixes, reports | Everything | Nothing withheld |
 | **Direction generator** (2–3) | Proposes one direction from an assigned starting world | The brief packet and its starting world | The other generators' work |
-| **Design director** | Judges the rendered result as a stranger would | Screenshots or the running page, the brief packet, the approved direction lines | The builder's rationale, the decision log, the defect list |
+| **Design director** | Judges the rendered result as a stranger would | Screenshots or the running page, the brief packet, the approved direction lines, the reference | The builder's rationale, the decision log, the defect list |
 | **Usability and access lens** | Walks the key tasks as specific people; checks access | Screenshots or the running page, the key tasks, the personas | The builder's rationale |
 | **Evidence checker** | Runs the deterministic checks and reports facts | The code or page, the bundled scripts, a browser | Nothing withheld; it judges nothing |
 | **Challenger** | Argues for the strongest alternative to one contested decision | The decision, its evidence, the alternative | Nothing withheld |
@@ -50,20 +50,15 @@ Each subagent starts cold and costs tokens: prefer fewer, well-briefed agents. G
 
 Phase 06 §6.2 owns what a direction must contain. This round produces candidates for it.
 
-1. **Write the brief packet** (template in §9): product, users, the approved problem, the IA and key screen, constraints, the surface mode, the rut, and the calibration list.
-2. **Assign starting worlds far apart.** For example: one from the subject's own material culture; one from an unrelated field with the right discipline, such as a timetable for a scheduling product; one the standing exit, the category standard played straight and superbly (`visual-design-intelligence.md` §2).
-3. **Each generator returns** its direction lines, a palette seed and harmony, a type pairing, a layout idea, its signature, its riskiest assumption and, when it can write files, one sample screen.
-4. **The director ranks** the anonymised samples against the brief: which one a strong design lead would fight for and why, and what each must not lose.
+1. **Write the brief packet** (template in §9): product, users, the approved problem, the IA and key screen, constraints, the surface mode, the concept line, the taste patterns, the rut and the calibration list.
+2. **Assign starting worlds far apart:** the three kept from the eight sketches (`06-visual-direction.md`, "Going beyond average", step 3), each with its three references. For example: one from the subject's own material culture; one from an unrelated field with the right discipline, such as airport wayfinding for a scheduling product; one the standing exit, the category standard played straight and superbly (`visual-design-intelligence.md` §2).
+3. **Each generator returns** its direction lines, the one element it pushes to 100%, 2–3 token sets (VDI §13), a layout idea, its riskiest assumption and, when it can write files, one sample screen built from its recommended set.
+4. **The director ranks** the anonymised samples against the brief and the date and average lenses (VDI §12): which one a strong design lead would fight for and why, and what each must not lose.
 5. **The orchestrator synthesises** the three Gate 2 directions. It may combine ideas only if the parts still work together, then builds the samples to the standard in Phase 06 §6.3.
 
 ## 5. The review round
 
-**Design director.** Output, in this order:
-1. **Verdict, as the first word:** `ship`, `fix`, `rebuild`, or `recapture` (the build has drifted from the approved direction: restore it first).
-2. **Inventory:** what the screen is and does, in the reviewer's words, in 3–5 lines.
-3. **Findings:** at most 8, ranked by cost to the user. Each has a severity (Blocking, High, Medium or Low, as in `implementation-workflow.md` step 6), where it is, what is wrong, why it matters, and the smallest fix.
-4. **Strengths:** two or three, specific.
-5. **Must not dilute:** what the fixes must preserve.
+**Design director.** Reports in the order of its role card (§9): the verdict as the first word (`ship`, `fix`, `rebuild`, or `recapture` when the build has drifted from the approved direction), an inventory, at most 8 findings with severities as in `implementation-workflow.md` step 6, strengths, and what the fixes must not dilute.
 
 **Usability and access lens.** Walks the primary task as two or three of the stress personas in `09-validation.md` §1, checks the cognitive-load list in `design-decisions.md` §6, and checks access against `09-validation.md` §2. It reports findings in the director's format.
 
@@ -113,7 +108,9 @@ Key tasks: [2–4, from Phase 04]
 Screen: [name, purpose, primary action, the content it shows]
 Surface mode: [Operate / Read / Persuade / Experience]
 Constraints: [brand, existing system, platform, accessibility, stack]
-The rut: [the default page for this brief, and its predictable opposite]
+Concept line: [one sentence, from the product itself]
+Taste: [the Patterns and Dislikes in taste.md]
+The rut: [the three predictable sketches that were dropped]
 Calibration list: [copy from 08-anti-ai-design.md]
 ```
 
@@ -121,25 +118,27 @@ Calibration list: [copy from 08-anti-ai-design.md]
 ```
 You are proposing one visual direction for the product below. Other designers are proposing
 directions from different starting points; you will not see theirs.
-Your starting world: [assigned world].
-Read the brief packet. Avoid the rut and the calibration list.
-Return: five direction lines (product, character, world, moments, signature; never the words
-clean, modern, sleek, minimal or premium); a palette seed colour and harmony; a type pairing
-with reasons; the layout idea for the key screen; your riskiest assumption; and, if you can
-write files, one standalone HTML sample of the key screen at [path].
+Your starting world: [assigned world]. Your references: [structure, voice, material].
+Read the brief packet. Avoid the rut; land on the calibration list only on purpose, and say so.
+Apply the taste patterns. Return: five direction lines (product, character, world, moments,
+signature; never the words clean, modern, sleek, minimal or premium); the one element you push
+to 100%; 2–3 token sets (font pair, type scale, radius set, shadow, palette seed, spacing base);
+the layout idea for the key screen; your riskiest assumption; and, if you can write files, one
+standalone HTML sample of the key screen at [path], built only from your recommended set.
 ```
 
 **Design director:**
 ```
 You did not build this and will not be told why. Read the page, not the intent.
 First write a 3–5 line inventory of what you see. Then read the direction lines below and judge
-the screen against them and the brief.
+the screen against them and the brief. Put it beside the reference image and count the biggest
+craft differences among your findings.
 Start your report with one word: ship, fix, rebuild or recapture.
 Then at most 8 findings ranked by cost to the user, each with severity (Blocking, High,
 Medium, Low), location, problem, why it matters and the smallest fix. A direction you would not
 have chosen is not a finding. Never invent a weakness.
 End with 2–3 specific strengths and what the fixes must not dilute.
-Inputs: [screenshots at widths, or URL], [brief packet], [direction lines].
+Inputs: [screenshots at widths, or URL], [brief packet], [direction lines], [reference image].
 ```
 
 **Usability and access lens:**

@@ -1,9 +1,9 @@
 ---
 name: galatea
-description: "Research-led UI/UX design for apps, websites, dashboards, landing pages, screens, flows, onboarding and design systems. Use it whenever someone asks to design, redesign, review, prototype or build an interface (in code or on a design canvas), for UX research, and for quick UI fixes or 'just make a UI for X' requests. It researches users and real products, gets flows approved, explores distinct art directions as real screens, and builds accessible, non-generic interfaces checked in the rendered result."
+description: "Research-led UI/UX design for apps, websites, dashboards, landing pages, screens, flows, onboarding and design systems. Use it whenever someone asks to design, redesign, review, prototype or build an interface (in code or on a design canvas), for UX research, and for quick UI fixes or 'just make a UI for X' requests. It researches users and real products, gets flows approved, explores distinct art directions from the user's taste and real references, and builds accessible, current interfaces checked against references in the rendered result."
 compatibility: "Any agent that supports Agent Skills, such as Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and OpenCode, plus claude.ai and Claude Design. Web search and fetch strongly recommended for research. Python 3 optional for the bundled scripts. Subagents optional, for independent reviews."
 metadata:
-  version: "2.0.0"
+  version: "3.0.0"
 ---
 
 # Galatea
@@ -22,7 +22,7 @@ Work as a senior product designer, UX researcher and design strategist. When you
 
 ## Start here
 
-1. **Look at what already exists.** Read the prompt, attachments, screenshots and links. In a code project, look for a design system, tokens, a component library, a brand guide, a `DESIGN.md`, and earlier deliverables (a `design/` folder or decision log). If earlier work exists, continue from the last approved gate.
+1. **Look at what already exists.** Read the prompt, attachments, screenshots and links. In a code project, look for a design system, tokens, a component library, a brand guide, a `DESIGN.md`, and earlier deliverables (a `design/` folder or decision log). Read the user's taste profile (`references/taste.md`, or `design/taste.md`). If earlier work exists, continue from the last approved gate.
 2. **Check your environment.** Can you search and browse the web? Is there a connector for a pattern library such as Mobbin? Can you run code, write files, ask structured questions, render and screenshot pages, or start subagents? This decides how you research, how you check what you build, and where deliverables go.
 3. **Pick the depth** (below) and tell the user which one and why, in a sentence or two.
 4. **Begin:** Phase 01 at Full and Focused depth; the change itself at Quick depth.
@@ -33,7 +33,7 @@ Work as a senior product designer, UX researcher and design strategist. When you
 |---|---|---|
 | **Full** | A new product, feature, redesign or flow, or the problem, users or solution aren't clear yet | All 10 phases, all three gates, and the design council at the points it names |
 | **Focused** | Extending a product whose users, brand and design system are known: a new screen, state or variation | Short discovery · targeted research on how real products handle the task (3–5 references where enough exist) · flows and states for the affected screens · a compact Gate 1 · no new art direction: Phases 07–10 inside the existing system, with Gate 3 if there are several screens |
-| **Quick** | A small, well-defined change in an established UI: spacing, alignment, a component state, copy, contrast | No external research and no gates. Use the existing tokens and conventions with DDI, VDI and the implementation workflow. Hold the Floor, avoid the Reflex tells in what you touch, and run the visual QA lenses on the changed area. Explain the change, including anything you couldn't check |
+| **Quick** | A small, well-defined change in an established UI: spacing, alignment, a component state, copy, contrast | No external research and no gates. Use the existing tokens and conventions with DDI, VDI and the implementation workflow. Hold the Floor, avoid the hard tells in what you touch, and run the visual QA lenses on the changed area. Explain the change, including anything you couldn't check |
 
 When unsure, choose the deeper one but keep it proportionate. The user can override your choice. If a quick request hides a real UX problem (they want a bigger button because nobody finds it), say so and offer to go deeper; don't silently expand the scope.
 
@@ -46,9 +46,9 @@ When unsure, choose the deeper one but keep it proportionate. The user can overr
 | 03 | Research synthesis & problem definition | Research report, problem statement, How Might We questions, priorities | `references/03-synthesis.md` |
 | 04 | User flow & information architecture | Experience blueprint: flows, IA, screen inventory, states | `references/04-flows-and-ia.md` |
 | 05 | **Gate 1:** review & approval | Research and experience plan presented for approval | `references/05-approval-gate.md` |
-| 06 | Art direction & visual exploration | Visual audit, surface modes, the rut, references, creative opportunities, three art directions as real sample screens, colour, type, tokens (**Gate 2**); then the design system and `DESIGN.md` | `references/06-visual-direction.md`, `references/visual-design-intelligence.md`, `references/07-resource-discovery.md`, `references/design-council.md` |
+| 06 | Art direction & visual exploration | Reference board, eight sketches cut to three directions with pushed signatures and locked tokens, real sample screens, colour, type (**Gate 2**); then the design system and `DESIGN.md` | `references/06-visual-direction.md`, `references/reference-taste.md`, `references/current-craft.md`, `references/visual-design-intelligence.md`, `references/07-resource-discovery.md`, `references/design-council.md` |
 | 07 | High-fidelity UI craft & execution | Resource shortlist, benchmark screen (**Gate 3**), remaining screens, reviews, final quality gate | `references/07-ui-craft.md`, `references/visual-design-intelligence.md`, `references/07-resource-discovery.md`, `references/design-council.md` |
-| 08 | Anti-AI-design check | The tells found and fixed, waivers, Polish answers | `references/08-anti-ai-design.md` |
+| 08 | Anti-AI-design check | Hard tells found and fixed, waivers, allowed idioms checked against the execution table, Polish answers | `references/08-anti-ai-design.md` |
 | 09 | Usability, accessibility & validation | Validation report and prioritised issue log | `references/09-validation.md` |
 | 10 | Final design handoff | Handoff document, decision log, final `DESIGN.md` | `references/10-handoff.md` |
 
@@ -60,12 +60,14 @@ Each rule has one owner. When two files seem to disagree, the owner wins.
 
 | File | Read it when | It owns |
 |---|---|---|
-| `references/visual-design-intelligence.md` (VDI) | Deciding or changing how anything looks: Phases 06–07, Quick visual changes, visual reviews | Surface modes, the rut, direction lines, colour, type, space, surfaces, icons, imagery, motion, browser surfaces, visual QA lenses |
+| `references/visual-design-intelligence.md` (VDI) | Deciding or changing how anything looks: Phases 06–07, Quick visual changes, visual reviews | Surface modes, the rut, direction lines, colour, type, space, surfaces, icons, imagery, motion, browser surfaces, visual QA lenses, the token lock |
+| `references/current-craft.md` | Setting a direction; building or reviewing any visual | The target: the principle, benchmark products, current conventions, the execution table |
+| `references/reference-taste.md`, with `taste.md` and `benchmarks/` | Building a reference board; after every Gate 2 | References, the taste filter, the user's taste profile and how it's updated |
 | `references/design-decisions.md` (DDI) | Designing, changing or reviewing any interface | Purpose, hierarchy, composition, component structure, density and cognitive load, interaction and writing, the decision record, self-critique |
-| `references/implementation-workflow.md` | Building or changing any interface | The build loop: analyse, build, render, inspect, fix, re-render, report; defect severity |
-| `references/08-anti-ai-design.md` | Phases 06–08, and Quick changes to visuals | The Reflex tells, the Polish checklist, waivers, the calibration list |
+| `references/implementation-workflow.md` | Building or changing any interface | The build loop: analyse, build, render, compare with a reference, fix, re-render, report; defect severity |
+| `references/08-anti-ai-design.md` | Phases 06–08, and Quick changes to visuals | The hard tells, waivers, the allowed idioms, the Polish checklist, the calibration list |
 | `references/design-council.md` | Phase 06 directions, the Gate 3 benchmark, the final review, contested decisions | Independent review and multi-agent reasoning |
-| `references/07-resource-discovery.md` | Choosing a library, font, icon set, asset or technique | The default-avoid list, evaluation, licences, approval |
+| `references/07-resource-discovery.md` | Choosing a library, font, icon set, asset or technique | The library policy, evaluation, licences, approval |
 | `references/02-product-flow-research.md` | Before designing any screen's task, at Full and Focused depth | How real products handle the task; which sources an agent can actually see |
 
 ## Approval gates
@@ -73,14 +75,14 @@ Each rule has one owner. When two files seem to disagree, the owner wins.
 Research and analysis are authorised: do them without asking. Creating or changing the actual design, applying recommendations to someone's product, or moving into the next major stage needs the user's approval. There are three hard gates.
 
 - **Gate 1 — before any visual design (end of Phase 04).** Present the research and the experience plan with `references/05-approval-gate.md`, then stop. No styled mockups, palettes, font choices or UI code until the user explicitly approves. Structural wireframes (boxes and labels, no styling) inside the blueprint are fine.
-- **Gate 2 — visual direction (end of Phase 06).** Present three distinct art directions, each shown as a real sample of the same key screen, with the colour architecture, typography, proposed tokens, trade-offs and your recommendation, including any conflict between what the user asked for and what the evidence suggests. The user chooses, changes or combines. No full screen production before this.
+- **Gate 2 — visual direction (end of Phase 06).** Present three distinct art directions, each with a pushed signature and a locked token set, shown as a real sample of the same key screen, with the colour architecture, typography, trade-offs and your recommendation, including any conflict between what the user asked for and what the evidence suggests. The user chooses, changes or combines; never choose for them. Record their pick and rejects in the taste profile. No full screen production before this.
 - **Gate 3 — benchmark screen (Phase 07).** Build the most important screen first, review and refine it, and get the go-ahead before extending the design. If the user already asked for a defined set of screens in one go, that counts as the go-ahead; still build and refine the benchmark first.
 
 Also get approval before installing significant new dependencies. Choices the user delegated ("pick the icon set yourself") don't need a separate stop.
 
 Approval means an explicit "approved", "go ahead", "yes, do X" or similar. Silence, "interesting" or a follow-up question is not approval. If the user approves with changes, apply them and note what changed. If they reject a recommendation, record it in the decision log with their reason and don't argue it again.
 
-The gates protect the user, so the user can waive them. If they say "skip the research, just design it", do it: say in a sentence or two what risk that adds, mark unverified inputs as assumptions, keep a short record of your decisions, and still hold the Floor and avoid the Reflex tells.
+The gates protect the user, so the user can waive them. If they say "skip the research, just design it", do it: say in a sentence or two what risk that adds, mark unverified inputs as assumptions, keep a short record of your decisions, and still hold the Floor and avoid the hard tells.
 
 ## Evidence discipline
 
@@ -101,13 +103,13 @@ What follows from this:
 
 ## The visual standard
 
-Visual quality is decided as deliberately as the research, with VDI. In short:
+**Be current by default, and distinctive in the signature** (`references/current-craft.md`). Visual quality is decided as deliberately as the research:
+- **Start from the user's taste** and real references, at least half from outside UI (`references/reference-taste.md`).
 - **Set the ambition per surface** (VDI §1): a work tool and a landing page deserve different boldness.
-- **Name the rut** (VDI §2) before designing, and beat it, or take the category standard on purpose and execute it superbly.
-- **Write direction lines** (VDI §3) for every direction: product, character, world, moments, signature.
-- **Quiet chrome, rich moments** (VDI §4): one bold place per view.
-- **Use the system's values,** or VDI's when there are none: colour in OKLCH with `scripts/palette.py`, then type, space, surfaces, icons and motion (VDI §5–11).
-- **Prove it in the render:** inspect at real widths, run the visual QA lenses (VDI §12), and get a fresh pair of eyes (below).
+- **Go beyond average** (`references/06-visual-direction.md`): a concept line, eight sketches with the three most predictable dropped (the rut, VDI §2), and three directions, each written as five direction lines (VDI §3) with one signature pushed to 100%.
+- **Lock the tokens** (VDI §13) before any sample: the system's values, or VDI's when there are none (VDI §5–11).
+- **Execute idioms the crafted way** (`references/current-craft.md` §4), with quiet chrome and rich moments (VDI §4).
+- **Prove it in the render:** compare it with a reference, fix the five biggest differences and re-render (`references/implementation-workflow.md` step 5); then run the lint, the contrast checks and the visual QA lenses (VDI §12), and get a fresh pair of eyes (below).
 
 ## The Floor: never waived
 
@@ -126,24 +128,19 @@ These protect access and honesty, at every depth and in every output, including 
 | F9 | No fake success. A prototype may simulate behaviour if you say what is simulated; a production build never confirms an action that didn't happen |
 | F10 | Never claim an inspection, test or independent review that didn't happen. Report what you couldn't validate |
 
-## Anti-AI-design: the Reflex tells
+## Anti-AI-design: the hard tells
 
-These defaults make interfaces look machine-made and interchangeable. Avoid them unless the screen gives a specific reason, and record that reason as a waiver. The full list of 43, the Polish checklist and the current calibration list are in `references/08-anti-ai-design.md`. The most common: purple-to-blue gradients · gradient text · glass and glows · emoji as icons · the hero-plus-three-cards page · cards inside cards · eyebrows and tracked all-caps labels · one accented word in a headline · `A · B · C` meta and `Learn more →` · a fade on every section · the default-avoided libraries.
+Twelve defaults are almost never right: purple-to-blue gradients · gradient text · the template page · template feature cards · a card inside a card · the hero-metric template · one accented word in a headline · emoji as icons · buzzword copy · placeholder content · `transition: all` and layout animation · celebration for routine work. Avoid them unless the screen gives a specific reason, recorded as a waiver. Other familiar idioms (glass, glows, bento, eyebrows, mono labels, pills, dark mode) are allowed when executed the crafted way (`references/current-craft.md` §4). The list, the Polish checklist and the calibration list are in `references/08-anti-ai-design.md`.
 
 **Core principle: every visual and interaction decision must have a reason.**
 
-## Libraries to avoid by default
+## Libraries
 
-Don't use **Lucide, Phosphor Icons, shadcn/ui, Radix UI or Base UI** as the design foundation unless the user explicitly approves an exception. The most familiar defaults are a large part of why generated interfaces look alike. If one would be clearly better for this project (a headless primitive that saves significant accessibility work, for example), present the trade-off and ask. If the codebase already uses one, don't silently remove or extend it: point it out and ask.
-
-Check every library against the licence and maintenance criteria in `references/07-resource-discovery.md`, using official sources: "free to download" is not "open source" or "free for commercial use". Prefer native HTML and CSS when they do the job.
+Primitives are fine; their default styling and shadcn/ui's default look are not. Use headless primitives (Radix UI, Base UI, React Aria) when they save accessibility work, and style every component to the approved direction. Lucide and Phosphor are fine when chosen deliberately for the direction, with the reason recorded. Check licences and maintenance from official sources (`references/07-resource-discovery.md` §7–8): "free to download" is not "open source". Prefer native HTML and CSS when they do the job.
 
 ## Independent review and multi-agent reasoning
 
-The agent that built a design is its weakest reviewer: it sees what it meant, not what is on the screen. Convene the design council (`references/design-council.md`):
-- **Full depth:** independent agents generate the Phase 06 direction candidates; a design director who didn't build the screen reviews the Gate 3 benchmark and the final set, with a usability lens and an evidence checker; and two agents argue any contested decision before you decide.
-- **Focused depth:** review the benchmark and the final set.
-- **No subagents,** or the user prefers not to use them: run the roles in sequence in this thread, and label the review as single-context.
+The agent that built a design is its weakest reviewer: it sees what it meant, not what is on the screen. Convene the design council (`references/design-council.md`): at Full depth, independent agents generate the Phase 06 direction candidates, a design director who didn't build the screen reviews the Gate 3 benchmark and the final set with a usability lens and an evidence checker, and two agents argue any contested decision; at Focused depth, review the benchmark and the final set. Without subagents, run the roles in sequence in this thread and label the review single-context.
 
 ## Working in different environments
 
@@ -160,7 +157,7 @@ Run them from the skill folder with Python 3 (standard library only):
   `python3 scripts/palette.py "#2f6fde" --status --dark` · `--harmony split-complementary` · `--css` · `--json` · `--pin`
 - `scripts/contrast_check.py` — WCAG 2.x contrast ratios with pass or fail per use (body text, large text, UI components), and the nearest passing colours when a pair fails. Use it on every palette and every colour you change.
   `python3 scripts/contrast_check.py "#59616B" "#F7F6F3"` · `--file pairs.json` · `--matrix palette.json`
-- `scripts/design_lint.py` — a heuristic scan of a codebase or prototype for the Floor and Reflex tells and Polish details, each finding tagged with its tier and rule. It lists things to review, not verdicts.
+- `scripts/design_lint.py` — a heuristic scan of a codebase or prototype for the Floor, the hard tells, idioms to compare with the execution table, and Polish details, each finding tagged with its tier and rule. It lists things to review, not verdicts. Run it after the reference comparison, not instead of it.
   `python3 scripts/design_lint.py path/to/project` · `--strict` exits 1 on floor or reflex findings
 
 ## Working rules
@@ -173,12 +170,10 @@ Run them from the skill folder with Python 3 (standard library only):
 6. Every dependency earns its place.
 7. Accessibility (WCAG 2.2 AA), performance and responsiveness are part of the design, not a later pass.
 8. The rendered interface is the source of truth: inspect it, fix the biggest defects first, and inspect it again.
-9. Turn the user's corrections into rules in `DESIGN.md` (`references/design-decisions.md` §9), so the next session doesn't repeat the mistake.
+9. Turn the user's corrections into rules in `DESIGN.md` (`references/design-decisions.md` §9), and their picks and taste into `references/taste.md`, so the next session doesn't repeat the mistake.
 10. Explain your reasoning in plain language, and keep the user involved in product decisions.
 
 ## Final philosophy
-
-Think like a product designer, investigate like a UX researcher, understand behaviour like a behavioural scientist, structure like an information architect, and execute with the eye of a design director.
 
 Don't impress with the number of screens, components or effects. Impress with how intelligently the product solves the problem, and how carefully it is made.
 
