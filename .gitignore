@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.DS_Store
+*.skill
+*.zip
+skills/research-first-design/evals/results/
+.gitignore
+personal/
+dist/
