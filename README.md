@@ -2,7 +2,7 @@
 
 **Crafted until it comes alive.**
 
-A design skill for AI agents that gives research and visual craft equal weight. It finds the real problem, studies how real products solve it and gets your approval on the flows. Then it explores distinct art directions and builds polished, accessible interfaces, checked in the rendered result rather than the code.
+A design skill for AI agents that gives research and visual craft equal weight. It finds the real problem, studies how real products solve it and gets your approval on the flows. Then it explores distinct art directions from your taste and real references, and builds current, accessible interfaces, checked against references in the rendered result rather than the code.
 
 It works in any agent that supports [Agent Skills](https://agentskills.io/home), the open `SKILL.md` standard: Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode, Windsurf and many more, as well as Claude Design and claude.ai.
 
@@ -15,6 +15,7 @@ Named after Galatea, the statue in the Pygmalion myth that was carved so beautif
 - [Install](#install)
 - [Use it](#use-it)
 - [What to expect](#what-to-expect)
+- [Your taste](#your-taste)
 - [Use it in Claude Design and claude.ai](#use-it-in-claude-design-and-claudeai)
 - [What makes it different](#what-makes-it-different)
 - [Credits](#credits)
@@ -91,12 +92,18 @@ To call it by name, type `/galatea` in Claude Code or `$galatea` in Codex. In an
 - The agent tells you how deep it will go: the full process for new products and redesigns, a short one for small fixes.
 - Before planning any screen, it studies how 3–5 real products handle the same task, as complete flows rather than single screenshots, and then designs its own solution. It uses sources it can actually see, and tells you about any it couldn't open.
 - It stops and asks for your approval before starting visual design. Reply **"approved"** to continue, or tell it what to change.
-- Before drawing anything, it names the design every generator would make for your brief, so it can avoid it. Then it shows you **three different visual directions**, each as a real sample screen you can open in your browser (in `design/explorations/`), and each described in five plain lines: product, character, world, moments and signature. Pick one, ask for changes, or mix parts of them.
+- Visual design starts from your taste profile and a reference board, at least half from outside software. It sketches eight directions, drops the three most predictable, and shows you **three different visual directions**, each with one pushed signature element and a locked set of tokens, as a real sample screen you can open in your browser (in `design/explorations/`). Pick one, ask for changes, or mix parts of them. It never picks for you, and it records your choice and your reasons.
 - Alongside them it suggests at least three places where a less conventional technique could make the product better. Each comes with its costs, and you decide which to pursue.
 - It builds the most important screen first and checks it with you before designing the rest.
-- It judges the rendered screens, not just the code. Where it can, it asks a separate reviewer agent that didn't build the screen to critique it. It fixes the biggest problems first, checks again, and tells you what it couldn't check.
+- It judges the rendered screens, not just the code: it puts each one beside a reference, fixes the five biggest differences and compares again, then runs its checks. Where it can, a separate reviewer agent that didn't build the screen critiques it. It tells you what it couldn't check.
 - It writes the design system as a `DESIGN.md` in your project, including rules it learns from your corrections, so future sessions and other design tools follow them.
 - Everything else it writes is saved in a `design/` folder in your project.
+
+### Your taste
+
+`skills/galatea/references/taste.md` is your taste profile: your likes, dislikes and the products you look up to, and every direction you picked or rejected, in your own words. The agent adds to it after each choice and writes a pattern only when the same reason comes up twice. Add 15–30 reference images to `references/benchmarks/`, with a note for each (`benchmarks/notes.md` explains how).
+
+**Back both up before updating or reinstalling the skill:** a reinstall replaces the folder. Where the folder can't be written (claude.ai, read-only installs), the agent keeps the profile in your project as `design/taste.md`.
 
 ### Tips
 
@@ -138,7 +145,7 @@ You can attach screenshots, briefs or links. Claude uses them as context.
 ### 3. What to expect
 
 - Claude researches and plans first, including how real products handle the same task, and shares the research, user flows and screen list for you to review.
-- When you reply **"approved"**, it shows **three visual directions** on the canvas: the same screen in three genuinely different styles. Pick one, ask for changes, or mix parts of them.
+- When you reply **"approved"**, it shows **three visual directions** on the canvas: the same screen in three genuinely different styles, built from your taste and real references. Pick one, ask for changes, or mix parts of them.
 - It suggests at least three places where a less conventional technique could make the product better, with the costs, and you choose which to pursue.
 - Before adding UI libraries or icon sets, it shows you the options and their licences so you can approve them.
 - It designs the most important screen first, checks it with you, then designs the rest.
@@ -156,26 +163,29 @@ You can attach screenshots, briefs or links. Claude uses them as context.
 
 - **Two equal priorities.** Every decision traces to evidence, and the visual design gets the same rigour, because people judge a product by what they see.
 - **Works in any agent.** Galatea follows the open Agent Skills standard: one `SKILL.md`, plain Markdown references and standard-library Python scripts. Nothing in the method depends on one vendor, and when an agent lacks a tool (subagents, a browser, code execution), the skill adapts and says what it couldn't check.
-- **Visual design intelligence.** One reference owns how the interface looks: an ambition level per surface (a work tool and a landing page deserve different boldness), the "rut" to avoid, five-line art directions, colour built in OKLCH, type, spacing, surfaces, icons, imagery, motion decided by how often people see it, the browser details generators skip, and eleven visual QA lenses.
+- **Current by default, distinctive in one place.** About 90% of the interface follows current conventions, executed precisely; one signature element is pushed hard. `current-craft.md` holds benchmark products (checked December 2026) and the AI-generated and crafted versions of 14 common idioms.
+- **Reference-led and taste-led.** Your taste profile and a reference board, at least half from outside software, replace the model's average. Every render is compared with a reference before any rule check runs.
+- **Visual design intelligence.** One reference owns the exact values: an ambition level per surface, the "rut" to avoid, five-line art directions, colour built in OKLCH, type, spacing, surfaces, icons, imagery, motion decided by how often people see it, the browser details generators skip, twelve visual QA lenses and the token lock.
 - **A design council.** The agent that built a screen is its weakest reviewer. Independent agents generate competing directions, a design director who didn't build the screen reviews it with restricted inputs, and two agents argue any contested decision before it's settled. Without subagents, the roles run in one thread and the review says so.
-- **Tiered anti-AI rules.** A Floor of access and honesty rules that are never waived; 43 Reflex tells that can be waived only with a reason specific to the screen; a Polish checklist; and a dated calibration list of the "tasteful" looks generators now default to.
+- **Tiered anti-AI rules.** A Floor of access and honesty rules that are never waived; 12 hard tells, waivable only with a reason specific to the screen; idioms that are allowed when executed well; a Polish checklist; and a dated calibration list of the looks generators fall into.
 - **Research sources an agent can actually see.** Free, openly viewable sources come first. Mostly paid libraries are used only through your own connector or account.
 - **Scripts** (Python 3, standard library only):
   - `palette.py` builds a contrast-checked colour system from one brand colour.
   - `contrast_check.py` measures WCAG contrast and suggests the nearest passing colours.
-  - `design_lint.py` scans code for the tells, tagged by tier.
+  - `design_lint.py` scans code for the Floor, the hard tells, idioms to compare with the execution table, and Polish details, tagged by tier.
+
+### What changed in 3.0
+
+- **References over bans.** The 43 Reflex tells became 12 hard tells, renumbered R1–R12. Other idioms are allowed when built the crafted way, shown in the new `current-craft.md`.
+- **Your taste leads.** New `reference-taste.md`, `taste.md` and `benchmarks/`. Picks and rejects are recorded in your words.
+- **Phase 06** gained "Going beyond average" (eight sketches, the three most predictable dropped, one pushed signature per direction) and a token lock. The user always chooses.
+- **Every render is compared with a reference**, at least twice for samples. The Date, Average and Taste lenses replace Swap and Calibration.
+- **Libraries:** headless primitives are fine, default looks are restyled, and Lucide and Phosphor are allowed with a reason. `07-resource-discovery.md` is over a third shorter. `design_lint.py` gained a review tier.
+- **Evals:** five new visual-direction graders and a `taste-learning` eval.
 
 ### What changed in 2.0
 
-- Renamed from Research-First Design to Galatea.
-- Works with any agent that supports Agent Skills, not only Claude: install with `npx skills add` or copy the folder (see [Install](#install)).
-- New references: visual design intelligence (`visual-design-intelligence.md`) and the design council (`design-council.md`).
-- The anti-AI-design rules were rebuilt into Floor, Reflex and Polish tiers, with waivers, a calibration list and the skill's position on rules that other design skills disagree about.
-- Design decision intelligence gained a cognitive-load check, writing rules, a pre-build critique and learning from corrections.
-- Validation gained persona stress lenses.
-- Phases 06 and 10 write a `DESIGN.md` in the open DESIGN.md format.
-- New script: `palette.py`. `design_lint.py` gained 16 rules and tiers.
-- Research sources were pruned to what an agent can actually see. Pixlpin was added. Mobbin and Refero are used through your connector or account. Page Flows, UI Discovery, Nicelydone, SaaSFrame and UX Bites were removed, because they are mostly paid and give an agent nothing without your login. UX Archive was removed because it refuses automated access.
+Renamed from Research-First Design to Galatea, and made to work in any agent that supports Agent Skills. Added visual design intelligence, the design council, Floor, Reflex and Polish tiers, `DESIGN.md` output, `palette.py`, and research sources an agent can actually see (Pixlpin; Mobbin and Refero through your connector).
 
 ## Upgrading from Research-First Design 1.x
 
@@ -212,13 +222,13 @@ Galatea's methods were researched from these sources and rewritten for this skil
 | [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | MIT | OKLCH colour ramps and the brand fill step; one owner per rule; interface writing for labels, errors and empty states |
 | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | MIT | Web interface details: robustness, browser surfaces, typographic details |
 | [ibelick/ui-skills](https://github.com/ibelick/ui-skills) | MIT | Consensus craft details: concentric radii, press scale, borders for structure and shadows for depth |
-| [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | MIT | House-style rules weighed in "Contested rules: our position" |
+| [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | MIT | House-style rules, weighed in 2.0's "Contested rules" and now reflected in the allowed idioms (`08-anti-ai-design.md`) |
 | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | Reviewing rules by priority, critical and high first |
 | [Ezra-Y/awesome-claude-ui-armory](https://github.com/Ezra-Y/awesome-claude-ui-armory) | MIT | A map of the design-skill landscape |
 | [zhuyansen/awesome-claude-design-skills](https://github.com/zhuyansen/awesome-claude-design-skills) | CC0 | A map of the design-skill landscape |
 | [gptnius/skills-library](https://github.com/gptnius/skills-library) | MIT | Reviewing third-party skills' scripts and hooks before installing them |
 | [google-labs-code/design.md](https://github.com/google-labs-code/design.md) | Apache-2.0 | The DESIGN.md format |
-| ["100 color combinations to influence your next design"](https://www.figma.com/resource-library/color-combinations/), Figma | Article | Colour properties, the six harmony types and mood vocabulary |
+| ["100 color combinations to influence your next design"](https://www.figma.com/resource-library/color-combinations/), Figma | Article | Colour properties and the six harmony types |
 | ["10 Signs of AI-Generated Design and How to Make Yours Not Look Like It"](https://pub.towardsai.net/10-signs-of-ai-generated-design-and-how-to-make-yours-not-look-like-it-482ff7da81fc), Towards AI | Article | The original anti-AI-design list |
 | [Tailwind CSS colours](https://tailwindcss.com/docs/colors) | MIT | Calibrating `palette.py`'s ramp shape |
 
