@@ -28,9 +28,9 @@ Checked 3 December 2026. Refresh every three to four months: confirm each produc
 | [Stripe Dashboard](https://stripe.com/blog/accessible-color-systems) | Contrast built into the colour scale: any two steps five or more apart pass for small text. Described in 2019; whether today's Dashboard still follows it `needs checking` |
 | [Notion](https://www.notion.com/blog/updating-the-design-of-notion-pages) | Spacing set by the neighbouring block: consecutive list items get less padding, so they read as one group (March 2026) |
 | [Framer](https://www.framer.com/blog/framer-3/) | Controls appear where the request is made: its AI agent answers a visual change with live design controls in the chat (Framer 3.0, June 2026) |
-| [Things 3](https://culturedcode.com/things/blog/2025/09/things-for-os-26/) | Restraint with a new material: glass on a few buttons and a touch in the sidebar, none on the content |
+| [Things 3](https://culturedcode.com/things/blog/2025/09/things-for-os-26/) | Restraint with a new material: glass on a few buttons and a touch in the sidebar |
 | [Apple Liquid Glass](https://developer.apple.com/design/human-interface-guidelines/materials) (iOS 26 and later) | Glass is a layer for controls and navigation, never for content; control corners stay concentric with their container; the glass adapts when people reduce transparency or increase contrast |
-| [Material 3 Expressive](https://developer.android.com/reference/kotlin/androidx/compose/material3/MotionScheme) | Motion split by property: spatial springs for position, size and shape; effects springs for colour and opacity, which never overshoot. Expressive motion for hero moments, standard for routine ones |
+| [Material 3 Expressive](https://developer.android.com/reference/kotlin/androidx/compose/material3/MotionScheme) | Motion split by property: spatial springs for position, size and shape; effects springs for colour and opacity, which never overshoot. The expressive scheme is for prominent elements and hero interactions |
 
 Open the product and study the screen closest to yours; use it in the comparison loop (`implementation-workflow.md` step 5) when no closer reference exists. Take the craft, never the identity (`reference-taste.md` §8).
 
