@@ -52,7 +52,7 @@ Write every direction as five lines before drawing anything. Phase 06 §6.2 uses
 |---|---|---|
 | **Product** | What it is, for whom, and the job, in one sentence | From the approved problem statement |
 | **Character** | Two or three concrete words, plus what it is not | Banned, because they describe every product: clean, modern, sleek, minimal, premium, intuitive, seamless. Prefer words with a material sense, drawn from the direction's World line |
-| **World** | Where the visual language comes from (`06-visual-direction.md` §6.2) | Never the product category: a world from the category's own culture is a cliché (`06-visual-direction.md`, "Going beyond average", step 2). Current sources count as much as old ones. Borrow discipline, not costume. On Operate surfaces, never dress the interface as the audience's own tools, like a fake terminal for developers |
+| **World** | Where the visual language comes from (`06-visual-direction.md` §6.2) | Never the product category: a world from the category's own culture is a cliché (`06-visual-direction.md`, "Going beyond average", step 2). Current sources count as much as old ones. Borrow discipline, not costume: the literal test (`reference-taste.md` §4). On Operate surfaces, never dress the interface as the audience's own tools, like a fake terminal for developers |
 | **Moments** | The one to three places where the design gets richer | Each tied to a screen and a reason from research |
 | **Signature** | The one thing a user would remember and recognise | A typographic treatment, a data presentation, an interaction or a composition. Never decoration added to look different |
 

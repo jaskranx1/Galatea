@@ -78,6 +78,8 @@ A reference supplies one quality, not a look. Name it with a property, specifica
 
 "Clean", "premium", "modern" and "bold" are not qualities: they describe everything.
 
+**The literal test.** If the screen depicts the reference object (draws the object, its shape or its parts), it fails. Take only the quality: a property you could apply to a screen that looks nothing like the object.
+
 ## 5. Translate each quality into a rule or token
 
 Every quality becomes something you can build and check: a value, a rule or a test. If it can't, it's a mood: drop it.
@@ -114,6 +116,7 @@ Tell the user in one line what you recorded, so they can correct it.
 |---|---|
 | A mood board of screenshots with no named qualities | One quality per reference, translated into a rule (§4–5) |
 | Copying a reference's identity: its colour, type and layout together | One quality from each |
+| Drawing the reference: the screen depicts the object, its shape or its parts | Its quality only; apply the literal test (§4) |
 | Every reference from the category or from popularity-ranked galleries | Half from outside UI, a quarter at most from the category (§2) |
 | One comment turned into a pattern | The same reason twice, in their words, or no pattern (§7) |
 | A taste pattern overridden silently | Apply it, or say why the research outranks it |
