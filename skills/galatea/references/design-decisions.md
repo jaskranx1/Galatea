@@ -243,7 +243,7 @@ Then run the visual QA lenses in VDI §12.
 | Restraint | Is the boldness spent in one place? |
 | Variety | Does it differ from the rut and from the screens before it? |
 
-Revise any axis scored under 3 before building. Name the weakest axis. Never invent a weakness to look rigorous.
+Revise any axis scored under 3 before building. Name the weakest axis. Never invent a weakness to look rigorous. Gate 2 samples are scored again once rendered, by the Gate 2 scorer (`design-council.md` §4).
 
 **After rendering,** act as an independent design director reviewing work submitted by another designer. Don't defend the first implementation.
 

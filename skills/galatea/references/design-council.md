@@ -1,6 +1,6 @@
 # Design council: independent review and multi-agent reasoning
 
-**Use it at Full depth** for the Phase 06 directions, the Gate 3 benchmark, the final review and contested decisions; **at Focused depth** for the benchmark and the final review; and **whenever the user asks** for an independent review.
+**Use it at Full depth** for the Phase 06 directions, the Gate 3 benchmark, the final review and contested decisions; **at Focused depth** for the benchmark and the final review; **at any depth** to score Gate 2 samples (§4); and **whenever the user asks** for an independent review.
 
 The thread that built a design is its weakest reviewer: it knows what it meant, so it sees the intent instead of the screen. A reviewer with fresh context sees what a user sees. Agents that reason independently and then confront each other's reasons find better solutions than one agent agreeing with itself.
 
@@ -22,6 +22,7 @@ The thread that built a design is its weakest reviewer: it knows what it meant, 
 | **Orchestrator** (the builder) | Prepares the packets, runs the rounds, synthesises, fixes, reports | Everything | Nothing withheld |
 | **Direction generator** (2–3) | Proposes one direction from an assigned starting world | The brief packet and its starting world | The other generators' work |
 | **Design director** | Judges the rendered result as a stranger would | Screenshots or the running page, the brief packet, the approved direction lines, the reference | The builder's rationale, the decision log, the defect list |
+| **Gate 2 scorer** | Scores each Gate 2 sample against a pass mark | The screenshots and 2× crops; after its first impressions, the feeling lines, category clichés and reference names | The code and the builder's rationale |
 | **Usability and access lens** | Walks the key tasks as specific people; checks access | Screenshots or the running page, the key tasks, the personas | The builder's rationale |
 | **Evidence checker** | Runs the deterministic checks and reports facts | The code or page, the bundled scripts, a browser | Nothing withheld; it judges nothing |
 | **Challenger** | Argues for the strongest alternative to one contested decision | The decision, its evidence, the alternative | Nothing withheld |
@@ -40,9 +41,10 @@ The thread that built a design is its weakest reviewer: it knows what it meant, 
 
 | Depth | Direction round | Review round | Challenge round |
 |---|---|---|---|
-| Full | Phase 06: 2–3 generators, then the director ranks the samples | The Gate 3 benchmark, and the final review before Phase 08 | Whenever the director and the builder disagree on a significant point, or the user asks |
+| Full | Phase 06: 2–3 generators | The Gate 3 benchmark, and the final review before Phase 08 | Whenever the director and the builder disagree on a significant point, or the user asks |
 | Focused | None | The benchmark (director and evidence checker), and the final review | When needed |
 | Quick | None | The evidence checker, plus one in-thread director pass for a visible change | None |
+| Any, at Gate 2 | — | The Gate 2 scorer (§4, step 4), every time Gate 2 samples are shown | — |
 
 Each subagent starts cold and costs tokens: prefer fewer, well-briefed agents. Give each a budget of one inspection, one report and no follow-up questions. If the user has said not to use subagents, run the roles in-thread (§8).
 
@@ -53,8 +55,8 @@ Phase 06 §6.2 owns what a direction must contain. This round produces candidate
 1. **Write the brief packet** (template in §9): product, users, the approved problem, the IA and key screen, constraints, the surface mode, the concept line, the taste patterns, the category clichés, the rut and the calibration list.
 2. **Assign starting worlds far apart:** the three kept from the eight sketches (`06-visual-direction.md`, "Going beyond average", step 4), each with its three references.
 3. **Each generator returns** its direction lines, the one element it pushes to 100%, 2–3 token sets (VDI §13), a greyscale composition of the key screen, its riskiest assumption and, when it can write files, one sample screen built from its recommended set.
-4. **The director ranks** the anonymised samples against the brief and the date and average lenses (VDI §12): which one a strong design lead would fight for and why, and what each must not lose.
-5. **The orchestrator synthesises** the three Gate 2 directions. It may combine ideas only if the parts still work together, then builds the samples to the standard in Phase 06 §6.3.
+4. **The Gate 2 scorer** (card in §9) scores the samples every time Gate 2 samples are shown, at any depth, whether or not this round ran. It sees the screenshots and the 2× crops, never the code or the rationale, and scores each sample 1–5 on hierarchy, distinctiveness, craft and feeling. Any score under 4: fix, re-render and score again, for two fix rounds at most. A score still under 4 goes to Gate 2 with the reason. Never hide a score or round it up, and show the scores table at Gate 2. If the samples can't be rendered, they can't be scored: say so at Gate 2 and claim no pass (F10). Without subagents, run it in this thread, labelled single-context (§8).
+5. **The orchestrator synthesises** the three Gate 2 directions. It may combine ideas only if the parts still work together, then builds the samples to the standard in Phase 06 §6.3 and has them scored (step 4).
 
 ## 5. The review round
 
@@ -142,6 +144,21 @@ Medium, Low), location, problem, why it matters and the smallest fix. A directio
 have chosen is not a finding. Never invent a weakness.
 End with 2–3 specific strengths and what the fixes must not dilute.
 Inputs: [screenshots at widths, or URL], [brief packet], [direction lines], [reference image].
+```
+
+**Gate 2 scorer:**
+```
+You did not build these samples and will not see their code or rationale. Look at each
+screenshot and write, in one line, the feeling it gives you. Only then read the feeling lines.
+Score each sample 1–5, with one line of evidence that points at the screen:
+Hierarchy: one thing wins at a glance, within [the budget in visual-design-intelligence.md §6.2].
+Distinctiveness: with the palettes swapped and the logo hidden, it still differs from the other
+samples and from the category clichés, and nothing depicts a reference object.
+Craft: alignment, spacing rhythm, type and states, judged in the 2× crop.
+Feeling: the screenshot delivers its feeling line within 3 seconds.
+Never round a score up. End with the scores as a table: sample, the four scores, your feeling.
+Inputs: [screenshots], [2× crops]; after your first impressions, [feeling lines],
+[category clichés], [each direction's references, by name].
 ```
 
 **Usability and access lens:**

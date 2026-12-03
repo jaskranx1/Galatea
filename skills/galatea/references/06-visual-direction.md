@@ -64,7 +64,7 @@ The first idea is the average of everything the model has seen. These steps turn
 4. **Diverge.** Sketch 8 quick directions: a World line, a few character words and a rough layout each (a box diagram is enough). Mark the 3 most predictable and drop them: they are the rut, the average. Of the other 5, keep the 3 furthest apart, or take the standing exit on purpose (VDI §2).
 5. **Signature.** For each remaining direction, pick ONE element to push to 100%: type, layout, colour, an interaction or motion. Keep everything else simple and precise (`current-craft.md` §1). Look beyond the usual kit for it (`07-resource-discovery.md` §1–6): find at least three creative opportunities, each tied to a screen or moment, and prototype the uncertain ones. None may cost usability, accessibility or performance.
 6. **Compose in greyscale.** Draw three greyscale wireframes of the key moment's screen (§6.3), one per direction: boxes, real copy and real type sizes, with no colour and no imagery. Each has a different lead element (what the eye lands on first), structure (how the regions are arranged, how the content flows, what is hidden) and density. Put them side by side. If two look alike without colour, redo one before any colour or token work.
-7. **Build 3 samples** (§6.3), each through the reference comparison loop (`implementation-workflow.md` step 5).
+7. **Build 3 samples** (§6.3), each through the reference comparison loop (`implementation-workflow.md` step 5), then have them scored (`design-council.md` §4).
 8. **The user chooses** (§6.8). You recommend; you never pick the final direction yourself.
 
 ## 6.2 Three distinct art directions
@@ -256,7 +256,7 @@ Don't start full screen production until the direction is approved.
 ## Art directions — A, B, C: direction lines, colour, typography, layout, components, signature, principles
 ## Token sets — per direction: the specimens and the pick
 ## Sample screens — per direction, the key-moment screen and its 2× crop as links or artifacts, with the comparison rounds
-## Comparison and recommendation — the table above; the council's ranking and director's notes when a direction round ran (`design-council.md` §4), or that it ran in-thread
+## Comparison and recommendation — the table above, and the Gate 2 scores table (`design-council.md` §4): every score, the fix rounds, any score under 4 with its reason, and whether the scorer ran in-thread
 ## Your requested direction vs the research-supported alternative (if they differ) — decision needed
 ## Colour architecture — roles, tonal scales, tokens with hex values, light/dark, measured contrast
 ## Typography — families, licences, role table, numerals, loading
