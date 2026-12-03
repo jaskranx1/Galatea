@@ -103,6 +103,8 @@ To call it by name, type `/galatea` in Claude Code or `$galatea` in Codex. In an
 
 `skills/galatea/references/taste.md` is your taste profile: your likes, dislikes and the products you look up to, and every direction you picked or rejected, in your own words. The agent adds to it after each choice and writes a pattern only when the same reason comes up twice. Add 15–30 reference images to `references/benchmarks/`, with a note for each (`benchmarks/notes.md` explains how).
 
+The skill now stops for taste input before any visual direction. If your profile, your benchmark notes and the project hold none, it asks you five quick questions or shows you nine references to pick from. Only *"skip it, just design"* lets it go on without them.
+
 **Back both up before updating or reinstalling the skill:** a reinstall replaces the folder. Where the folder can't be written (claude.ai, read-only installs), the agent keeps the profile in your project as `design/taste.md`.
 
 ### Tips
@@ -165,14 +167,28 @@ You can attach screenshots, briefs or links. Claude uses them as context.
 - **Works in any agent.** Galatea follows the open Agent Skills standard: one `SKILL.md`, plain Markdown references and standard-library Python scripts. Nothing in the method depends on one vendor, and when an agent lacks a tool (subagents, a browser, code execution), the skill adapts and says what it couldn't check.
 - **Current by default, distinctive in one place.** About 90% of the interface follows current conventions, executed precisely; one signature element is pushed hard. `current-craft.md` holds benchmark products (checked December 2026) and the AI-generated and crafted versions of 14 common idioms.
 - **Reference-led and taste-led.** Your taste profile and a reference board, at least half from outside software, replace the model's average. Every render is compared with a reference before any rule check runs.
-- **Visual design intelligence.** One reference owns the exact values: an ambition level per surface, the "rut" to avoid, five-line art directions, colour built in OKLCH, type, spacing, surfaces, icons, imagery, motion decided by how often people see it, the browser details generators skip, twelve visual QA lenses and the token lock.
+- **Visual design intelligence.** One reference owns the exact values: an ambition level per surface, the "rut" to avoid, art directions written as direction lines, colour built in OKLCH, type, spacing, surfaces, icons, imagery, motion decided by how often people see it, the browser details generators skip, twelve visual QA lenses and the token lock.
 - **A design council.** The agent that built a screen is its weakest reviewer. Independent agents generate competing directions, a design director who didn't build the screen reviews it with restricted inputs, and two agents argue any contested decision before it's settled. Without subagents, the roles run in one thread and the review says so.
 - **Tiered anti-AI rules.** A Floor of access and honesty rules that are never waived; 12 hard tells, waivable only with a reason specific to the screen; idioms that are allowed when executed well; a Polish checklist; and a dated calibration list of the looks generators fall into.
 - **Research sources an agent can actually see.** Free, openly viewable sources come first. Mostly paid libraries are used only through your own connector or account.
 - **Scripts** (Python 3, standard library only):
   - `palette.py` builds a contrast-checked colour system from one brand colour.
   - `contrast_check.py` measures WCAG contrast and suggests the nearest passing colours.
-  - `design_lint.py` scans code for the Floor, the hard tells, idioms to compare with the execution table, and Polish details, tagged by tier.
+  - `design_lint.py` scans code for the Floor, the hard tells, idioms to compare with the execution table, and Polish details, tagged by tier. Three checks guard the Gate 2 samples: `type-size-budget`, `shared-exploration-base` and `image-as-icon`.
+
+### What changed in 3.1
+
+- **Taste comes first.** Without a taste profile, benchmark notes or references, Phase 06 stops before any direction and asks five questions or runs a pick round. Only an explicit "skip it" waives it.
+- **Composition before style.** Three greyscale wireframes, each with a different lead element, structure and density, come before any colour. Same IA no longer means same layout.
+- **A category cliché list** comes before references and sketches. Each direction may use one cliché, on purpose.
+- **The literal test.** A screen that draws its reference object fails; only the quality carries over.
+- **A Feeling line** joins the direction lines: what the user feels in the first 3 seconds, different in each direction.
+- **A hierarchy budget:** one display-size element and two type sizes above 24 px per view.
+- **An image policy** for samples and prototypes: no AI-generated photos, no photos as icons, and illustrative labels outside the design.
+- **Smaller, deeper Gate 2 samples:** one finished key-moment screen per direction at the primary viewport, plus a 2× crop, each from its own empty file.
+- **A scored review:** a reviewer that sees only the screenshots scores each sample on hierarchy, distinctiveness, craft and feeling. Anything under 4 is fixed or reported with its reason.
+- **Example leaks removed.** The examples that turned into designs in 3.0 are gone; what remains shows a format only.
+- **Lint and evals:** three new review checks in `design_lint.py`, eight new graders for visual directions, and a `taste-required` eval.
 
 ### What changed in 3.0
 
