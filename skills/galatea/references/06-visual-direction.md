@@ -46,7 +46,7 @@ Revisit the approved research, flows, screen inventory, competitor analysis and 
 
 **Set the surface mode** for each surface in the screen inventory (VDI §1): Operate, Read, Persuade or Experience. It sets how bold the visual expression can be.
 
-Draft the Character line (VDI §3) and trace each word to research: who the users are and what they need to feel in order to act. Take into account the brand identity, business positioning, existing design assets (brand guide, design system, tokens in the codebase), competitors' visual language (Phase 02) and what the product actually does.
+Draft the Character line (VDI §3) and trace each word to research: who the users are and what they need to feel in order to act (the Feeling lines draw on this too). Take into account the brand identity, business positioning, existing design assets (brand guide, design system, tokens in the codebase), competitors' visual language (Phase 02) and what the product actually does.
 
 Don't choose a style because it's popular: popular is the average. Choose references with `reference-taste.md`. If the user has brand guidelines or a design system, start from them; where they cause a usability or accessibility problem, show the evidence and propose the smallest change that fixes it.
 
@@ -74,7 +74,7 @@ Each direction's world comes from the concept line, the user's taste and the ref
 
 **Start from different worlds, not different colours.** Give each direction a different World line (VDI §3) and its own three references (`reference-taste.md` §6). Keep the three as far apart as the brief allows. Apply the patterns in `taste.md`, and say which shaped each direction. At Full depth, the direction round in `design-council.md` §4 can generate candidates in parallel, from independent agents.
 
-Give each direction a short descriptive name, its **five direction lines** (VDI §3: product, character, world, moments, signature), and define:
+Give each direction a short descriptive name, its **direction lines** (VDI §3), and define:
 
 **A. Colour philosophy** — colour relationships, background and surface treatment, accent usage, text contrast, semantic colours, the harmony type (VDI §5.5), and light and dark behaviour where relevant.
 

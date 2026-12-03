@@ -122,8 +122,8 @@ directions from different starting points; you will not see theirs.
 Your starting world: [assigned world]. Your references: [structure, voice, material].
 Read the brief packet. Avoid the rut; use one category cliché at most and land on the calibration
 list only on purpose, and say so.
-Apply the taste patterns. Return: five direction lines (product, character, world, moments,
-signature; never the words clean, modern, sleek, minimal or premium); the one element you push
+Apply the taste patterns. Return: the direction lines [the table in visual-design-intelligence.md
+§3], never using the words clean, modern, sleek, minimal or premium; the one element you push
 to 100%; 2–3 token sets (font pair, type scale, radius set, shadow, palette seed, spacing base);
 the layout idea for the key screen; your riskiest assumption; and, if you can write files, one
 standalone HTML sample of the key screen at [path], built only from your recommended set.

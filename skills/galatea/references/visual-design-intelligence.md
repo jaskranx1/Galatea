@@ -46,7 +46,7 @@ A direction that lands on the calibration list in `08-anti-ai-design.md` must be
 
 ## 3. Write the direction lines
 
-Write every direction as five lines before drawing anything. Phase 06 §6.2 uses them to define each art direction.
+Write every direction as the direction lines below before drawing anything. Phase 06 §6.2 uses them to define each art direction.
 
 | Line | What it states | Rules |
 |---|---|---|
@@ -55,6 +55,7 @@ Write every direction as five lines before drawing anything. Phase 06 §6.2 uses
 | **World** | Where the visual language comes from (`06-visual-direction.md` §6.2) | Never the product category: a world from the category's own culture is a cliché (`06-visual-direction.md`, "Going beyond average", step 2). Current sources count as much as old ones. Borrow discipline, not costume: the literal test (`reference-taste.md` §4). On Operate surfaces, never dress the interface as the audience's own tools, like a fake terminal for developers |
 | **Moments** | The one to three places where the design gets richer | Each tied to a screen and a reason from research |
 | **Signature** | The one thing a user would remember and recognise | A typographic treatment, a data presentation, an interaction or a composition. Never decoration added to look different |
+| **Feeling** | "In 3 seconds, [the user] feels ___" | From the research on what the user needs to feel in order to act. The three directions give three different answers, and each suits the research |
 
 ## 4. Where the richness goes
 
@@ -323,4 +324,4 @@ Much of the generic look comes from the model choosing these values fresh each t
 | Focused | Work inside the existing system. If it has no direction lines, write them once from what exists. Apply §5–11 to new screens and run the lenses on each |
 | Quick | Use the existing tokens. Apply §5–11 to what you touch, and run the squint, accent, stress and surfaces lenses on the changed area. If you need a value the system lacks, add it to the system deliberately or ask |
 
-Credits: the five direction lines (§3), quiet chrome and rich moments (§4), and the spacing, radius and hairline values (§7–8) are adapted, with changes, from [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Other sources are credited in the project README.
+Credits: the direction lines (§3), quiet chrome and rich moments (§4), and the spacing, radius and hairline values (§7–8) are adapted, with changes, from [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Other sources are credited in the project README.

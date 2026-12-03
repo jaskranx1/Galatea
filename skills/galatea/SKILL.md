@@ -108,7 +108,7 @@ What follows from this:
 **Be current by default, and distinctive in the signature** (`references/current-craft.md`). Visual quality is decided as deliberately as the research:
 - **Start from the user's taste** and real references, at least half from outside UI (`references/reference-taste.md`).
 - **Set the ambition per surface** (VDI §1): a work tool and a landing page deserve different boldness.
-- **Go beyond average** (`references/06-visual-direction.md`): a concept line, eight sketches with the three most predictable dropped (the rut, VDI §2), and three directions, each written as five direction lines (VDI §3) with one signature pushed to 100%.
+- **Go beyond average** (`references/06-visual-direction.md`): a concept line, eight sketches with the three most predictable dropped (the rut, VDI §2), and three directions, each defined by the direction lines (VDI §3) with one signature pushed to 100%.
 - **Lock the tokens** (VDI §13) before any sample: the system's values, or VDI's when there are none (VDI §5–11).
 - **Execute idioms the crafted way** (`references/current-craft.md` §4), with quiet chrome and rich moments (VDI §4).
 - **Prove it in the render:** compare it with a reference, fix the five biggest differences and re-render (`references/implementation-workflow.md` step 5); then run the lint, the contrast checks and the visual QA lenses (VDI §12), and get a fresh pair of eyes (below).
