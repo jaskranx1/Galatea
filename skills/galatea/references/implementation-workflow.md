@@ -21,7 +21,7 @@ Don't treat successful code generation as successful design execution. **The fin
 | Work | Steps |
 |---|---|
 | A Phase 07 screen | All nine, benchmark screen first (`07-ui-craft.md` §7.2), with at least two comparison rounds on it (step 5) |
-| A Phase 06 exploration sample | Steps 1 and 3–9, at exploration quality: the target viewport plus one other width, with hover and focus states visible, and at least two comparison rounds. Step 2 covers only the existing brand and design assets, because samples are standalone files |
+| A Phase 06 exploration sample | Steps 1 and 3–9, to the standard in `06-visual-direction.md` §6.3, with at least two comparison rounds. Step 2 covers only the existing brand and design assets, because samples are standalone files |
 | A Quick-depth change | All nine, at the scale of the change: step 1 in a line, step 2 for the code around the change, and steps 4–8 for the changed area and what surrounds it |
 | Fixes after Phase 09 | Steps 7–9 for each fix, with the Phase 09 issue log as the defect list |
 

@@ -107,6 +107,7 @@ Establish it with typography, position, spacing, contrast, scale, grouping and v
 - Is the action hierarchy clear?
 - Is supporting content competing for attention?
 - Is anything emphasised that doesn't need to be?
+- Do the type sizes stay inside the hierarchy budget (VDI §6.2)?
 - Does the page have a coherent visual rhythm?
 
 ## 4. Visual treatment
@@ -199,7 +200,7 @@ For major design decisions, keep a concise record in the decision log (`decision
 
 | Decision | Selected approach | Reason | Traces to | Alternative rejected |
 |---|---|---|---|---|
-| Layout of the approvals queue | Master–detail with a contextual detail panel | Approvers work through claims one by one and need the list in view | Phase 04 key task; research finding R3 | Separate detail page (loses the place in the queue) |
+| [The decision] | [The approach chosen] | [Why, in one line] | [The research finding, requirement or principle] | [The alternative, and why it lost] |
 
 Worth recording: why a split-pane layout was chosen, why a typeface, why the primary action sits where it does, why a table is compact, why a component uses a border instead of a card surface.
 
@@ -242,7 +243,7 @@ Then run the visual QA lenses in VDI §12.
 | Restraint | Is the boldness spent in one place? |
 | Variety | Does it differ from the rut and from the screens before it? |
 
-Revise any axis scored under 3 before building. Name the weakest axis. Never invent a weakness to look rigorous.
+Revise any axis scored under 3 before building. Name the weakest axis. Never invent a weakness to look rigorous. Gate 2 samples are scored again once rendered, by the Gate 2 scorer (`design-council.md` §4).
 
 **After rendering,** act as an independent design director reviewing work submitted by another designer. Don't defend the first implementation.
 

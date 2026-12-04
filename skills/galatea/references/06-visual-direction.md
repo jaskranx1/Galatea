@@ -1,9 +1,9 @@
 # Phase 06 — Art direction & visual design exploration
 
 **Goal:** develop a distinctive, high-quality visual identity that fits the product's purpose, audience, industry and usability needs — explored, compared and chosen deliberately, not settled on at the first acceptable idea.
-**Output:** a visual design audit, a reference board, eight quick sketches with the three most predictable dropped, three distinct art directions each with one pushed signature and a locked token set, shown as real sample screens refined against references, a colour architecture, a typography system, layout principles and component styling — presented at **Gate 2** with your recommendation. After the user chooses, the design-system foundation (§6.7).
+**Output:** a visual design audit, a category cliché list, a reference board, eight quick sketches with the three most predictable dropped, three distinct art directions each with its own greyscale composition, one pushed signature and a locked token set, each shown as one finished key-moment screen refined against references and scored, a colour architecture, a typography system, layout principles and component styling — presented at **Gate 2** with your recommendation. After the user chooses, the design-system foundation (§6.7).
 
-Only start this phase after the user has approved the experience structure (Gate 1).
+Only start this phase after the user has approved the experience structure (Gate 1), and make no sketches, directions or token sets without taste input (`reference-taste.md` §1).
 
 Work as a senior product designer and creative director. **Explore, compare, challenge, refine — then let the user decide.** The first acceptable idea is usually the most generic one, because every generator reaches it first.
 
@@ -46,7 +46,7 @@ Revisit the approved research, flows, screen inventory, competitor analysis and 
 
 **Set the surface mode** for each surface in the screen inventory (VDI §1): Operate, Read, Persuade or Experience. It sets how bold the visual expression can be.
 
-Draft the Character line (VDI §3) and trace each word to research: who the users are and what they need to feel in order to act. Take into account the brand identity, business positioning, existing design assets (brand guide, design system, tokens in the codebase), competitors' visual language (Phase 02) and what the product actually does.
+Draft the Character line (VDI §3) and trace each word to research: who the users are and what they need to feel in order to act (the Feeling lines draw on this too). Take into account the brand identity, business positioning, existing design assets (brand guide, design system, tokens in the codebase), competitors' visual language (Phase 02) and what the product actually does.
 
 Don't choose a style because it's popular: popular is the average. Choose references with `reference-taste.md`. If the user has brand guidelines or a design system, start from them; where they cause a usability or accessibility problem, show the evidence and propose the smallest change that fixes it.
 
@@ -56,24 +56,26 @@ Build the reference board with `reference-taste.md`: start from the user's taste
 
 ## Going beyond average
 
-The first idea is the average of everything the model has seen. These six steps turn it into a choice. They include naming the rut (VDI §2) and the creative resource exploration.
+The first idea is the average of everything the model has seen. These steps turn it into a choice. They include naming the rut (VDI §2) and the creative resource exploration.
 
-1. **Concept line.** One sentence about what this product should feel like, taken from the product itself, not its category: "clearing a claim should feel like a pit wall calling a tyre change: fast, certain, no chatter".
-2. **Reference board** (§6.1, "Visual references").
-3. **Diverge.** Sketch 8 quick directions: a World line, a few character words and a rough layout each (a box diagram is enough). Mark the 3 most predictable and drop them: they are the rut, the average. Of the other 5, keep the 3 furthest apart, or take the standing exit on purpose (VDI §2).
-4. **Signature.** For each remaining direction, pick ONE element to push to 100%: type, layout, colour, an interaction or motion. Keep everything else simple and precise (`current-craft.md` §1). Look beyond the usual kit for it (`07-resource-discovery.md` §1–6): find at least three creative opportunities, each tied to a screen or moment, and prototype the uncertain ones. None may cost usability, accessibility or performance.
-5. **Build 3 samples** (§6.3), each through the reference comparison loop (`implementation-workflow.md` step 5).
-6. **The user chooses** (§6.8). You recommend; you never pick the final direction yourself.
+1. **Concept line.** One sentence about what this product should feel like, taken from the product itself, not its category.
+2. **Category clichés.** Before any references or sketches, write 5–8 clichés of this specific category, each a look you could sketch: a layout, a colour habit, a component, a kind of image. A world taken from the category's own culture counts as a cliché. Each direction may use at most one, only on purpose, named in its direction lines with the reason. The rut (VDI §2) draws on this list.
+3. **Reference board** (§6.1, "Visual references").
+4. **Diverge.** Sketch 8 quick directions: a World line, a few character words and a rough layout each (a box diagram is enough). Mark the 3 most predictable and drop them: they are the rut, the average. Of the other 5, keep the 3 furthest apart, or take the standing exit on purpose (VDI §2).
+5. **Signature.** For each remaining direction, pick ONE element to push to 100%: type, layout, colour, an interaction or motion. Keep everything else simple and precise (`current-craft.md` §1). Look beyond the usual kit for it (`07-resource-discovery.md` §1–6): find at least three creative opportunities, each tied to a screen or moment, and prototype the uncertain ones. None may cost usability, accessibility or performance.
+6. **Compose in greyscale.** Draw three greyscale wireframes of the key moment's screen (§6.3), one per direction: boxes, real copy and real type sizes, with no colour and no imagery. Each has a different lead element (what the eye lands on first), structure (how the regions are arranged, how the content flows, what is hidden) and density. Put them side by side. If two look alike without colour, redo one before any colour or token work.
+7. **Build 3 samples** (§6.3), each through the reference comparison loop (`implementation-workflow.md` step 5), then have them scored (`design-council.md` §4).
+8. **The user chooses** (§6.8). You recommend; you never pick the final direction yourself.
 
 ## 6.2 Three distinct art directions
 
 Develop **three genuinely different directions** wherever the scope allows — different design philosophies, not the same interface in three colourways.
 
-Possible starting points, not templates. Current: a quiet keyboard-first tool with warm low-chroma greys · data-forward, with figures as the hero · expressive shape and colour with springy motion · layered glass chrome over full-bleed content · big editorial type on a strong grid · soft tactile surfaces. From outside UI: sports broadcast graphics · airport and transit wayfinding · technical outdoor gear · current skincare or food packaging · car instrument clusters · lab equipment · festival identities · contemporary architecture and interiors.
+Each direction's world comes from the concept line, the user's taste and the reference board, never from a list in this skill.
 
 **Start from different worlds, not different colours.** Give each direction a different World line (VDI §3) and its own three references (`reference-taste.md` §6). Keep the three as far apart as the brief allows. Apply the patterns in `taste.md`, and say which shaped each direction. At Full depth, the direction round in `design-council.md` §4 can generate candidates in parallel, from independent agents.
 
-Give each direction a short descriptive name, its **five direction lines** (VDI §3: product, character, world, moments, signature), and define:
+Give each direction a short descriptive name, its **direction lines** (VDI §3), and define:
 
 **A. Colour philosophy** — colour relationships, background and surface treatment, accent usage, text contrast, semantic colours, the harmony type (VDI §5.5), and light and dark behaviour where relevant.
 
@@ -83,18 +85,17 @@ Give each direction a short descriptive name, its **five direction lines** (VDI 
 
 **D. Component aesthetics** — buttons, inputs, dropdowns, tables, cards, tabs, navigation, filters, dialogs, data visualisation.
 
-**E. Signature** — the element pushed to 100% ("Going beyond average", step 4): what it is, where it appears, and how a user would recognise the product by it.
+**E. Signature** — the element pushed to 100% ("Going beyond average", step 5): what it is, where it appears, and how a user would recognise the product by it.
 
 **F. Principles** — three or four design principles the direction lives by, each with what it means and what it doesn't:
 
 | Principle | This means | This doesn't mean |
 |---|---|---|
-| Numbers first | The key figures are the most prominent elements on the screen; labels support them | Decorative big numbers with no decision attached |
-| Quiet until it matters | Neutral interface; colour reserved for status and the primary action | Everything grey and low-contrast |
+| [two to four words] | [what it changes on the screen, specific enough to check] | [the misreading it rules out] |
 
-**Are they genuinely different?** Imagine swapping the palettes between two directions. If they would then look alike, they are one direction in two colours. Real alternatives differ in at least three of: typography, grid and composition, density, component treatment, colour philosophy and signature element.
+**Are they genuinely different?** Imagine swapping the palettes between two directions. If they would then look alike, they are one direction in two colours. Then view them in greyscale ("Going beyond average", step 6): if two look alike without colour, they are one layout in two styles. Real alternatives differ in at least three of: typography, grid and composition, density, component treatment, colour philosophy and signature element.
 
-**Same problem, different expression.** All three solve the approved problem with the approved information architecture, content and functionality. Don't turn the exploration into three different product concepts.
+**Same content, different composition.** All three carry the approved content, tasks and IA; the composition differs. Same IA means the same information and actions are available, not the same layout. Don't turn the exploration into three different product concepts.
 
 **When the user asked for a specific look** (their colours, a gradient, "make it feel like X"), make one direction that look done as well as it can be done (§6.4).
 
@@ -106,13 +107,15 @@ Before building samples, propose 2–3 small token sets per direction (VDI §13)
 
 This is the heart of the phase. Mood words like "clean, modern, bold" mean something different to everyone; the user needs to **see** the differences, not imagine them.
 
-For each direction, build at least one sample screen: a high-priority screen from the approved screen inventory — usually the one users spend the most time on, or the one that decides whether the product succeeds. Show the real information architecture, realistic content, the typography, colour, components, navigation and hierarchy, and the main interactive elements with hover and focus states visible.
+For each direction, build **one screen of the key moment**: the moment that decides whether the product succeeds, at the product's primary viewport (a phone, for a mobile-first product). Finish it to Phase 07 quality: real states, visible focus, measured contrast. Add **a 2× close-up crop** of the signature area. No full dashboards and no desktop-plus-phone sets at Gate 2. The Floor still applies to samples: check reflow at 320 px (F5).
 
-Keep the screen, content and functionality identical across the three samples, so only the direction changes. Use realistic, domain-plausible content — long names, realistic amounts and dates, an edge case or two — and label illustrative data as illustrative. Samples are explorations, not production: one screen per direction, good enough to judge typography, colour, density and components.
+Keep the content, tasks and IA the same in all three samples; the composition differs (§6.2). Use realistic, domain-plausible content — long names, realistic amounts and dates, an edge case or two — and label illustrative data as illustrative, outside the sample (VDI §9.2).
 
-Before building, score each sample's plan with the six-axis critique in `design-decisions.md` §11. Build it from its locked token set, with the decision checks in `design-decisions.md`, the craft in VDI and `current-craft.md`, and no hard tells (`08-anti-ai-design.md`). For icons, choose a family deliberately and record why (`07-resource-discovery.md` §7), or draw a few inline SVGs; Phase 07 confirms the family. Measure each palette's contrast. Run each sample through the implementation workflow (`implementation-workflow.md`), with at least two rounds of the comparison loop against its structure reference, at desktop and mobile widths. If you can't render, say so.
+Before building, score each sample's plan with the six-axis critique in `design-decisions.md` §11. Build it from its locked token set, with the decision checks in `design-decisions.md`, the craft in VDI and `current-craft.md`, and no hard tells (`08-anti-ai-design.md`). For icons, choose a family deliberately and record why (`07-resource-discovery.md` §7), or draw a few inline SVGs; Phase 07 confirms the family. Measure each palette's contrast. Run each sample through the implementation workflow (`implementation-workflow.md`), with at least two rounds of the comparison loop against its structure reference. If you can't render, say so.
 
-Where the samples go: in a code project, `design/explorations/direction-[a|b|c]-[name].html`, standalone with no build step, plus an `index.html` linking the three with a one-line summary each; on claude.ai, an artifact per direction or one with a switcher; in Claude Design or Figma (when connected and wanted), the three side by side; with no file or artifact tools, self-contained HTML blocks the user can save and open.
+Where the samples go: in a code project, `design/explorations/direction-[a|b|c]-[name].html`, standalone with no build step, plus an `index.html` linking the three with a one-line summary each; on claude.ai, an artifact per direction; in Claude Design or Figma (when connected and wanted), the three side by side; with no file or artifact tools, self-contained HTML blocks the user can save and open.
+
+Each direction's sample starts from an empty file with its own tokens: no shared stylesheet, no shared component CSS, and no blocks copied from another direction. Only the separate `index.html` may link the three. In code, the lint checks this (`shared-exploration-base`).
 
 ## 6.4 Colour architecture
 
@@ -131,8 +134,7 @@ Build tonal scales for the main hues with `scripts/palette.py` from the directio
 
 | Token | Hex | Role | Used on / with | Measured contrast |
 |---|---|---|---|---|
-| `--color-text` | #26221E | Primary text | `--color-bg` #FBFAF8 · `--color-surface-sunken` #F1EEE9 | 15.13:1 · 13.64:1 |
-| `--color-border-strong` | #8C877F | Input outlines | `--color-surface` #FFFFFF | 3.56:1 — passes for UI boundaries (3:1), fails as text (4.5:1) |
+| `--color-[role]` | #[hex] | [role] | [each token it meets, with its hex] | [each ratio, and the use it passes or fails: text 4.5:1, UI boundaries 3:1] |
 
 Show the colours working in the samples, and note where each accent appears and why ("accent only on the primary action and the selected row"). At Gate 2, show the full architecture for your recommended direction and the core palette, with its key pairs measured, for the other two. Complete it for whichever direction, or combination, the user chooses.
 
@@ -184,8 +186,9 @@ Once the user has chosen, turn the direction into the foundation Phase 07 builds
 
 Keep components visually and behaviourally consistent. Their full states are designed in Phase 07 (§7.7). In a code project, write this up in `design/06-design-system.md` alongside the tokens file.
 
-**DESIGN.md.** Also write the system as a `DESIGN.md` at the project root, so later agents and design tools apply it without this conversation. Use the open DESIGN.md format (`google-labs-code/design.md`, version alpha): YAML front matter with the tokens, then Markdown sections in this order, omitting any that don't apply:
+**DESIGN.md.** Also write the system as a `DESIGN.md` at the project root, so later agents and design tools apply it without this conversation. Use the open DESIGN.md format (`google-labs-code/design.md`, version alpha): YAML front matter with the tokens, then Markdown sections in this order, omitting any that don't apply.
 
+Format example: never use its subject, world, look or values.
 ```markdown
 ---
 version: alpha
@@ -247,12 +250,13 @@ Don't start full screen production until the direction is approved.
 # Visual direction — [project]
 ## Visual design audit — what the product must communicate; personality and what it is not (with the research behind it); the surface modes; the concept line
 ## Reference board — `reference-taste.md` §9, with the share check and the taste patterns applied
-## Sketches — the eight, and the three dropped as predictable
+## Sketches — the category clichés, the eight sketches, and the three dropped as predictable
 ## Creative opportunities — at least three (`07-resource-discovery.md` §5): where, what each replaces, what it does for the user, techniques or resources, costs and risks, recommendation
+## Compositions — the three greyscale wireframes side by side, with each one's lead element, structure and density
 ## Art directions — A, B, C: direction lines, colour, typography, layout, components, signature, principles
 ## Token sets — per direction: the specimens and the pick
-## Sample screens — links or artifacts, and each one's comparison rounds
-## Comparison and recommendation — the table above; the council's ranking and director's notes when a direction round ran (`design-council.md` §4), or that it ran in-thread
+## Sample screens — per direction, the key-moment screen and its 2× crop as links or artifacts, with the comparison rounds
+## Comparison and recommendation — the table above, and the Gate 2 scores table (`design-council.md` §4): every score, the fix rounds, any score under 4 with its reason, and whether the scorer ran in-thread
 ## Your requested direction vs the research-supported alternative (if they differ) — decision needed
 ## Colour architecture — roles, tonal scales, tokens with hex values, light/dark, measured contrast
 ## Typography — families, licences, role table, numerals, loading

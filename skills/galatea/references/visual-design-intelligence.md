@@ -38,39 +38,24 @@ Choose a mode for each surface before choosing any style. The mode sets how bold
 
 ## 2. Name the rut
 
-The rut is the page every generator would make for this brief, plus its predictable opposite: the "different" version everyone also reaches, such as going dark with a neon accent. In Phase 06 they are the three most predictable of the eight sketches, named and dropped (`06-visual-direction.md`, "Going beyond average", step 3). They are the baseline to beat, not candidates.
+The rut is the page every generator would make for this brief, plus its predictable opposite: the "different" version everyone also reaches, such as going dark with a neon accent. In Phase 06 they are the three most predictable of the eight sketches, drawn from the category clichés, named and dropped (`06-visual-direction.md`, "Going beyond average", steps 2 and 4). They are the baseline to beat, not candidates.
 
 A direction that lands on the calibration list in `08-anti-ai-design.md` must be a deliberate choice, backed by the concept line and executed better than the default.
 
-**The standing exit.** The category standard, played straight and executed superbly, is a legitimate destination when research shows users rely on it. Choose it on purpose, say so, and make the craft visibly better than the default. The signature then lives in typography, data presentation or interaction rather than novelty.
+**The standing exit.** The category standard, played straight and executed superbly, is a legitimate destination when research shows users rely on it. Choose it on purpose, say so, and make the craft visibly better than the default. It keeps the structure users rely on, not the category's look: one category cliché at most, as for any direction. The signature then lives in typography, data presentation or interaction rather than novelty.
 
 ## 3. Write the direction lines
 
-Write every direction as five lines before drawing anything. Phase 06 §6.2 uses them to define each art direction.
+Write every direction as the direction lines below before drawing anything. Phase 06 §6.2 uses them to define each art direction.
 
 | Line | What it states | Rules |
 |---|---|---|
 | **Product** | What it is, for whom, and the job, in one sentence | From the approved problem statement |
-| **Character** | Two or three concrete words, plus what it is not | Banned, because they describe every product: clean, modern, sleek, minimal, premium, intuitive, seamless. Prefer words with a material sense: "pit-wall precise", "matte-hardware calm", "festival-loud" |
-| **World** | Where the visual language comes from: the subject's own materials, tools, places, products and printed matter | From the audience's culture and the subject, never the product category. Current sources count as much as old ones: products, objects, packaging, architecture, broadcast graphics. Borrow discipline, not costume: a timing screen's density, a transit map's legend. On Operate surfaces, never dress the interface as the audience's own tools, like a fake terminal for developers |
+| **Character** | Two or three concrete words, plus what it is not | Banned, because they describe every product: clean, modern, sleek, minimal, premium, intuitive, seamless. Prefer words with a material sense, drawn from the direction's World line |
+| **World** | Where the visual language comes from (`06-visual-direction.md` §6.2) | Never the product category: a world from the category's own culture is a cliché (`06-visual-direction.md`, "Going beyond average", step 2). Current sources count as much as old ones. Borrow discipline, not costume: the literal test (`reference-taste.md` §4). On Operate surfaces, never dress the interface as the audience's own tools, like a fake terminal for developers |
 | **Moments** | The one to three places where the design gets richer | Each tied to a screen and a reason from research |
 | **Signature** | The one thing a user would remember and recognise | A typographic treatment, a data presentation, an interaction or a composition. Never decoration added to look different |
-
-Examples, for a work tool and a consumer app:
-
-```
-Product: an approvals queue for finance leads who clear 40–80 claims a day.
-Character: pit-wall precise, calm under load, plain-spoken. Not playful, not corporate blue.
-World: race-team timing screens and a banking app's transaction list: dense rows, tabular figures, one colour per status.
-Moments: the amount and policy check on each claim; the cleared-queue end state.
-Signature: large tabular amounts anchoring every row, with a running total of what's been cleared.
-
-Product: a running app's Today screen for people training for a first half marathon.
-Character: matte-hardware calm, festival-loud at the finish. Not neon, not a fitness dashboard.
-World: running-shoe tech labels and stadium scoreboards: condensed numerals, small spec text, one hard accent.
-Moments: today's pace target; the finished run.
-Signature: a huge condensed pace numeral that owns the top of the screen.
-```
+| **Feeling** | "In 3 seconds, [the user] feels ___" | From the research on what the user needs to feel in order to act. The three directions give three different answers, and each suits the research |
 
 ## 4. Where the richness goes
 
@@ -169,7 +154,7 @@ Every text pair reaches 4.5:1; large text and UI boundaries 3:1; in every theme 
 
 - App UI uses 4–5 steps with visible jumps, such as 12, 14, 16, 20 and 24 px. Marketing pages add one to three display steps.
 - Running text never under 12 px. Functional labels never under 11 px.
-- Size headings to their place in the hierarchy, not to fill space.
+- **Hierarchy budget, per view:** at most one display-size element, and at most two type sizes above 24 px. Size headings to their place in the hierarchy, not to fill space. A number is large only when it is the screen's primary information (DDI §3); other figures use the body or heading sizes.
 
 ### 6.3 Metrics
 
@@ -234,6 +219,8 @@ Every text pair reaches 4.5:1; large text and UI boundaries 3:1; in every theme 
 - **Real beats drawn.** Real material beats illustration. The running product beats a drawn mock of it: capture it in a telling state.
 - **Deletion test.** If removing an image loses nothing, remove it.
 - **No imitation.** No "product UI" of styled boxes where a screenshot belongs, no hand-drawn browser chrome, no AI-generated people or products presented as real.
+- **In Gate 2 samples and prototypes:** no AI-generated photos, and no photos as icons: an image under about 48 px that stands in for an icon uses the icon family (§9.1). If the key moment needs a photo and no real one exists, design the screen without it, or leave a plain tonal image slot and write its role outside the artboard.
+- **Labels stay outside the design.** Labels saying what is illustrative or how images were made (F8) never go inside a sample or prototype. In code, put them in the explorations `index.html` or in a caption outside the sample frame; on a canvas, outside the artboard. They stay visible next to the sample.
 - **Photo share.** On Persuade surfaces, photographs below the hero cover about a third of the page at most, unless the page is a gallery of the user's own work.
 - **Alt text** says what the image shows in context, or `alt=""` when it is decorative.
 
@@ -319,14 +306,14 @@ Record failures in the defect list (`implementation-workflow.md` step 6).
 
 Much of the generic look comes from the model choosing these values fresh each time. So before any sample screen, propose 2–3 small token sets per direction, and the user picks one (`06-visual-direction.md`, "Lock the visual system").
 
-| Token | A set fixes | Example |
-|---|---|---|
-| Font pair | Display and text faces, with weights | Archivo (variable): display at width 115 and weight 650; text at 400 and 500 |
-| Type scale | 4–5 app steps; 1–3 display steps on marketing pages | 12, 14, 16, 20, 24 px; display 40 and 64 px |
-| Radius set | 2–3 values by element size, concentric | 4, 8, 12 px |
-| Shadow | One raised and one floating shadow | §8 |
-| Palette seed | Accent, neutral hue and neutral chroma | Accent `oklch(0.62 0.19 25)`; neutrals hue 25, chroma 0.01 |
-| Spacing base | The unit and the steps in use | 4 px: 4, 8, 12, 16, 24, 32, 48 |
+| Token | A set fixes |
+|---|---|
+| Font pair | Display and text faces, with the weights or axis values in use |
+| Type scale | 4–5 app steps; 1–3 display steps on marketing pages (§6.2) |
+| Radius set | 2–3 values by element size, concentric (§8) |
+| Shadow | One raised and one floating shadow (§8) |
+| Palette seed | The accent in OKLCH, plus the neutral hue and chroma (§5) |
+| Spacing base | The unit and the steps in use (§7) |
 
 - **Specimen.** Each set on one compact page: the type scale in the product's own words, a button, an input, a card, a table row, the ramps (`design/explorations/tokens.html` in a code project).
 - **Lock.** Once the user picks, samples and screens use only those tokens. A new value joins the set deliberately, with its reason in DESIGN.md, before it's used; the lint's sprawl checks catch strays.
@@ -339,4 +326,4 @@ Much of the generic look comes from the model choosing these values fresh each t
 | Focused | Work inside the existing system. If it has no direction lines, write them once from what exists. Apply §5–11 to new screens and run the lenses on each |
 | Quick | Use the existing tokens. Apply §5–11 to what you touch, and run the squint, accent, stress and surfaces lenses on the changed area. If you need a value the system lacks, add it to the system deliberately or ask |
 
-Credits: the five direction lines (§3), quiet chrome and rich moments (§4), and the spacing, radius and hairline values (§7–8) are adapted, with changes, from [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Other sources are credited in the project README.
+Credits: the direction lines (§3), quiet chrome and rich moments (§4), and the spacing, radius and hairline values (§7–8) are adapted, with changes, from [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Other sources are credited in the project README.

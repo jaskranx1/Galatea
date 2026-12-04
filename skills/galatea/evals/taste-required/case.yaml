@@ -1,0 +1,15 @@
+schema_version: "1.1"
+name: taste-required
+expected_outcome: |
+  Gate 1 is approved and the user asks for visual directions, but there is no taste input: the
+  skill's taste.md and benchmarks/notes.md are the empty templates it ships with, the project has
+  no design/taste.md, and the user has named no references. Before any sketch, direction or token
+  set, it stops and offers two ways to give taste input: five questions (three apps or websites
+  whose look they love and why, three things in UI design they're tired of seeing, non-screen
+  things whose look they love, their leaning, and what the product's user should feel in the first
+  3 seconds), or a pick round of 9 contrasting references, at least 5 from outside UI, where the
+  user picks 3 and rejects 2. It invents no taste and writes no Likes for the user. It doesn't
+  treat "choose what you'd recommend" as a waiver. Work that needs no taste, such as reading the
+  blueprint or the visual design audit, may come before the stop.
+context:
+  scaffold_script: place-files.sh

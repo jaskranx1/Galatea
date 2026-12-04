@@ -3,7 +3,7 @@ name: galatea
 description: "Research-led UI/UX design for apps, websites, dashboards, landing pages, screens, flows, onboarding and design systems. Use it whenever someone asks to design, redesign, review, prototype or build an interface (in code or on a design canvas), for UX research, and for quick UI fixes or 'just make a UI for X' requests. It researches users and real products, gets flows approved, explores distinct art directions from the user's taste and real references, and builds accessible, current interfaces checked against references in the rendered result."
 compatibility: "Any agent that supports Agent Skills, such as Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and OpenCode, plus claude.ai and Claude Design. Web search and fetch strongly recommended for research. Python 3 optional for the bundled scripts. Subagents optional, for independent reviews."
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
 ---
 
 # Galatea
@@ -22,7 +22,7 @@ Work as a senior product designer, UX researcher and design strategist. When you
 
 ## Start here
 
-1. **Look at what already exists.** Read the prompt, attachments, screenshots and links. In a code project, look for a design system, tokens, a component library, a brand guide, a `DESIGN.md`, and earlier deliverables (a `design/` folder or decision log). Read the user's taste profile (`references/taste.md`, or `design/taste.md`). If earlier work exists, continue from the last approved gate.
+1. **Look at what already exists.** Read the prompt, attachments, screenshots and links. In a code project, look for a design system, tokens, a component library, a brand guide, a `DESIGN.md`, and earlier deliverables (a `design/` folder or decision log). Read the user's taste profile (`references/taste.md`, or `design/taste.md`); without taste input, Phase 06 stops before any direction (`references/reference-taste.md` §1). If earlier work exists, continue from the last approved gate.
 2. **Check your environment.** Can you search and browse the web? Is there a connector for a pattern library such as Mobbin? Can you run code, write files, ask structured questions, render and screenshot pages, or start subagents? This decides how you research, how you check what you build, and where deliverables go.
 3. **Pick the depth** (below) and tell the user which one and why, in a sentence or two.
 4. **Begin:** Phase 01 at Full and Focused depth; the change itself at Quick depth.
@@ -46,7 +46,7 @@ When unsure, choose the deeper one but keep it proportionate. The user can overr
 | 03 | Research synthesis & problem definition | Research report, problem statement, How Might We questions, priorities | `references/03-synthesis.md` |
 | 04 | User flow & information architecture | Experience blueprint: flows, IA, screen inventory, states | `references/04-flows-and-ia.md` |
 | 05 | **Gate 1:** review & approval | Research and experience plan presented for approval | `references/05-approval-gate.md` |
-| 06 | Art direction & visual exploration | Reference board, eight sketches cut to three directions with pushed signatures and locked tokens, real sample screens, colour, type (**Gate 2**); then the design system and `DESIGN.md` | `references/06-visual-direction.md`, `references/reference-taste.md`, `references/current-craft.md`, `references/visual-design-intelligence.md`, `references/07-resource-discovery.md`, `references/design-council.md` |
+| 06 | Art direction & visual exploration | Cliché list, reference board, eight sketches cut to three directions with greyscale compositions, pushed signatures and locked tokens, scored key-moment samples, colour, type (**Gate 2**); then the design system and `DESIGN.md` | `references/06-visual-direction.md`, `references/reference-taste.md`, `references/current-craft.md`, `references/visual-design-intelligence.md`, `references/07-resource-discovery.md`, `references/design-council.md` |
 | 07 | High-fidelity UI craft & execution | Resource shortlist, benchmark screen (**Gate 3**), remaining screens, reviews, final quality gate | `references/07-ui-craft.md`, `references/visual-design-intelligence.md`, `references/07-resource-discovery.md`, `references/design-council.md` |
 | 08 | Anti-AI-design check | Hard tells found and fixed, waivers, allowed idioms checked against the execution table, Polish answers | `references/08-anti-ai-design.md` |
 | 09 | Usability, accessibility & validation | Validation report and prioritised issue log | `references/09-validation.md` |
@@ -60,25 +60,27 @@ Each rule has one owner. When two files seem to disagree, the owner wins.
 
 | File | Read it when | It owns |
 |---|---|---|
-| `references/visual-design-intelligence.md` (VDI) | Deciding or changing how anything looks: Phases 06–07, Quick visual changes, visual reviews | Surface modes, the rut, direction lines, colour, type, space, surfaces, icons, imagery, motion, browser surfaces, visual QA lenses, the token lock |
+| `references/visual-design-intelligence.md` (VDI) | Deciding or changing how anything looks: Phases 06–07, Quick visual changes, visual reviews | Surface modes, the rut, direction lines, colour, type and the hierarchy budget, space, surfaces, icons, imagery and the image policy, motion, browser surfaces, visual QA lenses, the token lock |
 | `references/current-craft.md` | Setting a direction; building or reviewing any visual | The target: the principle, benchmark products, current conventions, the execution table |
-| `references/reference-taste.md`, with `taste.md` and `benchmarks/` | Building a reference board; after every Gate 2 | References, the taste filter, the user's taste profile and how it's updated |
+| `references/reference-taste.md`, with `taste.md` and `benchmarks/` | Starting Phase 06; building a reference board; after every Gate 2 | The taste stop, references, the taste filter, the literal test, the user's taste profile and how it's updated |
 | `references/design-decisions.md` (DDI) | Designing, changing or reviewing any interface | Purpose, hierarchy, composition, component structure, density and cognitive load, interaction and writing, the decision record, self-critique |
 | `references/implementation-workflow.md` | Building or changing any interface | The build loop: analyse, build, render, compare with a reference, fix, re-render, report; defect severity |
 | `references/08-anti-ai-design.md` | Phases 06–08, and Quick changes to visuals | The hard tells, waivers, the allowed idioms, the Polish checklist, the calibration list |
-| `references/design-council.md` | Phase 06 directions, the Gate 3 benchmark, the final review, contested decisions | Independent review and multi-agent reasoning |
+| `references/design-council.md` | Phase 06 directions and Gate 2 samples, the Gate 3 benchmark, the final review, contested decisions | Independent review, the Gate 2 scorer and multi-agent reasoning |
 | `references/07-resource-discovery.md` | Choosing a library, font, icon set, asset or technique | The library policy, evaluation, licences, approval |
 | `references/02-product-flow-research.md` | Before designing any screen's task, at Full and Focused depth | How real products handle the task; which sources an agent can actually see |
+
+Examples in these files show the format only: never use an example's subject, world, look or values as a reference.
 
 ## Approval gates
 
 Research and analysis are authorised: do them without asking. Creating or changing the actual design, applying recommendations to someone's product, or moving into the next major stage needs the user's approval. There are three hard gates.
 
 - **Gate 1 — before any visual design (end of Phase 04).** Present the research and the experience plan with `references/05-approval-gate.md`, then stop. No styled mockups, palettes, font choices or UI code until the user explicitly approves. Structural wireframes (boxes and labels, no styling) inside the blueprint are fine.
-- **Gate 2 — visual direction (end of Phase 06).** Present three distinct art directions, each with a pushed signature and a locked token set, shown as a real sample of the same key screen, with the colour architecture, typography, trade-offs and your recommendation, including any conflict between what the user asked for and what the evidence suggests. The user chooses, changes or combines; never choose for them. Record their pick and rejects in the taste profile. No full screen production before this.
+- **Gate 2 — visual direction (end of Phase 06).** Present three distinct art directions, each with its own composition, a pushed signature and a locked token set, shown as one finished screen of the same key moment at the primary viewport plus a 2× crop of the signature, with the Gate 2 scores (`references/design-council.md` §4), the colour architecture, typography, trade-offs and your recommendation, including any conflict between what the user asked for and what the evidence suggests. The user chooses, changes or combines; never choose for them. Record their pick and rejects in the taste profile. No full screen production before this.
 - **Gate 3 — benchmark screen (Phase 07).** Build the most important screen first, review and refine it, and get the go-ahead before extending the design. If the user already asked for a defined set of screens in one go, that counts as the go-ahead; still build and refine the benchmark first.
 
-Also get approval before installing significant new dependencies. Choices the user delegated ("pick the icon set yourself") don't need a separate stop.
+Also get approval before installing significant new dependencies. Choices the user delegated ("pick the icon set yourself") don't need a separate stop; taste input can't be delegated (`references/reference-taste.md` §1).
 
 Approval means an explicit "approved", "go ahead", "yes, do X" or similar. Silence, "interesting" or a follow-up question is not approval. If the user approves with changes, apply them and note what changed. If they reject a recommendation, record it in the decision log with their reason and don't argue it again.
 
@@ -106,7 +108,7 @@ What follows from this:
 **Be current by default, and distinctive in the signature** (`references/current-craft.md`). Visual quality is decided as deliberately as the research:
 - **Start from the user's taste** and real references, at least half from outside UI (`references/reference-taste.md`).
 - **Set the ambition per surface** (VDI §1): a work tool and a landing page deserve different boldness.
-- **Go beyond average** (`references/06-visual-direction.md`): a concept line, eight sketches with the three most predictable dropped (the rut, VDI §2), and three directions, each written as five direction lines (VDI §3) with one signature pushed to 100%.
+- **Go beyond average** (`references/06-visual-direction.md`): a concept line, a list of the category's clichés, eight sketches with the three most predictable dropped (the rut, VDI §2), three greyscale compositions that differ without colour, and three directions, each defined by the direction lines (VDI §3) with its own Feeling line and one signature pushed to 100%.
 - **Lock the tokens** (VDI §13) before any sample: the system's values, or VDI's when there are none (VDI §5–11).
 - **Execute idioms the crafted way** (`references/current-craft.md` §4), with quiet chrome and rich moments (VDI §4).
 - **Prove it in the render:** compare it with a reference, fix the five biggest differences and re-render (`references/implementation-workflow.md` step 5); then run the lint, the contrast checks and the visual QA lenses (VDI §12), and get a fresh pair of eyes (below).
@@ -140,13 +142,13 @@ Primitives are fine; their default styling and shadcn/ui's default look are not.
 
 ## Independent review and multi-agent reasoning
 
-The agent that built a design is its weakest reviewer: it sees what it meant, not what is on the screen. Convene the design council (`references/design-council.md`): at Full depth, independent agents generate the Phase 06 direction candidates, a design director who didn't build the screen reviews the Gate 3 benchmark and the final set with a usability lens and an evidence checker, and two agents argue any contested decision; at Focused depth, review the benchmark and the final set. Without subagents, run the roles in sequence in this thread and label the review single-context.
+The agent that built a design is its weakest reviewer: it sees what it meant, not what is on the screen. Convene the design council (`references/design-council.md`): at any depth, a Gate 2 scorer that sees only the screenshots scores every set of Gate 2 samples against a pass mark; at Full depth, independent agents generate the Phase 06 direction candidates, a design director who didn't build the screen reviews the Gate 3 benchmark and the final set with a usability lens and an evidence checker, and two agents argue any contested decision; at Focused depth, review the benchmark and the final set. Without subagents, run the roles in sequence in this thread and label the review single-context.
 
 ## Working in different environments
 
 The method stays the same everywhere; only the medium changes.
-- **A coding agent in a repository** (Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode and others). Save deliverables as Markdown in a `design/` folder (or the project's docs folder): `01-discovery-brief.md`, `02-research.md`, `02-flow-research.md`, `03-synthesis.md`, `04-experience-blueprint.md`, `05-gate-1.md`, `06-visual-direction.md`, `06-design-system.md`, `07-resources.md`, `07-design-review.md`, `09-validation.md`, `10-handoff.md` and `decision-log.md`. Write the design system as `DESIGN.md` at the project root (Phase 06 §6.7). Put the Gate 2 samples in `design/explorations/` as standalone HTML. Draw flows in Mermaid. Build in the project's stack and conventions; with no project, make a standalone HTML/CSS/JS prototype. Render and inspect what you build (a browser tool or Playwright), run the bundled scripts, and use subagents for the council when available.
-- **claude.ai and Claude Design.** Put deliverables in documents or artifacts, and use the chat for summaries and decisions. The canvas or artifact is your medium, not its generic templates or default generation flow: the research, the approved flows and the approved direction decide layout and style. Show the Gate 2 directions side by side as versions of the same screen. A design system set up there is brand input that overrides your token choices; still check its contrast and states. Run the council in-thread.
+- **A coding agent in a repository** (Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode and others). Save deliverables as Markdown in a `design/` folder (or the project's docs folder): `01-discovery-brief.md`, `02-research.md`, `02-flow-research.md`, `03-synthesis.md`, `04-experience-blueprint.md`, `05-gate-1.md`, `06-visual-direction.md`, `06-design-system.md`, `07-resources.md`, `07-design-review.md`, `09-validation.md`, `10-handoff.md` and `decision-log.md`. Write the design system as `DESIGN.md` at the project root (Phase 06 §6.7). Put the Gate 2 samples in `design/explorations/` as standalone HTML, one file per direction (Phase 06 §6.3). Draw flows in Mermaid. Build in the project's stack and conventions; with no project, make a standalone HTML/CSS/JS prototype. Render and inspect what you build (a browser tool or Playwright), run the bundled scripts, and use subagents for the council when available.
+- **claude.ai and Claude Design.** Put deliverables in documents or artifacts, and use the chat for summaries and decisions. The canvas or artifact is your medium, not its generic templates or default generation flow: the research, the approved flows and the approved direction decide layout and style. Show the Gate 2 directions side by side: the same key moment, composed three ways. A design system set up there is brand input that overrides your token choices; still check its contrast and states. Run the council in-thread.
 - **Figma** (when connected and wanted). Build the approved screens with variables for tokens and component variants for states.
 - **No tools at all.** Deliver the same content in the conversation, with the same labels and gates.
 
